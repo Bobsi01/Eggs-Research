@@ -15,9 +15,9 @@ The purpose of this market feasibility study is to evaluate the viability of Egg
 **Executive Summary**
 
 - **Core Value Proposition & Market Need:** Eggsfert addresses a measurement gap rather than a raw calcium shortage, providing liquid calcium with verified concentration to urban community gardens.
-- **Market Opportunity:** The total addressable market (TAM) spans 42,004 barangays nationwide (₱507.6M in equipment value), with a serviceable obtainable market (SOM) targeted at 58 units in Caloocan City by year five (₱701,104).
+- **Market Opportunity:** The total addressable market (TAM) spans 42,004 barangays nationwide (₱507.7M in equipment value at ₱12,088/unit), with a serviceable obtainable market (SOM) targeted at 58 units in Caloocan City by year five (₱701,104).
 - **Buyer & Affordability:** Barangay councils act as primary buyers using their 20% Development Fund; equipping target units requires less than 0.2% of local development allocations.
-- **Competitive Edge & Cost:** Delivers soluble calcium at ₱5.55/g Ca (or ₱2.77/g cash cost), significantly outperforming commercial liquid alternatives (₱32.00–₱36.00/g Ca) while providing automated concentration tracking that would be unavailable in manual DIY preparations.
+- **Competitive Edge & Cost:** Delivers soluble calcium at ₱11.28/g Ca on a fully loaded five-year TCO basis (₱5.55/g variable cost; ₱2.77/g cash cost), significantly outperforming commercial liquid alternatives (₱32.00–₱36.00/g Ca) while providing automated concentration tracking unavailable in manual DIY preparations.
 - **Regulatory & Adoption Strategy:** Jurisdiction sits under DA-BAFS rather than the FPA, and organic certification is explicitly placed outside project scope. Deployment relies on a phased adoption pathway starting with a single-unit pilot in Barangay 173.
 
 
@@ -49,23 +49,23 @@ The market sizing and the comparator analysis both depend on the product being s
 
 | **Parameter** | **Specification** |
 | --- | --- |
-| **Feedstock** | Waste chicken eggshell (Gallus gallus domesticus), white or brown treated identically, 95% CaCO₃ design purity |
+| **Feedstock** | Primary validated baseline: waste chicken eggshell (*Gallus gallus domesticus*), white or brown treated identically, 95% CaCO₃ design purity (~94% characterized by Kalaycı et al., 2025). Supplementary architecturally supported profiles (`EV09`): clean quail (*Coturnix japonica*) and clean, unsalted duck (*Anas platyrhynchos* / *Cairina moschata*) eggshells from food-service waste (noting Philippine duck inventory of ~14.01 million birds and 12.5 thousand metric tons in Q1 2025 per PSA data, though most commercial duck waste is salted or incubated). |
 | **Extractant** | Commercial Philippine cane vinegar (Suka ng Tubo), 4.5% w/v acetic acid, within the 4.0–5.0% retail band |
-| **Product** | Liquid calcium acetate concentrate at 12.76 g Ca per litre |
-| **Batch** | 134.2 g dried shell into 4.0 L vinegar, yielding 51.06 g elemental calcium |
-| **Excluded from scope** | Non-chicken eggshell; bone, clam and oyster shell; glacial, synthetic, industrial and flavoured vinegars |
+| **Product** | Liquid calcium acetate concentrate at 12.76 g Ca per litre (chicken baseline; 10.08–12.63 g Ca/L sensitivity range for uncompensated clean duck/quail charges) |
+| **Batch** | 134.2 g dried shell into 4.0 L vinegar, yielding 51.06 g elemental calcium (chicken baseline) |
+| **Excluded from scope** | Salted duck eggs (*itlog na maalat*, Mopera et al., 2021; Li et al., 2022; Wang et al., 2024; corroborated by earlier salting study Kaewmanee et al., 2009), pidan/century eggs, tissue-contaminated *balut* shells; bone, clam and oyster shell; glacial, synthetic, industrial and flavoured vinegars |
 | **Units built** | **One.** The six-unit configuration in the sizing below is an illustrative scale-up scenario, not constructed in this study |
 
 **3.  Market sizing**
 
-TAM ₱507.6 million in equipment across 42,004 barangays; SAM ₱20.67 million across NCR; SOM 58 units in Caloocan by year five.
+TAM ₱507.7 million in equipment across 42,004 barangays; SAM ₱20.67 million across NCR; SOM 58 units in Caloocan by year five.
 
 
-*Figure 1. Market sizing funnel at ₱12,088.00 per unit. Each tier is produced by a stated filter, so the narrowing is a chain of criteria rather than an assertion. Full study, Section 6.*
+*Figure 1. Market sizing funnel at ₱12,088.00 per unit. Each tier is produced by a stated filter, so the narrowing is a chain of criteria rather than an assertion. Five-year values (₱2.87 B TAM; ₱116.9 M SAM) reflect standalone single-unit five-year expenditure (`CAPEX + 5 × OPEX ≈ ₱68,382/unit`; shared-backend 6-unit clusters would lower five-year TAM/SAM proportionally). Full study, Section 6.*
 
 | **Tier** | **Basis** | **Count** | **Equipment value** | **Five-year value** |
 | --- | --- | ---: | ---: | ---: |
-| **TAM** | All Philippine barangays, each directed by DILG MC No. 2023-001 to establish a community garden | 42,004 | ₱507.6 M | ₱2.87 B |
+| **TAM** | All Philippine barangays, each directed by DILG MC No. 2023-001 to establish a community garden | 42,004 | ₱507.7 M | ₱2.87 B |
 | **SAM** | NCR: reliable grid power, connectivity, a barangay with a development fund, and an existing garden programme | 1,710 | ₱20.67 M | ₱116.9 M |
 | **SOM yr 1** | Caloocan, 3% of 193 barangays | 6 | ₱72,528 | — |
 | **SOM yr 3** | Caloocan, 15% | 29 | ₱350,552 | — |
@@ -102,7 +102,7 @@ No direct competitor exists. The real competitor is the free manual preparation,
 
 | **Alternative** | **₱/g Ca** | **Concentration known?** | **Automated?** | **Available in PH?** |
 | --- | ---: | --- | :---: | --- |
-| **Eggsfert** | **5.55** (2.77 cash) | **Yes, measured with stated uncertainty** | Yes | Prototype |
+| **Eggsfert** | **11.28** (5-yr TCO; 5.55 var / 2.77 cash) | **Yes, measured with stated uncertainty** | Yes | Prototype |
 | Manual WCA / KNF / JADAM preparation | \~2.8 (acid only) | No | No | Recipe, not a product |
 | NutriHydro NH Bio CalBor Supreme, 3% Ca | 32.00–36.00 | Yes, label declared | n/a | Yes, verified |
 | NutriHydro NH Bio CalMag Protect+ | \~₱1,200–1,500/L | Yes | n/a | Yes, verified |
@@ -151,22 +151,28 @@ No FPA or BAFS provision exempting non-commercial production and free distributi
 
 ·   The binding constraint is adoption, not technology, cost or market size.
 
-**References**
+**References (Primary Supporting Studies, 2021–2026)**
+
+*Note: References below include primary 2021–2026 studies cited directly in this panel edition as well as supporting references from the corresponding full Market Feasibility Study.*
 
 
 Briones, R. M. (2024). Prospects for widespread adoption of organic-based fertilizers in the Philippines (PIDS Discussion Paper Series No. 2024-30). Philippine Institute for Development Studies.
 
 Fernandez, A. M., Matuguinas, J. P. L., Cobrado, J. S., Ambit, J. P. R., Basu, S., & Zandi, P. (2025). Revitalizing degraded soils: Utilizing soil conditioner for sustainable pechay production. International Journal on Agricultural Sciences, 16(1), Article 107. https://doi.org/10.53390/ijas.2025.16107
 
-Hitalia, M. C., & Laborte, A. C. (2025). Effects of various calcium sources and application methods on the growth, yield, and fruit quality of tomato (Solanum lycopersicum L.). International Journal of Biosciences, 27(6), 251–272. https://doi.org/10.12692/ijb/27.6.251-272
+Jing, T., Li, J., He, Y., Shankar, A., Saxena, A., Tiwari, A., Maturi, K. C., Solanki, M. K., Singh, V., Eissa, M. A., Ding, Z., Xie, J., & Awasthi, M. K. (2024). Role of calcium nutrition in plant physiology: Advances in research and insights into acidic soil conditions — A comprehensive review. Plant Physiology and Biochemistry, 210, Article 108602. https://doi.org/10.1016/j.plaphy.2024.108602
 
-Jing, T., Li, J., He, Y., Shankar, A., Saxena, A., Tiwari, A., Maturi, K. C., Solanki, M. K., Singh, V., Eissa, M. A., Ding, Z., Xie, J., & Awasthi, M. K. (2024). Role of calcium nutrition in plant physiology: Advances in research and insights into acidic soil conditions — A comprehensive review. Plant Physiology and Biochemistry, 209, 108602. https://doi.org/10.1016/j.plaphy.2024.108602
-
-Kalaycı, T., Türköz Altuğ, D., Kaya Kınaytürk, N., & Tunalı, B. (2025). Characterization and potential usage of selected eggshell species. Scientific Reports, 15, Article 87786-y. https://doi.org/10.1038/s41598-025-87786-y
+Kalaycı, T., Türköz Altuğ, D., Kaya Kınaytürk, N., & Tunalı, B. (2025). Characterization and potential usage of selected eggshell species. Scientific Reports, 15(1), Article 6241. https://doi.org/10.1038/s41598-025-87786-y
 
 Kemp, S. (2025). Digital 2026: The Philippines. DataReportal. https://datareportal.com/reports/digital-2026-philippines
 
+Laborte, A. C., & Hitalia, M. C. (2025). Effects of various calcium sources and application methods on the growth, yield, and fruit quality of tomato (Solanum lycopersicum L.). International Journal of Biosciences, 27(6), 251–272. https://doi.org/10.12692/ijb/27.6.251-272
+
+Li, X., Chen, S., Yao, Y., Wu, N., Xu, M., Zhao, Y., & Tu, Y. (2022). The quality characteristics formation and control of salted eggs: A review. Foods, 11(19), Article 2949. https://doi.org/10.3390/foods11192949
+
 Mastul, A.-R. H., Awae, A., Bara, Z. J., & Yaro, Y. (2023). The use of IoT on smart agriculture in the Philippines: A narrative review. Bincang Sains dan Teknologi. https://journal.iistr.org/index.php/BST/article/view/416
+
+Mopera, L. E., Saludo, P. M., Flores, F. P., Oliveros, B. R. R., & Tan, W. T. (2021). Physicochemical, nutritional and sensory qualities of salted Philippine mallard duck (Anas platyrhynchos L.) eggs. Food Research, 5(4), 279–287. https://doi.org/10.26656/fr.2017.5(4).025
 
 Rahouma, K. (2025). Estimating the weight percentage of acetic acid in samples of commercial vinegar from local markets in Tripoli. Alqalam Journal of Medical and Applied Sciences, 8(2), 576–580. https://doi.org/10.54361/ajmas.258207
 
@@ -174,6 +180,12 @@ Saraliev, P., Kolev, N., Vlahova-Vangelova, D., Dragoev, S., & Balev, D. (2025).
 
 Silva, J. K. de O., Bittencourt, C., Simões, A. Z., & Alves, A. P. R. (2026). Determination of the processing route for obtaining calcium acetate from eggshell waste. Sustainability, 18(3), Article 1448. https://doi.org/10.3390/su18031448
 
+Wang, X., Zhang, J., Vidyarthi, S. K., Xu, M., Liu, Z., Zhang, C., & Xiao, H. (2024). A comprehensive review on salted eggs: Quality formation mechanisms, innovative pickling technologies and value-added applications. Sustainable Food Technology, 2(5), 1409–1427. https://doi.org/10.1039/d4fb00129j
+
 Wu, C., Xia, N., & Wang, W. (2025). Exogenous calcium on calcium accumulation, uptake and utilization in tomato. Horticulturae, 11(8), Article 986. https://doi.org/10.3390/horticulturae11080986
+
+**Other Supporting Studies (Pre-2021)**
+
+Kaewmanee, T., Benjakul, S., & Visessanguan, W. (2009). Effect of salting processes on chemical composition, textural properties and microstructure of duck egg. Journal of the Science of Food and Agriculture, 89(4), 625–633. https://doi.org/10.1002/jsfa.3492
 
 

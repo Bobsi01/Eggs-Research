@@ -14,14 +14,14 @@ This document presents an executive summary of the operational feasibility study
 
 **Executive Summary**
 
-- **System Specification & Edge Architecture:** Driven by a  ESP32-S3-N16R8 controller with a 5.0-inch local touchscreen HMI and React Native mobile connectivity, the system is designed to process 134.2 g of dried shell in 4.0 L of 4.5% w/v cane vinegar over 24–29 hours per batch with full offline operational capability.
+- **System Specification & Edge Architecture:** Driven by an ESP32-S3-N16R8 controller with a 5.0-inch local touchscreen HMI and React Native mobile connectivity, the system is designed to process 134.2 g of dried shell in 4.0 L of 4.5% w/v cane vinegar over 24–29 hours per batch with full offline operational capability.
 - **Role Division & Operational Training:** Operations will require 1.0 h operator time and 0.5 h feedstock collection. Barangay agricultural officers will manage loading, basic hardware maintenance, and two-point pH buffer calibration, while community gardeners will receive automated batch completion alerts and crop-specific dilution guidance via the mobile application.
-- **Operating Environment & Hazard Mitigations:** Require continuous 220 V AC mains power and a sheltered indoor site. Key hazards are mitigated through embedded hardware/software mechanisms: recursive Kalman filtering against sensor noise, pH interlocks (>5.8 pH) against phytotoxic acid excess, 80-mesh stainless inline filters against valve clogging, and local telemetry buffering during network loss.
+- **Operating Environment & Hazard Mitigations:** Require continuous 220 V AC mains power and a sheltered indoor site. Key hazards are mitigated through embedded hardware/software mechanisms: recursive Kalman filtering against sensor noise, candidate pH interlocks (≥ 5.8 pH, with physical drain actuation compile-time disabled via `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` pending `HD01-HD06`/`EV01-EV10` sign-off) against phytotoxic acid excess, 80-mesh stainless inline filters against valve clogging, and local telemetry buffering during network loss.
 - **Maintenance & Regulatory Strategy:** Routine maintenance centers on per-batch pH/load cell calibration, filter cleaning, and periodic probe replacement (\~150 batches), with single solenoid replacement at Year 3. Regulatory compliance aligns with RA 9003 for waste feedstock diversion under DA-BAFS jurisdiction, maintaining product safety without triggering commercial fertilizer registration requirements during pilot deployment.
 
 **The operational question**
 
-Can a barangay actually run this — with the staff it has, the power and connectivity it has, and the training a volunteer operator can absorb? The answer rests on two design choices: the reactor decides for itself when a batch is finished, and it can be operated entirely from a touchscreen on the machine with no network at all.
+Can a barangay actually run this — with the staff it has, the power and connectivity it has, and the training a volunteer operator can absorb? The answer rests on two design choices: the reactor evaluates candidate completion locally on-device under a deterministic seven-state monitoring FSM (gating any future drain actuation behind hardware and safety sign-off), and it can be operated entirely from a touchscreen on the machine with no network at all.
 
 
 
@@ -29,8 +29,8 @@ Can a barangay actually run this — with the staff it has, the power and connec
 
 | **Attribute** | **Specification** |
 | --- | --- |
-| **Inputs** | Waste chicken eggshell (white or brown, \~95% CaCO₃) and commercial cane vinegar at 4.5% w/v acetic acid |
-| **Batch** | 134.2 g dried shell into 4.0 L vinegar in a 5.0 L vessel; approximately 24 to 29 hours |
+| **Inputs** | Primary baseline: waste chicken eggshell (white or brown, ~95% CaCO₃ design baseline vs. ~94% in Kalaycı et al., 2025) and 4.5% w/v cane vinegar. Supplementary `EV09`-gated profiles: clean quail (*Coturnix japonica*) and clean, unsalted duck (*Anas platyrhynchos*) eggshells; salted (*itlog na maalat*), pidan, and *balut* duck shells are strictly rejected at intake. |
+| **Batch** | 134.2 g dried shell into 4.0 L vinegar in a 5.0 L vessel; ~24–29 hours chicken baseline (conditional rescaled sensitivity: ~7.3 h quail; ~63–89 h clean duck, which increases continuous mains-power exposure and requires extended creep/evaporation verification prior to enabling) |
 | **Output** | Liquid calcium acetate at 12.76 g Ca/L, 51.06 g Ca per batch, with a stated concentration and dilution ratio |
 | **Controller** | ESP32-S3-N16R8 integrated controller-and-display board (ESP32-S3 class) |
 | **Local interface** | On-Device HMI on the board’s own 5.0-inch panel — full operation with no network |
@@ -63,9 +63,9 @@ Each operational hazard will be answered by a specific mechanism, not by an inst
 | --- | --- |
 | Manual preparations have unknown concentration, risking crop burn | The soft sensor estimates concentration and the application computes a crop-specific dilution ratio with a conservative 15% agronomic safety margin, so a recommendation at the upper bound of estimation error is still more dilute than the crop tolerance limit |
 | Sensor noise risks early or late termination | Sampling inhibited during crushing, 5-point median pre-filter, then a recursive Kalman filter; a shrinking-core model identifies the plateau. All on the device |
-| Acid dosed in excess leaves residual free acid — the actual cause of leaf burn | pH safety interlock: no automatic drain below pH 5.8 even at a mass-loss plateau. Acid-excess warning raised; operator prompted to add supplementary crushed shell |
-| Shell fragments obstruct the drain valve | 80-mesh (177 µm) inline stainless filter upstream of the valve and a 15° conical sump; filter inspected and rinsed in the post-batch routine |
-| High ambient temperature shifts rate and accelerates evaporation | Continuous temperature logging, Arrhenius rate correction, evaporation baseline subtraction, and a thermal warning with drain inhibit above 45 °C. No thermal actuation exists, so the response is to warn and withhold rather than to correct |
+| Acid dosed in excess leaves residual free acid — the actual cause of leaf burn | Fail-closed monitoring FSM (`BOOT_SAFE` through `COMPLETE_RECORDED`) with physical actuation disabled by default (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`) pending hardware/evidence gates (`HD01-HD06`, `EV01-EV10`); historical candidate pH ≥ 5.8 interlock retained as a non-relaxed target requiring operator/lab verification before dispensing |
+| Shell fragments obstruct the drain valve | 80-mesh (177 µm) inline stainless filter upstream of the valve and a 15° conical sump; filter inspected and rinsed in the post-batch routine (additional fine-particle and membrane inspection required if quail or duck profiles are later enabled) |
+| High ambient temperature shifts rate and accelerates evaporation | Continuous temperature logging, Arrhenius rate correction, evaporation baseline subtraction, and candidate thermal drain inhibit above 45 °C. No thermal actuation exists, so the response is to warn, widen uncertainty, and hold for operator review |
 | Intermittent connectivity in community gardens | Edge autonomy: batches complete offline, telemetry stored locally and reconciled by an acknowledge-before-delete protocol that cannot duplicate or lose records |
 | Sensor calibration drift across batches | Mandatory calibration prompts in the On-Device HMI; two-point pH buffer calibration at 4.0 and 7.0 and tare-weight procedure. Fratz-Berilla et al. (2024) document accuracy loss with batch age |
 
@@ -92,7 +92,7 @@ Each operational hazard will be answered by a specific mechanism, not by an inst
 
 ·   RA 9003, the Ecological Solid Waste Management Act, and MMDA Regulation 99-004 provide the compliance basis for the feedstock arrangement. Segregation compliance is a prerequisite for Metro Manila business permit renewal, which is what makes a non-monetary supplier incentive work.
 
-·   Waste diversion is framed as statutory compliance, not as financial return. The full six-unit modelled configuration would divert 19.32 kg per year — worth ₱386.40 even at a generous rate. The study does not claim otherwise.
+·   Waste diversion is framed as statutory compliance, not as financial return. The full six-unit modelled configuration would divert 19.32 kg per year — worth roughly ₱7.73/yr at a ₱400/tonne tipping fee (₱1.29/yr per unit), or at most ₱386.40/yr (₱64.40/yr per unit) even at an illustrative ₱20/kg upper-bound sensitivity. The study does not claim otherwise.
 
 ·   Jurisdiction over organic inputs sits with DA-BAFS rather than the FPA following RA 10068. Calcium acetate is not an authorised input under international organic standards, and the study therefore claims only that the product is a waste-derived, locally produced liquid calcium input.
 
@@ -111,7 +111,9 @@ Each operational hazard will be answered by a specific mechanism, not by an inst
 | **Safety** | **Managed** — food-grade reagent at 4.5% w/v, two fail-safe interlocks, no mineral acid anywhere in the process |
 
 
-**References**
+**References (Primary Supporting Studies, 2021–2026)**
+
+*Note: References below include primary 2021–2026 studies cited directly in this panel edition as well as supporting operational and instrumentation references from the corresponding full Operational Feasibility Study.*
 
 
 Demiroglou, V., Manzoni, P., & Tsaoussidis, V. (2023). A combined MQTT 5.0 and DTN architecture for mobile edge IoT nodes. In Proceedings of the 2023 IEEE World Forum on Internet of Things (WF-IoT). IEEE. https://doi.org/10.1109/wf-iot58464.2023.10539391
@@ -128,7 +130,7 @@ Ikiz, B., Daşgan, H. Y., & Öz, B. C. (2024). Mitigating tipburn through foliar
 
 Janratchakool, W., Jansengrat, P., Boonmee, K., Sarasureeporn, W., Yoosooka, B., Rattanaloeadnusorn, S., Krohkaew, J., Thwe, Y., & Crisnapati, P. N. (2024). IoT-enabled bio-organic fertilizer monitoring for residual palm materials for sustainable agriculture. International Journal of Engineering Trends and Technology, 72(4), 67–73. https://doi.org/10.14445/22315381/ijett-v72i4p107
 
-Kalaycı, T., Türköz Altuğ, D., Kaya Kınaytürk, N., & Tunalı, B. (2025). Characterization and potential usage of selected eggshell species. Scientific Reports, 15, Article 87786-y. https://doi.org/10.1038/s41598-025-87786-y
+Kalaycı, T., Türköz Altuğ, D., Kaya Kınaytürk, N., & Tunalı, B. (2025). Characterization and potential usage of selected eggshell species. Scientific Reports, 15(1), Article 6241. https://doi.org/10.1038/s41598-025-87786-y
 
 Prokudina, N. A., & Gabisov, A. S. (2024). Peculiarities of calcite interaction with carboxylic acids. Fine Chemical Engineering, 5(1). https://doi.org/10.37256/fce.5120244171
 

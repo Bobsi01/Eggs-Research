@@ -12,7 +12,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 | • Batch Initialization & Tare | • Batch Completion Notifications |
 | • Live Gravimetric HMI Telemetry | • Bottle QR Scanner & Label Info |
 | • Soft-Sensing & Kinetic Forecast | • Smart Crop Dilution Calculator |
-| • Solenoid Valve Control / Override | • Plant Application Guidelines |
+| • Supervised Endpoint Review & Fault Hold | • Plant Application Guidelines |
 | • EDTA Titration Data Entry | • Offline Calculation Engine |
 
 
@@ -38,7 +38,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 | --- | --- |
 | **1** | Tabletop reactor (ESP32, load cell, pH probe, temperature sensor) producing a timestamped telemetry stream. |
 | **2** | Soft-sensor model converting cumulative  loss to fractional conversion and live . |
-| **3** | Kalman-filter rate estimation, shrinking-core completion prediction, and automatic drain at equilibrium. |
+| **3** | Kalman-filter rate estimation, kinetic completion forecast, and 7-state monitoring endpoint review (drain gated behind `HD01-HD06`/`EV01-EV10` sign-off). |
 | **4** | Thirty paired batches validated against EDTA complexometric titration (triplicate) to quantify accuracy. |
 | **5** | Manual vs. Eggsfert comparison of cycle time, calcium yield, and batch-to-batch variance. |
 | **6** | FastAPI/REST backend and cross-platform mobile application (officer HMI mode and gardener mode) with concentration label and dilution ratio. |
@@ -52,7 +52,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 | **Track A** | **Mobile HMI for Agricultural Officers** |  |
 | **EP-01** | Batch Initialization & Load Cell Calibration | US-OFC-01 |
 | **EP-02** | Real-Time Reaction Telemetry & Soft-Sensing | US-OFC-02, US-OFC-03 |
-| **EP-03** | Kinetic Prediction & Automated Draining Control | US-OFC-04, US-OFC-05 |
+| **EP-03** | Kinetic Prediction & Supervised Endpoint Control | US-OFC-04, US-OFC-05 |
 | **EP-04** | Laboratory EDTA Titration & Historical Data Archival | US-OFC-06 |
 | **Track B** | **Mobile Experience for Community Gardeners** |  |
 | **EP-05** | Batch Readiness & Distribution Notifications | US-GAR-01 |
@@ -73,7 +73,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **So that** gravimetric carbon dioxide tracking begins from an accurate, calibrated baseline.
 - **Acceptance Criteria (Gherkin):**
     - **AC-OFC-01.0:** Given the mobile app is opened, when accessing the Reactor HMI section, then the app prompts for an authorized Operator PIN/credentials, ensuring Community Gardeners cannot access reactor controls or trigger solenoid valves.
-    - **AC-OFC-01.1:** Given the reactor is powered on and connected via WiFi/Bluetooth, when the officer opens "New Batch" in the mobile app, inputs eggshell mass (g) and acid volume (mL), and taps "Tare & Start", then the load cell resets to 0.00 g and a unique batch\_id is created in the database.
+    - **AC-OFC-01.1:** Given the reactor is powered on and connected via WiFi/Bluetooth, when the officer opens "New Batch" in the mobile app, selects the validated feedstock profile (chicken baseline; supplementary clean quail or clean unsalted duck profiles remain locked behind `EV09` calibration approval, with an explicit intake checklist rejecting salted *itlog na maalat*, pidan, and *balut* shells), inputs eggshell mass (g) and acid volume (mL), and taps "Tare & Start", then the load cell records the baseline and a unique `batch_id` and `baseline_id` are created in `MONITORING` state.
     - **AC-OFC-01.2:** Given the load cell reading is unstable or drifting before start, then the mobile screen displays a calibration warning before allowing the operator to proceed.
 
 
@@ -105,7 +105,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 
 ### **US-OFC-04: Shrinking-Core Predictive Time-to-Completion**
 
-- **Epic:** EP-03 Kinetic Prediction & Automated Draining Control
+- **Epic:** EP-03 Kinetic Prediction & Supervised Endpoint Control
 - **Priority (MoSCoW):** Must Have
 - **Linked Objective / Scope:** Specific Objective 3 & Scope 3
 - **User Story:**
@@ -116,18 +116,18 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **AC-OFC-04.1:** Given the reaction reaches 15% conversion, when early telemetry is fitted to the kinetic curve, then the mobile app displays an estimated time remaining countdown (e.g., "Est. Completion: 45 minutes").
     - **AC-OFC-04.2:** Given temperature shifts affect the reaction rate, then the model re-estimates parameters and dynamically updates the countdown.
 
-### **US-OFC-05: Automated Endpoint Draining & Solenoid Override**
+### **US-OFC-05: Candidate Endpoint Review & Supervised Drain Gate**
 
-- **Epic:** EP-03 Kinetic Prediction & Automated Draining Control
+- **Epic:** EP-03 Kinetic Prediction & Supervised Endpoint Control
 - **Priority (MoSCoW):** Must Have
 - **Linked Objective / Scope:** Specific Objective 3 & Scope 4
 - **User Story:**
     - **As an** Operator,
-    - **I want** the app to alert me when the machine reaches equilibrium and automatically opens the drain valve, with a manual override button,
-    - **So that** fertilizer is drained at peak chemical yield without human attendance.
+    - **I want** the app and On-Device HMI to alert me when the monitoring state machine enters `CANDIDATE_REVIEW` (with hardware-gated drain control disabled by default until safety sign-off),
+    - **So that** batches are reviewed and harvested safely without premature acidic dispensing.
 - **Acceptance Criteria (Gherkin):**
-    - **AC-OFC-05.1:** Given the onboard Kalman filter detects that reaction rate (dM/dt) has plateaued below the chemical equilibrium threshold, when the ESP32 activates the drain valve relay, then the mobile app status transitions to "Batch Drained & Completed".
-    - **AC-OFC-05.2:** Given an emergency or abnormal sensor reading, when the operator taps "Force Drain / Emergency Stop" on the phone, then an immediate override command is transmitted to open/close the solenoid valve.
+    - **AC-OFC-05.1:** Given the onboard 7-state monitoring FSM (`BOOT_SAFE`, `IDLE_SAFE`, `MONITORING`, `CANDIDATE_REVIEW`, `HOLD_REVIEW`, `FAULT_LATCHED`, `COMPLETE_RECORDED`) satisfies configured rate-stability and pH-window criteria, then the system enters `CANDIDATE_REVIEW`, notifies the operator, keeps automatic actuation disabled (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`) until `HD01-HD06`/`EV01-EV10` sign-off, and records `COMPLETE_RECORDED` only after explicit operator/laboratory disposition.
+    - **AC-OFC-05.2:** Given an emergency or abnormal sensor reading (e.g., thermal warning or sensor fault), then the FSM latches `HOLD_REVIEW` or `FAULT_LATCHED`, disables dependent estimates, and requires physical hardware E-stop/inspection and explicit acknowledgement before returning to `IDLE_SAFE`.
 
 ### **US-OFC-06: EDTA Titration Data Entry & CSV Dataset Export**
 
@@ -217,7 +217,7 @@ Each Specific Objective in the Eggsfert project proposal is mapped to the scope 
 | --- | --- | --- | --- | --- |
 | **Objective 1:** Gravimetric tracking of , pH, and temp telemetry via ESP32. | Scope 1, 2 | ESP32 Firmware + Sensors + Mobile HMI Screen | US-OFC-01, US-OFC-02 | End-to-end telemetry streaming; update interval ; zero-tare check. |
 | **Objective 2:** Soft-sensor model for fractional conversion & . | Scope 3 | Python Kinetic Engine + Mobile HMI View | US-OFC-03 | Real-time calculation accuracy vs. gravimetric mass-loss steps. |
-| **Objective 3:** Kalman filter rate estimation, completion ETA, and auto-drain. | Scope 3, 4 | Kalman Module + Shrinking-Core Model + Relay | US-OFC-04, US-OFC-05 | Completion countdown accuracy ($\pm 10\%$); solenoid actuation at rate plateau. |
+| **Objective 3:** Kalman filter rate estimation, completion forecast, and supervised endpoint gating. | Scope 3, 4 | Kalman Module + Kinetic Model + 7-State Monitoring FSM | US-OFC-04, US-OFC-05 | Completion forecast verification; `CANDIDATE_REVIEW` gating with `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` in monitoring mode. |
 | **Objectives 4 & 5:** 30-batch EDTA titration comparison and variance reduction. | Scope 6, 10 | Mobile Titration Input Form + CSV Exporter | US-OFC-06 | Triplicate titration entry; automatic MAPE computation and .CSV export. |
 | **Objective 6:** Cross-platform mobile app with notifications & calculated dilution ratios. | Scope 7, 8 | Mobile Push Service + QR Scanner + Dilution Engine | US-GAR-01, US-GAR-02, US-GAR-03, US-GAR-04, US-GAR-05 | Push alert delivery test; mathematical dilution verification (g/L → mL/L). |
 | **Objective 7:** Pot-trial evidence and public release of the reaction-curve dataset. | Scope 9, 10 | CSV Exporter + Crop Guidance Content | US-OFC-06, US-GAR-04 | Exported dataset ready for public release; application guidance reflects pot-trial findings. |
