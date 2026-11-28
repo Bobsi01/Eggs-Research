@@ -1,0 +1,243 @@
+## **User Stories**
+
+
+## **1. System Architecture & Persona Profiles**
+
+The Eggsfert software ecosystem is built as a unified cross-platform mobile application connected to a Python/FastAPI backend and an ESP32 microcontroller governing the tabletop reactor. To eliminate the historical 50-fold dilution variance in natural farming, the mobile application provides Role-Based Access Control (RBAC) serving two key personas through specialized interface modes.
+
+### **EGGSFERT UNIFIED MOBILE APPLICATION**
+
+| **OFFICER / HMI MODE (Barangay Agricultural Officer)** | **GARDENER MODE (Community Urban Gardener)** |
+| --- | --- |
+| • Batch Initialization & Tare | • Batch Completion Notifications |
+| • Live Gravimetric HMI Telemetry | • Bottle QR Scanner & Label Info |
+| • Soft-Sensing & Kinetic Forecast | • Smart Crop Dilution Calculator |
+| • Solenoid Valve Control / Override | • Plant Application Guidelines |
+| • EDTA Titration Data Entry | • Offline Calculation Engine |
+
+
+
+
+
+
+### **Persona Details**
+
+| **Attribute** | **PERSONA 1: Barangay Agricultural Officer / Reactor Operator** | **PERSONA 2: Community Urban Gardener** |
+| --- | --- | --- |
+| **Access Mode** | Officer / Mobile HMI Mode | Gardener Mode (public / resident access). |
+| **Operational Context** | Operates the physical Eggsfert tabletop reactor at the barangay hall, community nursery, or agricultural station. | Backyard growers, container gardeners, and community plot caretakers in the barangay. |
+| **Core Responsibilities** | Loads raw eggshells and acetic acid, zeroes the load cell, monitors real-time telemetry curves (mass-loss , pH, temperature), tracks the kinetic time-to-completion, supervises automated draining at equilibrium, and logs EDTA laboratory titration values. | Receives mobile push notifications when fertilizer batches are harvested, scans bottle QR codes to view verified calcium concentration (), and uses the dilution calculator to mix exact, safe dosages for target crops. |
+
+
+
+
+
+### **Proposal Specific Objectives (Reference)**
+
+| **SO** | **Proposal Specific Objective (Summary)** |
+| --- | --- |
+| **1** | Tabletop reactor (ESP32, load cell, pH probe, temperature sensor) producing a timestamped telemetry stream. |
+| **2** | Soft-sensor model converting cumulative  loss to fractional conversion and live . |
+| **3** | Kalman-filter rate estimation, shrinking-core completion prediction, and automatic drain at equilibrium. |
+| **4** | Thirty paired batches validated against EDTA complexometric titration (triplicate) to quantify accuracy. |
+| **5** | Manual vs. Eggsfert comparison of cycle time, calcium yield, and batch-to-batch variance. |
+| **6** | FastAPI/REST backend and cross-platform mobile application (officer HMI mode and gardener mode) with concentration label and dilution ratio. |
+| **7** | Replicated pot trial against an untreated control and a commercial calcium foliar product; open reaction-curve dataset. |
+
+
+## **2. Epic Breakdown**
+
+| **Epic** | **Name** | **User Stories** |
+| --- | --- | --- |
+| **Track A** | **Mobile HMI for Agricultural Officers** |  |
+| **EP-01** | Batch Initialization & Load Cell Calibration | US-OFC-01 |
+| **EP-02** | Real-Time Reaction Telemetry & Soft-Sensing | US-OFC-02, US-OFC-03 |
+| **EP-03** | Kinetic Prediction & Automated Draining Control | US-OFC-04, US-OFC-05 |
+| **EP-04** | Laboratory EDTA Titration & Historical Data Archival | US-OFC-06 |
+| **Track B** | **Mobile Experience for Community Gardeners** |  |
+| **EP-05** | Batch Readiness & Distribution Notifications | US-GAR-01 |
+| **EP-06** | Batch Label Verification & Smart Dilution Calculator | US-GAR-02, US-GAR-03, US-GAR-05 |
+| **EP-07** | Crop Agronomic Application Guidance | US-GAR-04 |
+
+
+## **3. Mobile User Stories: Barangay Agricultural Officer (HMI Mode)**
+
+### **US-OFC-01: Mobile Batch Initialization & Gravimetric Tare**
+
+- **Epic:** EP-01 Batch Initialization & Load Cell Calibration
+- **Priority (MoSCoW):** Must Have
+- **Linked Objective / Scope:** Specific Objective 1 & Scope 1
+- **User Story:**
+    - **As a** Barangay Agricultural Officer,
+    - **I want to** initialize a batch, input raw material weights, and tare the load cell via the mobile app,
+    - **So that** gravimetric carbon dioxide tracking begins from an accurate, calibrated baseline.
+- **Acceptance Criteria (Gherkin):**
+    - **AC-OFC-01.0:** Given the mobile app is opened, when accessing the Reactor HMI section, then the app prompts for an authorized Operator PIN/credentials, ensuring Community Gardeners cannot access reactor controls or trigger solenoid valves.
+    - **AC-OFC-01.1:** Given the reactor is powered on and connected via WiFi/Bluetooth, when the officer opens "New Batch" in the mobile app, inputs eggshell mass (g) and acid volume (mL), and taps "Tare & Start", then the load cell resets to 0.00 g and a unique batch\_id is created in the database.
+    - **AC-OFC-01.2:** Given the load cell reading is unstable or drifting before start, then the mobile screen displays a calibration warning before allowing the operator to proceed.
+
+
+### **US-OFC-02: Real-Time Mobile HMI Telemetry Stream**
+
+- **Epic:** EP-02 Real-Time Reaction Telemetry & Soft-Sensing
+- **Priority (MoSCoW):** Must Have
+- **Linked Objective / Scope:** Specific Objective 1 & Scope 2, 7
+- **User Story:**
+    - **As a** Reactor Operator,
+    - **I want to** view live graphs of cumulative mass loss (), pH, and temperature directly on my smartphone,
+    - **So that** I can monitor reaction safety and progress without needing a dedicated desktop computer.
+- **Acceptance Criteria (Gherkin):**
+    - **AC-OFC-02.1:** Given an active reaction, when the mobile HMI screen is open, then charts for mass loss (g), pH, and temperature (°C) update at least once every 5 seconds over WebSocket/REST without page lag.
+    - **AC-OFC-02.2:** Given telemetry packets cease for > 15 seconds, the app displays: "Telemetry Stream Interrupted — Reconnecting...", and automatically fetches backfilled batch telemetry once the connection is restored.
+
+### **US-OFC-03: Soft-Sensor Calcium Concentration Readout**
+
+- **Epic:** EP-02 Real-Time Reaction Telemetry & Soft-Sensing
+- **Priority (MoSCoW):** Must Have
+- **Linked Objective / Scope:** Specific Objective 2 & Scope 3
+- **User Story:**
+    - **As an** Operator,
+    - **I want to** view live estimates of calcium concentration in grams per liter () and fractional conversion (α),
+    - **So that** I can track current fertilizer strength while the reaction is underway.
+- **Acceptance Criteria (Gherkin):**
+    - **AC-OFC-03.1:** Given timestamped mass-loss data, when processed through the stoichiometric soft-sensor equation, then the mobile HMI displays the instantaneous calcium concentration in  with model confidence bounds.
+    - **AC-OFC-03.2:** Given fractional conversion (α) calculations, the app displays an animated progress ring from 0% to 100% of theoretical yield.
+
+### **US-OFC-04: Shrinking-Core Predictive Time-to-Completion**
+
+- **Epic:** EP-03 Kinetic Prediction & Automated Draining Control
+- **Priority (MoSCoW):** Must Have
+- **Linked Objective / Scope:** Specific Objective 3 & Scope 3
+- **User Story:**
+    - **As an** Operator,
+    - **I want to** view a dynamic completion countdown predicted by the shrinking-core kinetic model,
+    - **So that** I can prepare collection containers and schedule distribution before the reaction ends.
+- **Acceptance Criteria (Gherkin):**
+    - **AC-OFC-04.1:** Given the reaction reaches 15% conversion, when early telemetry is fitted to the kinetic curve, then the mobile app displays an estimated time remaining countdown (e.g., "Est. Completion: 45 minutes").
+    - **AC-OFC-04.2:** Given temperature shifts affect the reaction rate, then the model re-estimates parameters and dynamically updates the countdown.
+
+### **US-OFC-05: Automated Endpoint Draining & Solenoid Override**
+
+- **Epic:** EP-03 Kinetic Prediction & Automated Draining Control
+- **Priority (MoSCoW):** Must Have
+- **Linked Objective / Scope:** Specific Objective 3 & Scope 4
+- **User Story:**
+    - **As an** Operator,
+    - **I want** the app to alert me when the machine reaches equilibrium and automatically opens the drain valve, with a manual override button,
+    - **So that** fertilizer is drained at peak chemical yield without human attendance.
+- **Acceptance Criteria (Gherkin):**
+    - **AC-OFC-05.1:** Given the onboard Kalman filter detects that reaction rate (dM/dt) has plateaued below the chemical equilibrium threshold, when the ESP32 activates the drain valve relay, then the mobile app status transitions to "Batch Drained & Completed".
+    - **AC-OFC-05.2:** Given an emergency or abnormal sensor reading, when the operator taps "Force Drain / Emergency Stop" on the phone, then an immediate override command is transmitted to open/close the solenoid valve.
+
+### **US-OFC-06: EDTA Titration Data Entry & CSV Dataset Export**
+
+- **Epic:** EP-04 Laboratory EDTA Titration & Historical Data Archival
+- **Priority (MoSCoW):** Should Have
+- **Linked Objective / Scope:** Specific Objectives 4, 5 & Scope 6, 10
+- **User Story:**
+    - **As an** Officer / Researcher,
+    - **I want to** enter laboratory EDTA complexometric titration results into the mobile app and export batch logs,
+    - **So that** soft-sensor accuracy is verified against the laboratory reference method and exported.
+- **Acceptance Criteria (Gherkin):**
+    - **AC-OFC-06.1:** Given a completed batch, when the user inputs 3 EDTA titration measurements, then the app calculates the average reference concentration and Mean Absolute Percentage Error (MAPE) against the soft-sensor.
+    - **AC-OFC-06.2:** Given batch logs, when the user taps "Share / Export Batch Data", then the mobile app exports a .CSV file containing timestamped sensor data, soft-sensor estimates, and reference titration results.
+
+## **4. Mobile User Stories: Community Urban Gardener (Gardener Mode)**
+
+### **US-GAR-01: Push Notification for Available Fertilizer**
+
+- **Epic:** EP-05 Batch Readiness & Distribution Notifications
+- **Priority (MoSCoW):** Must Have
+- **Linked Objective / Scope:** Specific Objective 6 & Scope 8
+- **User Story:**
+    - **As a** Community Urban Gardener,
+    - **I want to** receive a push notification on my smartphone when a batch has been harvested, bottled, and marked ready,
+    - **So that** I can collect fresh fertilizer from the barangay station promptly.
+- **Acceptance Criteria (Gherkin):**
+    - **AC-GAR-01.1:** Given a batch has completed draining and the officer confirms bottling in the app, when the batch status is toggled to "Ready for Distribution", then registered gardeners receive a push notification: "Eggsfert Batch \#\[ID\] Ready! Strength: \[X\] g Ca/L".
+    - **AC-GAR-01.2:** Given the gardener opens the app, the home tab shows the latest available batches and current distribution inventory at the barangay hall.
+
+### **US-GAR-02: Bottle QR Code Scanner & Strength Verification**
+
+- **Epic:** EP-06 Batch Label Verification & Smart Dilution Calculator
+- **Priority (MoSCoW):** Must Have
+- **Linked Objective / Scope:** Specific Objective 6 & Scope 8
+- **User Story:**
+    - **As a** Community Urban Gardener,
+    - **I want to** scan the QR code printed on the fertilizer bottle using my phone camera,
+    - **So that** the app automatically loads that specific bottle's verified calcium concentration.
+- **Acceptance Criteria (Gherkin):**
+    - **AC-GAR-02.1:** Given a bottle with an Eggsfert QR code label, when scanned using the mobile app camera, then the app displays the batch ID, verified calcium concentration in , and production date.
+    - **AC-GAR-02.2:** Given camera permissions are unavailable, the gardener can manually type the 6-character batch code printed on the label to retrieve the same specifications.
+
+### **US-GAR-03: Smart Crop Dilution Calculator**
+
+- **Epic:** EP-06 Batch Label Verification & Smart Dilution Calculator
+- **Priority (MoSCoW):** Must Have
+- **Linked Objective / Scope:** Specific Objective 6 & Scope 8
+- **User Story:**
+    - **As a** Community Urban Gardener,
+    - **I want to** select my target crop and input my watering container volume,
+    - **So that** the app calculates the exact milliliters of fertilizer to add, eliminating the 50-fold variance and preventing plant leaf burn.
+- **Acceptance Criteria (Gherkin):**
+    - **AC-GAR-03.1:** Given a loaded batch concentration (e.g., 18.5 g/L), when the gardener selects "Tomato (Foliar Feed)" and enters "1.5 Liters of water", then the app computes and outputs: "Add 18 mL of Eggsfert liquid to 1.5 L of water (Dilution 1:83)".
+    - **AC-GAR-03.2:** The calculation must be derived from target foliar PPM equations rather than static unverified ratios.
+
+### **US-GAR-04: Foliar Application Guide & Deficiency Symptoms**
+
+- **Epic:** EP-07 Crop Agronomic Application Guidance
+- **Priority (MoSCoW):** Should Have
+- **Linked Objective / Scope:** Specific Objectives 6, 7 & Scope 8
+- **User Story:**
+    - **As a** Community Urban Gardener,
+    - **I want to** view plant-specific foliar spray instructions and deficiency photos (e.g., Blossom End Rot),
+    - **So that** I know the right time and frequency to apply fertilizer for optimal plant uptake.
+- **Acceptance Criteria (Gherkin):**
+    - **AC-GAR-04.1:** When viewing a dilution recipe, the app displays application best practices (e.g., "Apply before 8:00 AM or after 4:30 PM; apply once every 7–10 days during flowering/fruiting").
+    - **AC-GAR-04.2:** Given the user selects "Calcium Deficiency Guide", the app provides visual reference images showing Blossom End Rot in tomatoes/peppers and tip burn in leafy greens.
+
+### **US-GAR-05: Offline Calculation Engine**
+
+- **Epic:** EP-06 Batch Label Verification & Smart Dilution Calculator
+- **Priority (MoSCoW):** Should Have
+- **Linked Objective / Scope:** Specific Objective 6 & Scope 8
+- **User Story:**
+    - **As a** Community Urban Gardener,
+    - **I want to** use the dilution calculator without mobile data or internet access,
+    - **So that** I can prepare fertilizer mixtures directly in outdoor garden plots.
+- **Acceptance Criteria (Gherkin):**
+    - **AC-GAR-05.1:** Given no active internet connection, the app retains cached crop presets and allows manual entry of the printed bottle concentration.
+    - **AC-GAR-05.2:** All mathematical dilution calculations execute locally on the phone with zero network latency.
+
+## **5. Requirements Traceability Matrix (RTM)**
+
+Each Specific Objective in the Eggsfert project proposal is mapped to the scope items it covers, the subsystems that realize it, the user stories that specify it, and the benchmark that will be demonstrated at defense.
+
+| **Proposal Specific Objective** | **Scope Item** | **Subsystem / Module** | **Mapped User Stories** | **Defense Verification Benchmark** |
+| --- | --- | --- | --- | --- |
+| **Objective 1:** Gravimetric tracking of , pH, and temp telemetry via ESP32. | Scope 1, 2 | ESP32 Firmware + Sensors + Mobile HMI Screen | US-OFC-01, US-OFC-02 | End-to-end telemetry streaming; update interval ; zero-tare check. |
+| **Objective 2:** Soft-sensor model for fractional conversion & . | Scope 3 | Python Kinetic Engine + Mobile HMI View | US-OFC-03 | Real-time calculation accuracy vs. gravimetric mass-loss steps. |
+| **Objective 3:** Kalman filter rate estimation, completion ETA, and auto-drain. | Scope 3, 4 | Kalman Module + Shrinking-Core Model + Relay | US-OFC-04, US-OFC-05 | Completion countdown accuracy ($\pm 10\%$); solenoid actuation at rate plateau. |
+| **Objectives 4 & 5:** 30-batch EDTA titration comparison and variance reduction. | Scope 6, 10 | Mobile Titration Input Form + CSV Exporter | US-OFC-06 | Triplicate titration entry; automatic MAPE computation and .CSV export. |
+| **Objective 6:** Cross-platform mobile app with notifications & calculated dilution ratios. | Scope 7, 8 | Mobile Push Service + QR Scanner + Dilution Engine | US-GAR-01, US-GAR-02, US-GAR-03, US-GAR-04, US-GAR-05 | Push alert delivery test; mathematical dilution verification (g/L → mL/L). |
+| **Objective 7:** Pot-trial evidence and public release of the reaction-curve dataset. | Scope 9, 10 | CSV Exporter + Crop Guidance Content | US-OFC-06, US-GAR-04 | Exported dataset ready for public release; application guidance reflects pot-trial findings. |
+
+
+
+
+
+## **6. Proposal Constraints Affecting the Software**
+
+The proposal's stated limitations shape what the software can promise. They are listed here so acceptance criteria are read within that scope.
+
+| **Area** | **Constraint** |
+| --- | --- |
+| **Power dependency** | No battery backup: a power outage ruins the batch's data. Edge buffering (US-OFC-02) covers network loss only, not power loss. |
+| **Batch size** | Small laboratory-scale batches of about 1 to 5 liters. Large-scale or continuous production is out of scope. |
+| **Materials** | Only the eggshell and acetic acid mixture is tested. The software is built to accept other materials later, but they are not verified. |
+| **Product type** | A calcium fertilizer to feed plants, not a liming agent for neutralizing acidic soil. The app's dilution guidance is foliar/feeding oriented. |
+| **Agronomic testing** | Single crop, controlled greenhouse, one season. Crop presets in the app beyond the tested crop are reference content only. |
+| **Hardware status** | Indoor academic prototype: not weatherproofed, ruggedized, or certified for commercial fertilizer production. |
+
+
+
