@@ -14,6 +14,7 @@ Read [AGENTS.md](../../../AGENTS.md), [research-integrity](../../rules/research-
    - Operational: extra operator time for pretreatment/sorting, odor/foaming/crushing load differences, and species-profile selection ergonomics on the On-Device HMI.
    - Technical: load-cell capacity headroom, thicker duck-shell crushing torque and diffusion time, quail-shell crushing fines and sediment-filter clogging, and uncalibrated kinetic/interlock bounds.
 4. Keep single-unit deployment distinct from illustrative scale-up scenarios (such as the 6-unit shared-backend cluster) and keep excluded economic sensitivity cases (such as concentrated acid) clearly labeled as non-adopted.
-5. Record every changed assumption in a revision changelog citing the governing source, and flag any unverified commercial comparator price or labor rate before finalizing.
+5. Maintain stakeholder/business prose and clean numeric formatting: express monitoring-only operational limits and system gates in plain workflow language (no raw env vars like `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`, firmware filenames, API routes, or internal `.md` filenames in narrative text — cite companion studies by formal title), never wrap peso amounts, percentages, or gram yields in backticks (`` `...` ``), and keep numeric/currency table columns right-aligned when exporting or syncing to Docs.
+6. Record every changed assumption in a revision changelog citing the governing source, and flag any unverified commercial comparator price or labor rate before finalizing.
 
 Sources: [two_ledger_checklist.md](references/two_ledger_checklist.md), EggsFert Two-Ledger CBA and FF/MF/OF/TF panel methodology.

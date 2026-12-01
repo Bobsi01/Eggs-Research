@@ -22,7 +22,7 @@
   - Exclude salted duck eggs (*itlog na maalat*), century eggs, and unwashed balut waste unless a validated desalination/wash protocol and residual `Na+`/`Cl-` ion assay (not rinse EC alone) prove crop-safe salinity after dilution (`C_final = C_stock / (1 + R) + C_water`).
   - Do not extrapolate chicken-shell crusher torque, foaming freeboard, or EDTA matrix behavior to duck or quail shells without matched bench evidence.
 - Analytical EDTA titration pitfalls: distinguish Patton-Reeder (`calconcarboxylic acid`, CAS `3737-95-9`) from Calcon/Mordant Black 17 (CAS `2538-85-4`); note EBT at pH 10 measures total `Ca+Mg` hardness rather than selective `Ca`; check pigmented/protein-rich quail and duck broths for endpoint obscuration and matrix-spike recovery; check sample volume sufficiency (`15 mL - 3 mL discard = 12 mL < 3 x 5 mL` aliquots); and separate analytical replicates from independent batch replication.
-- Safety and interlock claims: distinguish actual firmware monitoring-only reality (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`) from historical candidate safety gates (`pH >= 5.8`, `T < 45 C`). Note the ideal excess-acid buffer tension (`pH ~ 5.51` at complete conversion of `134.2 g` shell in `4.0 L` `4.5% w/v` vinegar), which neither justifies relaxing the pH floor (e.g., to `5.50`/`5.15`/`5.0`) nor proves `pH >= 5.8` is reachable without excess shell or empirical activity validation. Never exceed the `5 kg` load-cell rating or assert crop-safe dilution ratios without cultivar-specific agronomic validation.
+- Safety and interlock claims: distinguish actual firmware monitoring-only reality (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` in internal code/audit records; installed `T >= 45.0 C` -> `HOLD_REVIEW` firmware gate pending server parity; and installed `pH >= 5.20` `DrainValve` interlock superseding historical `pH >= 5.80`) from unvalidated physical automation guarantees. Note the Davies-shifted equilibrium (`pH_eq ~ 5.40` at `I ~ 0.955 M`, vs. ideal `pH ~ 5.51`, leaving `~0.20 pH` margin against `+/- 0.31 pH` native ADC jitter), which neither justifies relaxing below the installed `5.20` floor nor proves historical `pH >= 5.80` is reachable without excess shell or empirical activity validation. Never exceed the `5 kg` load-cell rating or assert crop-safe dilution ratios without cultivar-specific agronomic validation.
 
 ## Required adjudication output fields
 
@@ -30,4 +30,4 @@
 - Original claim or formula quoted concisely.
 - Independent calculation or evidence check (including exact formula/script inputs and boundary conditions).
 - Verdict: `Verified`, `Bounded`, `Fixed`, or `Withdrawn`.
-- Corrected bounded statement and remaining empirical gate (if any).
+- Corrected bounded statement (written in plain academic/engineering prose without raw env flags or code identifiers when intended for manuscript text) and remaining empirical gate (if any).

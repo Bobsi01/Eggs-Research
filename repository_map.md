@@ -21,7 +21,7 @@ Note: the existing folder name uses the spelling `Quill`; biological feedstock d
 
 - `01_Project_Proposal.md`: CS 118 project proposal (objectives, scope, limitations, features).
 - `02a_Cover_Page.md`: title and cover page metadata.
-- `02_Chapter_1-3_Final.md`: full Chapters 1 to 3 thesis manuscript (1,300 lines).
+- `02_Chapter_1-3_Final.md`: full Chapters 1 to 3 thesis manuscript (1,358 lines).
 - `03_REVISED_TEMPLATE.md`: currently byte-identical to `02_Chapter_1-3_Final.md` (verified SHA-256 match); clarify synchronization ownership before editing either file.
 - `04_Feasibility_Studies.md`: currently a 2-byte empty placeholder.
 - `04a_Cost-Benefit_Analysis.md`: two-ledger Cost-Benefit Analysis (Ledger 1 research phase, Ledger 2 deployed unit).
@@ -29,7 +29,7 @@ Note: the existing folder name uses the spelling `Quill`; biological feedstock d
 - `04c_MF_Panel_Edition.md`: Market Feasibility Study (TAM/SOM, feedstock supply, DA-BAFS regulatory scope).
 - `04d_OF_Panel_Edition.md`: Operational Feasibility Study (staffing, power, maintenance, interlocks).
 - `04e_TF_Panel_Edition.md`: Technical Feasibility Study (soft sensor, linear KF, thermal/pH interlocks, offline blocks).
-- `05_Schematic.md`: short 90-byte stub referencing schematic artifacts.
+- `05_Schematic.md`: pin-verified power, SingleNode `HD01`/`HD06`, and DualNode electrical wiring schematic specification (128 lines).
 - `05a_Literature_Studies.md`: hardware component selection literature justification and APA 7th references.
 - `05b_IoT_Hardware_Specification.md`: detailed IoT hardware and sensor specification document.
 - `05c_Multi_Species_Feasibility_and_Algorithm_Cross_Examination.md`: independent scientific verification, Server/IoT algorithm cross-examination matrix, Two-Ledger sensitivity analysis, and Crossref-verified APA 7th references for quail and duck eggshell support.
@@ -37,6 +37,10 @@ Note: the existing folder name uses the spelling `Quill`; biological feedstock d
 - `07_User_Stories.md`: user stories across agricultural officers, gardeners, and administrators.
 - `08_TO-DOS.md`: team task tracker, defense reminders, and TIOC notes.
 - `08a_SDP_Reporting.md`: sprint reporting log across Sprints 5 to 8.
+- `09_Panel_QA_Audit_Summary.md`: Thesis Defense Panel QA audit summary covering Part I (`96a11a5` baseline QA) and Part II (post-baseline 7-panelist `/swarm` audit, remediation, and `/agent-loop` verification log).
+- `10_Swarm_Panel_Findings_and_Resolutions_Report.md`: complete finding-by-finding report across all 7 audited papers and `/agent-loop` Iterations 1–5 resolutions.
+- `11_Blind_Thesis_Panel_ReEvaluation_Report.md`: blind thesis-panel re-evaluation report (Round 2 scorecards, cross-paper discoveries, and ranked objections).
+- `12_Final_Blind_Panel_Convergence_Report.md`: final Rounds 1–5 blind panel convergence report, post-Round-5 theoretical resolutions (`/agent-loop` Iteration 4 `PASS`), ongoing-build/Phase-2 empirical gate register, and cross-repo verification summary.
 
 ## Optional multi-repo cross-examination inputs
 

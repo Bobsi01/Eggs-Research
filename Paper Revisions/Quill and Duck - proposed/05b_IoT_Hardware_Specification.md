@@ -3,198 +3,192 @@
 
 ## **1. System Overview**
 
-The Eggsfert Smart Reactor is an edge-controlled IoT reactor designed primarily around waste chicken eggshells (*Gallus gallus domesticus*, white and brown varieties, ~95% CaCO₃ design baseline) and commercial Philippine cane vinegar (*Suka ng Tubo*, 4.5% w/v acetic acid within a 4.0 to 5.0% w/v retail range) to produce concentration-verified liquid calcium acetate. The on-device binary64 algorithm library (`EggsFertAlgorithm`, parity-matched with `Eggs - Server`) uses a species-agnostic `BatchRecipe` contract capable of accommodating clean quail (*Coturnix japonica*) and clean, unsalted duck (*Anas platyrhynchos* / *Cairina moschata*) eggshell profiles once empirically validated under Release Gate `EV09`; salted (*itlog na maalat*), pidan, and tissue-contaminated *balut* duck shells remain strictly excluded. All monitoring and candidate endpoint evaluation execute on the controller via a 7-state deterministic FSM (`BOOT_SAFE`, `IDLE_SAFE`, `MONITORING`, `CANDIDATE_REVIEW`, `HOLD_REVIEW`, `FAULT_LATCHED`, `COMPLETE_RECORDED`) with physical actuation compile-time disabled (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`) pending hardware/evidence release gates (`HD01-HD06`, `EV01-EV10`). A standard chicken baseline batch charges 134.2 g of dried shell into 4.0 L of vinegar in a 5.0 L vessel (~24–29 hours ambient; conditional duck cycles of ~63–89 hours require extended load-cell creep validation beyond 30 hours).
+The Eggsfert Smart Reactor is an edge-controlled IoT reactor designed primarily around waste chicken eggshells (*Gallus gallus domesticus*, white and brown varieties, ~95% CaCO3 design baseline) and commercial Philippine cane vinegar (*Suka ng Tubo*, 4.5% w/v acetic acid within a 4.0 to 5.0% w/v retail range) to produce concentration-verified liquid calcium acetate. On-device binary64 `LossFilter`, `Monitor`, and the `21` `calculate()` primitives (`EggsFertAlgorithm`) match `Eggs - Server`, whereas `OverTemp` (`T >= 45.0 °C`, `Reason::OverTemp = 1024`) and `streaming_mode = true` (`PhWindowCapacity = 512`) are currently `Eggs - IoT` extensions pending `algorithm.py` parity sync (where `DeviceReplay` caps at `max_length = 500`). The species-agnostic `BatchRecipe` contract accommodates clean quail (*Coturnix japonica*) and clean, unsalted duck (*Anas platyrhynchos* / *Cairina moschata*) eggshell profiles once empirically validated under Release Gate `EV09`; salted (*itlog na maalat*), pidan, and tissue-contaminated *balut* duck shells remain strictly excluded. All monitoring and candidate endpoint evaluation execute on the controller via a 7-state deterministic FSM (`BOOT_SAFE`, `IDLE_SAFE`, `MONITORING`, `CANDIDATE_REVIEW`, `HOLD_REVIEW`, `FAULT_LATCHED`, `COMPLETE_RECORDED`) with physical actuation compile-time disabled (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`) pending hardware (`HD01–HD05`; `HD06` legacy-SingleNode-only / N/A on DualNode), `DS18B20` ATC, experimental (`EV01–EV09`, `BlinkAlgorithmAdapter.h:9-10`, plus `EV10` archival provenance in the server roadmap), and Phase 2 commissioning (`OP-UI-01`, `OP-FW-01`, `OP-PW-01`) release gates. A standard chicken baseline batch charges `134.2 g` of dried shell into `4.0 L` of vinegar in a `5.0 L` vessel (`~24–29 h` ambient per Silva et al., 2026; conditional duck cycles of `~63–89 h` require extended load-cell creep validation beyond `30 h`). Companion `Eggs - App` mobile builds target Android `minSdkVersion 24` / `targetSdkVersion 36`.
 
-**Implementation Topology Reconciliation (`Eggs - IoT`):** The table below reflects the thesis SingleNode baseline budget (`04b_FF_Panel_Edition.md` line A1 = ₱9,746.00, integrated 5.0-inch ESP32-S3-N16R8 Sunton board with proposed `ADS1115` and `PCF8574` expansion). In active `Eggs - IoT` firmware development, a DualNode ESP32-S3-N16R8 split architecture is also maintained (`Node 1` Controller: `DS18B20` GPIO4, `HX711` GPIO5/6, `PH-4502C` native ADC GPIO7, `EstopInput` GPIO8, ultrasonic `LevelSensor` GPIO1/2, `PwmAgitator` GPIO14, `PwmCrusher` GPIO16, fail-closed relays GPIO15/21/38, FSPI MicroSD GPIO10-13, UART1 GPIO17/18; `Node 2` HMI Gateway: 4.0-inch 480x320 ST7796S SPI touchscreen, `NimBLE` BLE, HTTPS cloud sync). `ADS1115`, `PCF8574`, and motor-current stall sensing remain proposed/uninstalled (`HD01`/`HD04`/`HD06`) until formally reconciled against the Financial Feasibility BOM.
+**Implementation Topology Reconciliation (`Eggs - IoT`):** Active `Eggs - IoT` firmware designates the split **DualNode** `ESP32-S3-N16R8` architecture (`Node 1` radio-free `ESP32-S3-DevKitC-1 N16R8` Controller: `DS18B20` GPIO4, `HX711` GPIO5/6, `PH-4502C` bench ADC GPIO7 via `10 kOhm / 15 kOhm` divider pending `HD01` `Proposed` `ADS1115` I2C wiring, `EstopInput` GPIO8, ultrasonic `LevelSensor` GPIO1/2, `PwmAgitator` GPIO14, `PwmCrusher` GPIO16, fail-closed relays GPIO15/21/38, `FSPI` MicroSD GPIO10-13, `UART1` GPIO17/18; `Node 2` HMI Gateway: `ESP32-S3-DevKitC-1 N16R8` + 4.0-inch `480x320` `ST7796S` SPI touchscreen + `FT6336` I2C touch + `BleGateway.cpp` authenticated `NimBLE 5.0` telemetry/`E_HOLD`/`ACK`/`START` command relay [with Wi-Fi/API credentials pre-flashed read-only in NVS `"eggsfert_net"`, NOT BLE Wi-Fi provisioning] + TLS HTTPS cloud sync) as the **governing v1 build** (**`A1 = PHP 12,246.00`**, **`+PHP 2,500.00`** over the `PHP 9,746.00` SingleNode reference in the *Financial Feasibility Study*, with `+PHP 3,500.00` upper stress sensitivity). DualNode includes `ADS1115` + `2:1` divider (`HD01`, whose I2C `SDA/SCL` pins and driver are not yet declared in `node1_pins.h` and remain **`Proposed`**), `PwmAgitator`, manual bypass ball valve, `NC EstopInput`, `2x` buck converters, `UART1` harness, and dual enclosure while omitting `PCF8574` (`HD06` legacy-SingleNode-only; N/A on DualNode). The legacy SingleNode board (`Sunton ESP32-8048S050C` with `ST7262` RGB LCD and `GT911` touch) retains `GPIO 18` (`HX711_DOUT`/`Touch::INT`) and `GPIO 38` (`HX711_SCK`/`Touch::RST`) collisions (`esp32_8048s050_pins.h:55-56,68-90`) requiring physical PCB trace cuts even after `HD01` (`ADS1115`) and `HD06` (`PCF8574`) are installed (*IoT Hardware Wiring and System Schematic Specification*). In Wave 1 firmware, startup configuration (`algorithm_adapter.configure(defaultLiveConfig(), defaultModeARecipe())` in `ControlTasks.cpp:770-773` and `algorithmAdapter.configure(EggsFert::defaultLiveConfig(), EggsFert::defaultModeARecipe())` in `Blink.ino:290-293`) sets `streaming_mode = true`, `PhWindowCapacity = 512`, `max_temperature_c = 45.0`; `T >= 45.0 °C` enforces fail-closed `HoldReview` (`Reason::OverTemp = 1024` in `EggsFertReplay.h:50,105-109`); and the `pH >= 5.20` drain release floor sits strictly on `passesActuatorInterlocks(BlinkActuator::DrainValve, ...)` during `CandidateReview || CompleteRecorded` (`BlinkAlgorithmAdapter.h:216-224`), NOT on the `COMPLETE_RECORDED` FSM transition (`EggsFertAlgorithm.h:352-357`, `BlinkAlgorithmAdapter.h:154-160`)—while critically, **`requestRecordComplete()` currently has zero callers across DualNode/SingleNode firmware and `EggsFertIpc::CommandType` (`EggsFertIpc.h:32-41`) lacks a `RecordComplete` opcode**, leaving `COMPLETE_RECORDED` unreachable on live hardware until Phase 2 gate **`OP-UI-01`** closes. `ADS1115` + `2:1` divider (`HD01`), `DS18B20` ATC (`NonBlockingPH4502C.cpp:60-61`), motor-current stall sensing (`HD04`), hardware E-stop switch (`NODE1_ESTOP_HARDWARE_INSTALLED = 0`), ultrasonic level (`NODE1_LEVEL_SENSOR_INSTALLED = 0`), and optional `DHT22`/`SHT31` ambient monitoring (`EV04`) remain uninstalled/gated on the physical bench build, and `ControlTasks.cpp:36-40` retains placeholder `1.0F`/`0.0F` calibration factors forcing `mass_ok = false` and `ph_ok = false` on `Node 1` boot (`ControlTasks.cpp:385-388`) pending `OP-UI-01` and bench calibration (`EV03-EV06`).
+
+### **1.1 Hardware, Evidence, and Commissioning Release Gates (`HD01–HD05`, `HD06` SingleNode-only, `EV01–EV09`, `EV10`, `OP-UI-01`, `OP-FW-01`, `OP-PW-01`)**
+
+| **Gate ID** | **Engineering / Evidence Scope & Disposition** |
+| --- | --- |
+| **`HD01`** | Integrated pin resolution, PCB/BOM sign-off, and precision `2:1` divider (`0-2.50 V`) + `ADS1115` I2C pH acquisition (`Proposed`; I2C `SDA/SCL` pins and driver not yet declared in `node1_pins.h`), paired with `DS18B20` ATC. |
+| **`HD02`** | Gross/dynamic load capacity and `0-5 kg` multi-point span verification (`CAL-20261026-LOAD_CELL-001` only verified `300.8 g`). |
+| **`HD03`** | Gas/foam/venting, headspace freeboard, and receiving-vessel containment (`5.0 L` vessel, `4.0 L` charge). |
+| **`HD04`** | Crusher motor-current stall sensing, drain-valve position feedback, and independent shutdown (stall sensor uninstalled in v1). |
+| **`HD05`** | Relay/expander power-sequence fault behavior and physical `NC EstopInput` (`GPIO 8`, `NODE1_ESTOP_HARDWARE_INSTALLED = 0`). |
+| **`HD06`** | Supported concurrent pH/temp/mass/display/network wiring; maps to `PCF8574` I2C relay expander + PCB trace cuts (`GPIO 18`/`38`) on **legacy SingleNode only** (**N/A on DualNode**, zero pin collisions in `node1_pins.h`/`node2_pins.h`). |
+| **`EV01`–`EV02`** | Lot-specific vinegar acidity/density (`EV01`) and dry eggshell carbonate/impurity assay (`EV02`). |
+| **`EV03`–`EV04`** | `0-5 kg` load-cell gain/drift/creep (`30 h` / `>90 h` duck), `moving` flag, quiescent vs. stirred (`Silva et al., 2026`) characterization, and `LossFilter` `q`/`rate_limit_g_h` tuning into `< 2 g/h` (`EV03`); pH buffers, `ADS1115` + `2:1` divider gain, `DS18B20` Nernst compensation (ATC), and blank-run `r_evap` calibration (`EV04`). |
+| **`EV05`–`EV06`** | Evaporation/aerosol/Henry `CO2` lag nuisance bounds gating `calcium_estimate_g` (`EV05`); kinetic identification (`arrhenius()`, `ScalarRLS`, `eta_s`) and `LossFilter` endpoint verification (`EV06`). |
+| **`EV07`–`EV09`** | Patton-Reeder EDTA titration `<= 10% MAPE` (`EV07`); replicated Objective 7 `50-pot` RCBD tomato trials (`EV08`); supplementary quail/duck/salted-exclusion validation (`EV09`). |
+| **`EV10`** | Archival provenance gate in the Server algorithm roadmap (unverified upstream extracts/historical claims; not listed in `BlinkAlgorithmAdapter.h:9-10`, which gates firmware actuation on `HD01-HD06` and `EV01-EV09`). |
+| **`OP-UI-01`** | Phase 2 HMI/IPC completion & calibration gate: wire `Node 2` runtime `4.01/7.00` pH & load-cell calibration (replacing `ControlTasks.cpp:36-40` `1.0F`/`0.0F` defaults) AND wire `EggsFertIpc::CommandType::RecordComplete` + live callers for `requestRecordComplete()` (`BlinkAlgorithmAdapter.h:154-160`, currently `0` callers across DualNode/SingleNode). |
+| **`OP-FW-01`** | Phase 2 non-volatile identity/sequence persistence gate: fix BOTH `ControlTasks.cpp:469,508,541` (`sample_seq = 0UL`) AND `GatewayTasks.cpp:113-125` volatile `HMI_B_<millis/1000>_<ui_batch_nonce>` regeneration across reboots to prevent `HTTP 409` `uq_device_telemetry_seq` head-of-line SD stalls (`CloudSync.cpp:244-246`). |
+| **`OP-PW-01`** | Phase 2 power-resilience & cold-reboot state recovery gate: true `500 VA` UPS (`~2–4 h` practical ride-through after `~5–10 W` offline inverter quiescent tare and 2–3 yr tropical SLA capacity fade), clock sync, and safe `BOOT_SAFE` reboot recovery across multi-hour outages. |
 
 
 ## **2. Summary Table of Selected Hardware Components**
 
 | **Category** | **Component Name** | **Key Specifications** | **Primary Project Function** |
 | --- | --- | --- | --- |
-| Core Controller | ESP32-S3-N16R8 (integrated controller-and-display board) | Dual-Core 240 MHz, 2.4 GHz Wi-Fi, 8 MB Flash, 2-8 MB PSRAM, integrated 5.0" 800x480 touchscreen | Executes edge filtering, soft-sensing, endpoint decisions, actuator control, and cloud telemetry. |
-| Offline Storage | MicroSD Card Module + 8 GB Card | SPI Protocol, 3.3V / 5V Compatible, 8 GB Class 10 Card | Buffers telemetry locally during network outages for store-and-forward synchronization. |
-| Mass Tracking | 5 kg Load Cell + HX711 Module | 24-Bit Differential ADC, 10 Hz / 80 Hz Output Rate, 0.05% Accuracy | Measures reactor mass loss over time to compute CO2 evolution and calcium concentration. |
-| Acidity Tracking | Analog pH Sensor Kit (SEN0161) | 0.00 to 14.00 pH Range, +/- 0.1 pH Accuracy at 25 deg C | Monitors solution neutralization to detect reaction plateau for endpoint validation. |
-| Temp Tracking | DS18B20 Waterproof Probe | 1-Wire Digital Protocol, -55 deg C to +125 deg C Range, +/- 0.5 deg C Accuracy | Measures fluid temperature for kinetic rate adjustment and pH thermal calibration. |
-| Eggshell Crusher | 12V DC Worm Gear Motor (5840-31ZY) | 12V DC, 40 RPM, 8 to 10 kg-cm Torque, Self-Locking Gearbox | Drives the mechanical crusher to reduce eggshell size and increase surface area. |
-| Motor Control | L298N Dual H-Bridge Driver | Dual H-Bridge, 2A Peak per Bridge, 5V Logic, 5V-35V Driving Voltage | Provides bi-directional control and power switching for the 12V crusher motor. |
-| Acid Dosing | 12V DC Peristaltic Dosing Pump | 12V DC, 19 to 100 mL/min Flow Rate, Silicone Tubing | Performs automated volumetric dosing of liquid acetic acid into the vessel. |
-| Solution Drain | 12V Normally-Closed Solenoid Valve | 12V DC, Normally Closed, 1/4 inch or 1/2 inch Chemical-Resistant Body | Target drain actuator gated behind supervised review (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` in monitoring mode until `HD01-HD06`/`EV01-EV10` sign-off). |
-| Actuator Interface | 4-Channel 5V Optocoupled Relay | 5V Optocoupled Trigger (5mA), Switches up to 10A 250VAC / 30VDC | Allows 3.3V ESP32 GPIO pins to safely switch high-current 12V pumps and valves. |
-| System Power | 12V 15A Switching Power Supply | 120W, 110V/220V AC Input, 12V DC Output | Supplies main DC power for motors, pumps, solenoid valves, and buck converters. |
-| Voltage Regulation | LM2596 / MP1584 Buck Converter | 12V DC Input to 5V DC Output | Steps down main 12V supply to 5V DC for ESP32 and sensor breakout boards. |
-| Reaction Vessel | 5 L Food-Grade PP Container | 5 Liters Capacity, Polypropylene (PP) Material | Corrosion-resistant vessel holding eggshells and liquid extraction solution. |
+| Core Controller (Governing v1 DualNode) | `2 x ESP32-S3-DevKitC-1 N16R8` + 4.0-in `ST7796S`/`FT6336` SPI HMI | Dual-Core Xtensa LX7 240 MHz, 2.4 GHz Wi-Fi + BLE 5.0, 16 MB Flash, 8 MB Octal PSRAM per node; 480x320 SPI touchscreen on `Node 2`; 460.8 kbps `CRC16` UART1 | Separates radio-free real-time sensing/FSM/SD (`Node 1`) from LVGL HMI, `BleGateway.cpp` authenticated BLE telemetry/`E_HOLD`/`ACK`/`START` relay (NVS `"eggsfert_net"` Wi-Fi/API), and TLS HTTPS cloud sync (`Node 2`) with zero GPIO collisions (`A1 = PHP 12,246.00`, `+PHP 2,500.00` over SingleNode). |
+| Legacy Controller (Deprecated SingleNode) | Sunton `ESP32-8048S050C` (`ESP32-S3-N16R8`) + `PCF8574` (`HD06`) | Integrated 5.0" 800x480 `ST7262` RGB LCD + `GT911` touch; requires `HD06` I2C expander (legacy-SingleNode-only) + PCB trace cuts on `GPIO 18`/`38` | Retained only as legacy Ledger 1 A1 (`PHP 9,746.00`) reference (`SingleNode/Blink/Blink.ino`; no SD logging). |
+| Offline Storage | MicroSD Card Module + 8 GB Card (`FSPI` on `Node 1`) | SPI Protocol (`FSPI` GPIO 10-13, 10 MHz), 3.3V / 5V Compatible, 8 GB Class 10 Card | Primary bounded durable FIFO (`MaxSdPendingRecords = 4096U` at `60 s` persistent logging; 50-record RAM fallback = `50 min` at `60 s`; safe `.tmp` compaction on `Node 1`; `OP-FW-01` sequence persistence required). |
+| Mass Tracking | 5 kg Load Cell + `HX711` Module | 24-Bit Differential ADC, 10 Hz / 80 Hz Output Rate (polled at `100 Hz`, 7-sample median), 0.05% Rated Accuracy | Measures reactor mass loss over time (`progress_percent` from `filtered_loss_g`; quiescent logging after `t = 0` manual mix while `moving = false`; `EV03`/`EV06` `q` & `rate_limit_g_h` tuning, `0-5 kg` span, `r_evap` subtraction, `OP-UI-01` calibration, and `EV05` nuisance bounds required before `Ca`/`eta_s`). |
+| Acidity Tracking & Conditioning | `PH-4502C`/`E201-BNC` (Bench `GPIO 7`) or `SEN0161` + `HD01` **Proposed** `ADS1115` + `2:1` Precision Divider | `0.00-14.00 pH` probe (`+/- 0.1 pH` at 25 °C); `20`-sample avg (`NonBlockingPH4502C.h:28`); `2:1` divider (`0-5.0 V -> 0-2.50 V <= 3.6 V` VDD max); `ADS1115` `+/- 4.096 V` FSR (`0.250 mV/LSB` sensor-referred; I2C `SDA/SCL` undeclared in `node1_pins.h`) | Monitors solution neutralization for `ph_slope` plateau and separate `DrainValve` interlock (`pH >= 5.20` during `CandidateReview \|\| CompleteRecorded`, `BlinkAlgorithmAdapter.h:216-224`; `DS18B20` ATC & `OP-UI-01` required). |
+| Temp Tracking | `DS18B20` Waterproof Probe | 1-Wire Digital Protocol (`4.7 kOhm` pull-up), `-55 °C` to `+125 °C`, `+/- 0.5 °C` accuracy, 12-bit (`0.0625 °C`) | Enforces `T >= 45.0 °C` `OverTemp` (`Reason::OverTemp = 1024`) fail-closed `HoldReview` (`EggsFertReplay.h`, `Eggs - IoT` extension) and supports target `DS18B20` ATC + `EV03-EV05` couplings. |
+| Ambient Monitoring (Optional `EV04`) | `DHT22` or `SHT31` (I2C) Sensor (Uninstalled v1) | Ambient `T_amb` and relative humidity (`RH`, `0-100%`) | Optional expansion for `EV04` `r_evap(T_liq, T_amb, RH)` in unconditioned barangay rooms (`TR-05`), supplementing matched stirring blank runs. |
+| Eggshell Crusher | 12V DC Worm Gear Motor (`5840-31ZY`) | 12V DC, 40 RPM, `8` to `10 kg-cm` (`8-10 kg-cm`) Torque, Self-Locking Gearbox | Drives the mechanical crusher (`60 s` cutoff, synchronized `PwmCrusher`/`RelayCrusher`; `HD04` stall sensor uninstalled). |
+| Motor Control | `L298N` Dual H-Bridge Driver | Dual H-Bridge, 2A Peak per Bridge, 5V Logic, 5V-35V Driving Voltage | Provides PWM/relay-interlocked drive for the 12V crusher motor. |
+| Acid Dosing | 12V DC Peristaltic Dosing Pump | 12V DC, 19 to 100 mL/min Flow Rate, Silicone Tubing | Bench-jog / target dosing actuator (`MaxAcidPumpContinuousUs = 15 s` manual bench-jog safety pulse cap; `4.0 L` charging is manual pour in v1). |
+| Solution Drain | 12V Normally-Closed (NC) Solenoid Valve | 12V DC, Normally Closed, 1/4 inch or 1/2 inch Chemical-Resistant Body | Target drain actuator gated behind `passesActuatorInterlocks(BlinkActuator::DrainValve, ...)` (`CandidateReview \|\| CompleteRecorded`, `pH >= 5.20`), `T < 45.0 °C`, and `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`. |
+| Actuator Interface | 4-Channel 5V Optocoupled Relay | 5V Optocoupled Trigger (5mA), Switches up to 10A 250VAC / 30VDC | Galvanically isolates `3.3 V` ESP32 GPIOs (`Node 1` `15/21/38`) or SingleNode `PCF8574` from 12V actuators. |
+| Safety Interlock | NC Emergency Stop Switch (`GPIO 8`) | Normally-closed loop to `GND` (`INPUT_PULLUP`), `NODE1_ESTOP_HARDWARE_INSTALLED = 0` | Hardware E-stop gate on `Node 1` (`ControlTasks.h:15`) pending physical switch installation. |
+| System Power | 12V 15A Switching Power Supply | 180W rating (12V 15A), 110V/220V AC Input, 12V DC Output | Supplies main DC power for motors, pumps, solenoid valves, and buck converters. |
+| Voltage Regulation | `LM2596` / `MP1584` Buck Converter | 12V DC Input to 5V DC Output | Steps down main 12V supply to 5V DC for ESP32 and sensor breakout boards. |
+| Reaction Vessel | 5 L Food-Grade PP Container | 5 Liters Capacity, Polypropylene (PP) Material, 15-deg conical sump | Corrosion-resistant vessel holding eggshells and liquid extraction solution (`4.0 L` working volume). |
 | Fluid Lines | Chemical-Resistant Silicone Tubing | 4 mm Inner Diameter x 6 mm Outer Diameter | Routes acetic acid and finished fertilizer safely between pumps, tanks, and valves. |
 | Main Framing | Plywood or Acrylic Framing Structure | Custom Cut Acrylic / Plywood | Supports and secures mechanical assemblies, load cell cantilever, and electrical boards. |
 | Auxiliary Sensor | 7-in-1 RS485 Modbus Sensor (Optional) | RS485 Bus, Modbus RTU, 9V-24V Input (Needs MAX485 Transceiver) | Used exclusively for ex-situ agricultural testing in soil/potting media. |
+
+### **2.1 Governing v1 DualNode vs. Legacy SingleNode BOM Itemization**
+
+- **Governing v1 DualNode Ledger 1 `A1` (`PHP 12,246.00`, `+PHP 2,500.00` over SingleNode `PHP 9,746.00`; `+PHP 3,500.00` upper stress sensitivity):** Replaces the single integrated `Sunton ESP32-8048S050C` (`PHP 2,500.00`) and `PCF8574` (`HD06` legacy-SingleNode-only; N/A and omitted on DualNode) with two `ESP32-S3-DevKitC-1 N16R8` boards (`Node 1` controller + `Node 2` HMI/gateway), a 4.0-inch `480x320` `ST7796S` SPI + `FT6336` capacitive touchscreen, an external `FSPI` MicroSD breakout + 8 GB card, a `PH-4502C` / `E201-BNC` pH kit, `HD01` **Proposed** `ADS1115` + precision `2:1` resistor divider (`2 x 10 kOhm 0.1%`; I2C `SDA/SCL` pins and driver not yet declared in `node1_pins.h`), `PwmAgitator` motor/driver (`GPIO 14`), manual bypass ball valve, dedicated `GPIO 8` NC E-stop switch (`NODE1_ESTOP_HARDWARE_INSTALLED = 0`), `2 x LM2596/MP1584` 5 V buck converters, `UART1` harness, dual enclosure, and shared reactor hardware (`5 kg` load cell + `HX711`, `DS18B20`, `5840-31ZY` `8-10 kg-cm` crusher + `L298N`, `12 V` peristaltic pump, `12 V` NC solenoid, `80-mesh` SS filter, `4-ch` optocoupled relay, `12 V 15 A` SMPS, `5 L` PP vessel, `4x6 mm` silicone tubing, and fasteners). Optional `LevelSensor` (`GPIO 1/2`, `NODE1_LEVEL_SENSOR_INSTALLED = 0`) and `DHT22`/`SHT31` ambient sensor (`EV04`) are excluded from the v1 `A1` baseline. Companion `Eggs - App` Android builds target `minSdkVersion 24` / `targetSdkVersion 36`.
+- **Legacy SingleNode Baseline (`04b` A1 `PHP 9,746.00`, Deprecated):** Integrated `Sunton ESP32-8048S050C` (`ESP32-S3-N16R8`, onboard MicroSD unintegrated in `Blink.ino`), `SEN0161` pH probe, proposed `HD01` `ADS1115` (+ `2:1` divider), proposed `HD06` `PCF8574` I2C relay expander, and mandatory physical PCB trace cuts on `GPIO 18` (`Touch::INT`) and `GPIO 38` (`Touch::RST`) to clear `HX711_DOUT`/`HX711_SCK`.
+
 
 ## **3. Core Controller & Data Logging**
 
 ### **3.1 Microcontroller Unit (MCU)**
 
-●        Component:  ESP32-S3-N16R8 integrated controller-and-display board 
-
-●        Specifications: Dual-core Xtensa LX7 @ 240 MHz, 2.4 GHz Wi-Fi (802.11 b/g/n), 8 MB SPI Flash, 2 to 8 MB PSRAM, with an integrated 5.0-inch 800×480 capacitive touchscreen driven natively over SPI/parallel interface (no separate serial HMI panel required).
-
-●        Function: Executes edge filtering algorithms, runs kinetic derivative soft-sensing for endpoint detection, manages state machine logic, drives actuators via GPIOs, handles local store-and-forward storage, and transmits telemetry over HTTPS REST / MQTT.
+- **Component:** Governing v1 **DualNode** uses two `ESP32-S3-DevKitC-1 N16R8` modules (`Node 1` radio-free controller + `Node 2` 4.0-inch `ST7796S` SPI HMI & gateway); deprecated legacy SingleNode uses `Sunton ESP32-8048S050C` (`ESP32-S3-N16R8`), aligned with Song et al. (2023) for ESP32-S3 industrial monitoring rather than Arduino UNO water-quality precedent in Bogdan et al. (2023).
+- **Specifications:** Dual-core Xtensa LX7 @ 240 MHz, 2.4 GHz Wi-Fi (802.11 b/g/n) + BLE 5.0, **16 MB SPI Flash**, **8 MB Octal PSRAM**, with a 4.0-inch `480x320` `ST7796S` SPI + `FT6336` capacitive touchscreen on DualNode `Node 2` (or integrated 5.0-inch `800x480` `ST7262` parallel RGB + `GT911` on legacy SingleNode). Companion `Eggs - App` Android builds target `minSdkVersion 24` / `targetSdkVersion 36`.
+- **Function, Cadences & Durable Transport Boundary:** On `Node 1`, `ControlTasks.cpp:25-30,370-394,527-558` executes **`100 Hz` (`10 ms`)** safety, non-blocking sensor acquisition, and UART1 polling; **`0.5 Hz` (`2 s`)** live HMI snapshot publishing (`SensorPublishPeriodUs = 2000000LL`); and **`60 s`** persistent batch logging (`LogRecordPeriodUs = 60000000LL`, plus immediate enqueue hooks on batch start and `CompleteRecorded`, noting live `COMPLETE_RECORDED` UI/IPC reachability awaits **`OP-UI-01`** wiring `EggsFertIpc::CommandType::RecordComplete` and callers for `requestRecordComplete()`). Over `460,800 bps` `CRC16-CCITT` UART1, `Node 2` (`CloudSync.cpp:164-166,201-269` calling `EggsFert::httpsRequest` in `EggsFertHttps.h:39-40,53-56` with `WiFiClientSecure::setCACert` and a `256 KiB` Octal PSRAM buffer; alongside `BleGateway.cpp:118-242` authenticated BLE telemetry/`E_HOLD`/`ACK`/`START` relay with Wi-Fi/API credentials pre-flashed read-only in NVS `"eggsfert_net"`, NOT BLE Wi-Fi provisioning) uploads `LogRecordPayload` JSON records to **`POST /api/v1/iot/telemetry`**. `Eggs - Server` (`iot_algorithm.py:416-459`, `schemas.py:89-107`, `models.py:209-226`) persists `DeviceTelemetryRecord` to PostgreSQL 17 (`db.commit()`, `device.last_contact = utcnow()`, idempotent `(device_id, batch_id, sequence)` via `uq_device_telemetry_seq`) **before** returning HTTP 200 `{"durable": true}`, and `CloudSync.cpp:249-268` issues `MSG_LOG_ACK` to `Node 1` only after verifying `"durable": true`, `batch_id`, `sequence`, and `record_crc32`. By contrast, `POST /api/v1/iot/algorithm/replay` (`iot_algorithm.py:326-373`) is strictly stateless (`max_samples = 500`, `"no durable ingestion acknowledgement"`), legacy `/telemetry` (`devices.py:173`) returns `HTTP 409` for simulator-only blocks, and `overview.py:111,113` confirms `mqtt: "not_integrated"` and `scientific_algorithm: "not_implemented"`.
+- **Volatile `sample_seq` & `HMI_B_*` Reboot Reset & `HTTP 409` Stall Constraint (`OP-FW-01`/`OP-PW-01`/`EV06`):** Although `SdBatchLogger` persists unacknowledged records across reboots, two volatile reboot resets compound collision risk: `ControlTasks.cpp:469,508,541` initializes `uint32_t sample_seq = 0UL` in volatile RAM at boot (`rec.sequence = sample_seq`), and `GatewayTasks.cpp:113-125` (`onUiStartBatch()`) generates `HMI_B_<millis/1000>_<ui_batch_nonce>` from volatile `millis()` and volatile `ui_batch_nonce` on `Node 2`. Reusing a `batch_id` after blackout/reboot restarts `sequence` at `1`, colliding with `uq_device_telemetry_seq` (`iot_algorithm.py:429-432`) and returning `HTTP 409`, which `CloudSync.cpp:244-246` treats as retry-backoff and stalls head-of-line SD acknowledgment. NVS-persisting both `sample_seq` and monotonic `batch_id` counters/UUIDs (`OP-FW-01`) alongside true `500 VA` UPS ride-through (`OP-PW-01`, `~2–4 h` practical after `~5–10 W` inverter tare/aging) is mandatory prior to field deployment.
 
 ### **3.2 Local Storage Module**
 
-●        Component: MicroSD Card Module (SPI Interface) + 8 GB Class 10 MicroSD Card
-
-●        Specifications: 3.3V / 5V logic compatibility, SPI protocol interface.
-
-●        Function: Serves as an offline data buffer. Automatically logs timestamped reaction telemetry (pH, mass, temperature) during network disconnections and synchronizes stored logs upon backend reconnection.
+- **Component:** MicroSD Card Module (`FSPI` Interface) + 8 GB Class 10 MicroSD Card.
+- **Specifications:** 3.3V / 5V logic compatibility, dedicated `FSPI` bus (`GPIO 10-13`, `10 MHz` in `Node 1`).
+- **Function:** Serves as the primary offline durable FIFO store (Ďud’ák et al., 2023). In Wave 1 `DualNode` firmware (`SdBatchLogger.h:28-29,57-62`; `SdBatchLogger.cpp:214-310,441-593`), when MicroSD is mounted (`sd_mounted_ == true`), `/eggsfert_log_v1.bin` acts as the **primary bounded durable FIFO** up to `MaxSdPendingRecords = 4096U` (`~68.27 h` at the `60 s` persistent cadence), while `ring_` caches the oldest 50 unacked records and refills from SD as `/eggsfert_ack_v1.bin` checkpoints advance upon durable `MSG_LOG_ACK`. When SD is unmounted, `SdBatchLogger` falls back to the 50-record RAM ring (`CapacityRecords = 50U`, holding `50 min` at `60 s` before overwriting oldest entries and incrementing `dropped_overflow_`). Compaction (`CompactThresholdRecords = 200U`) writes surviving unacked records to `/eggsfert_log_v1.tmp`, flushes before removing/renaming, and recovers interrupted swaps on boot (`recoverUnackedFromSd`). Legacy `SingleNode/Blink` does not integrate MicroSD logging.
 
 
 ## **4. Reaction Sensors & ADCs**
 
 ### **4.1 Gravimetric Mass Sensor**
 
-●        Component: 5 kg Single-Point Aluminum Load Cell + HX711 24-Bit ADC Module
-
-●        Specifications: 24-bit differential ADC, selectable 10 Hz / 80 Hz output rate, 0.05% rated output accuracy.
-
-●        Function: Measures real-time reactor mass reduction caused by escaping carbon dioxide. The mass-loss differential is used to compute dissolved calcium concentration in real time by stoichiometric soft sensing, after subtraction of the evaporation baseline. Two firmware protocols protect this signal. Gravimetric sampling is inhibited for as long as the L298N energises the crusher motor and resumes five seconds after de-energisation to allow mechanical settling, so that crushing vibration cannot rail the 24-bit converter. Raw 10 Hz readings then pass through a five-point median filter to reject transient mechanical impulses before entering the recursive Kalman estimator. A tare and a known-mass check are recorded at the start and end of every batch, and thermal drift and sustained-load creep are characterised over a continuous thirty-hour loading run during commissioning.
+- **Component:** 5 kg Single-Point Aluminum Load Cell + `HX711` 24-Bit ADC Module.
+- **Specifications:** 24-bit differential ADC, selectable 10 Hz / 80 Hz output rate, 0.05% rated output accuracy.
+- **Function & Bench Reality:** Measures real-time reactor mass reduction caused by escaping `CO2` (`CaCO3 + 2 CH3COOH -> Ca(CH3COO)2 + H2O + CO2`). `NonBlockingHX711` (`Node 1` `GPIO 5/6`) is polled non-blockingly at `100 Hz` (`10 ms` tick, `~25 us` SCK burst) into a 7-sample driver median (`WindowSize = 7U` in `NonBlockingHX711.h:32`) and published every `2 s` (`0.5 Hz`) to `ReplayEngine::ingest()` (`EggsFertReplay.h:117-154`), where readings pass through configurable post-motion settling (`settling_s = 60 s` default, `5 s` target) and a 5-point median pre-filter before entering the CWNA `LossFilter` (Liu et al., 2024; Varma N et al., 2025). However, running `LossFilter(R = 0.04 g^2, q = 1e-6 g^2/s^3)` yields steady-state `rate_sd_g_h = 17.19 g/h` (`dt = 2.0 s`) and `21.85 g/h` (`dt = 60.0 s`) against `rate_limit_g_h = 30.0 g/h` (`BlinkAlgorithmAdapter.h:47-49`), whereas the `56.06 g CO2` reaction over `24-29 h` averages `1.93-2.34 g/h`; thus the shipped threshold passes trivially from startup until `q` and `rate_limit_g_h` are tuned into `< 2 g/h` (`EV03`/`EV06`). Likewise, unsubtracted evaporation (`0.2 g/h` synthetic baseline x `26 h` = `5.2 g`, or `9.3%` of `56.06 g CO2` in `algorithm.py:145`) nearly exhausts the `<= 10% MAPE` allowance alone, and `evap()` (`EggsFertCalculations.h:223-233`) remains unwired in `ReplayEngine::ingest()`. Current bench sketches (`Blink.ino:358`, `ControlTasks.cpp:383-391`) hardcode `moving = false`; because unflagged manual agitation passes through `EggsFertReplay.h:126-154`'s 5-point median while bypassing `HOLD_REVIEW` motion gating (`EggsFertAlgorithm.h:298-299`) and `settling_s` reset (`EggsFertReplay.h:117-121`), Wave-1 batches mix manually at `t = 0` (`Sample_0` capture) and then proceed **quiescently during active gravimetric logging** until `moving` is wired and `EV03` quantifies quiescent vs. stirred (`Silva et al., 2026`) duration. On bench records, `CAL-20261026-LOAD_CELL-001` captured only a `60 s` loaded plateau at **`300.8 g`** (`66,456` mean raw counts, `176` counts = **`0.797 g` p2p noise** at `factor = 220.931`, `0.26%` spread; `~15x` below a `~4.5 kg` loaded `4.0 L` reactor) in raw mode (`1.0F`), documented retroactively in `CAL-20261026-LOAD_CELL-002` and `Blink.ino:37-39`; `CAL-20261026-LOAD_CELL-002` itself was a `60 s` zero-load tare baseline (`+6.8` mean counts, `+5.4 counts/sample` warmup/thermal trend), and `ControlTasks.cpp:36-40` retains `1.0F`/`0.0F` placeholder defaults forcing **`mass_ok = false, ph_ok = false` on `Node 1` boot** (`ControlTasks.cpp:385-388`). **`0-5 kg` multi-point span verification**, `DS18B20` thermal-drift compensation (Zhuang et al., 2024), evaporation subtraction, and continuous `30 h` (`>90 h` duck) viscoelastic creep testing (Dizdar et al., 2022) remain open under `HD02`/`EV03`/`EV06`/`OP-UI-01`.
 
 ### **4.2 Reaction Acidity Sensor**
 
-●        Component: Analog pH Sensor Kit (SEN0161 / E201-C BNC Probe) + Signal Conditioning Board, read through an ADS1115 16-bit I2C ADC breakout
-
-●        Specifications: Measurement range: 0.00 to 14.00 pH, accuracy: +/- 0.1 pH at 25 deg C, BNC connector, 5V power supply.
-
-●        Function: Monitors acidity neutralisation during extraction to corroborate the reaction plateau condition and evaluate the candidate pH ≥ 5.8 safety gate (physical drain actuation remains disabled in monitoring mode pending `HD01-HD06`/`EV01-EV10` closure). On the plus or minus 4.096 V range required for the probe board's output swing, the proposed ADS1115 resolves 0.125 mV per least significant bit against roughly 0.81 mV for the board's own 12-bit ADC across a 3.3 V span. Since one pH unit is about 59 mV, a 0.01 pH step is about 0.59 mV: the native converter cannot resolve it, whereas the proposed ADS1115 resolves it about five times over.
+- **Component:** Analog pH Sensor Kit (`PH-4502C` + `E201-BNC` via `10 kOhm / 15 kOhm` divider on native `GPIO 7` `ADC1_6` in `node1_pins.h`; `SEN0161` / `PH-4502C` via **precision `2:1` resistor divider** + **`HD01` Proposed `ADS1115`** 16-bit I2C ADC, whose I2C `SDA/SCL` pins and driver are not yet declared in `node1_pins.h`).
+- **Specifications:** Measurement range `0.00` to `14.00 pH`, probe accuracy `+/- 0.1 pH` at `25 °C`, `5 V` conditioning board.
+- **Function, Precision `2:1` Divider, & ADC Resolution Math:** Monitors acidity neutralization for `ph_slope` plateau and the separate `DrainValve` actuator interlock (`passesActuatorInterlocks(BlinkActuator::DrainValve, ...)` checking `pH >= 5.20` during `CandidateReview || CompleteRecorded`, `BlinkAlgorithmAdapter.h:216-224`, distinct from the `COMPLETE_RECORDED` FSM transition at `EggsFertAlgorithm.h:352-357` and `BlinkAlgorithmAdapter.h:154-160`, which currently has `0` live callers until **`OP-UI-01`**; Beard et al., 2023; Fratz-Berilla et al., 2024 on electrode drift). Under the Davies ionic-strength correction (`I ~ 0.955 M`), baseline equilibrium `pH_eq` shifts from ideal `5.51` down to **`~5.40`**, narrowing the buffer margin above `pH >= 5.20` from `~0.31` to **`~0.20 pH`**. Feeding a `0-5.0 V` pH module directly into a `3.3 V` `ADS1115` violates `VDD + 0.3 V = 3.6 V` absolute pin maximum and saturates `+/- 4.096 V` PGA FSR. Therefore, `HD01` specifies a **precision `2:1` resistor voltage divider** (`R1 = R2 = 10 kOhm +/- 0.1%`, `0.50x` attenuation) ahead of the `ADS1115`/ESP32 ADC, mapping `0-5.0 V` safely to **`0-2.50 V <= 3.6 V` VDD max**, comfortably inside the `ADS1115` **`+/- 4.096 V` PGA FSR** (Texas Instruments, 2024, Literature No. `SBAS444E`, paired with precision delta-sigma input-referred noise analysis in Texas Instruments, 2025, `SLYY192A`). Using the 15 positive magnitude bits (`32,768` codes) across `4.096 V`, the `ADS1115` resolves `0.125 mV/LSB` at the ADC pin, which corresponds to **`0.250 mV/LSB` sensor-referred** across the `2:1` divider—resolving a `0.59 mV` (`0.01 pH` bare Nernst) step by `2.37x`. By contrast, the native ESP32-S3 12-bit SAR ADC (`3.3 V` span, `~0.806 mV/LSB` at pin; `1.34 mV/LSB` sensor-referred behind the bench `10 kOhm / 15 kOhm` `0.60x` divider) showed `22 mV` (`+/- 0.31 pH`) jitter in **`SingleNode` standalone `ESP32-S3-N16R8` bench validation (`branch cj`)** (`CAL-20261026-PH_PROBE-005`)—larger than the `~0.20 pH` Davies-corrected margin. `NonBlockingPH4502C.h:28` applies a **`20`-sample moving average (`SampleWindow = 20U`, `0.2 s` at `100 Hz` polling)**, while `NonBlockingPH4502C.cpp:60-61` omits `DS18B20` Nernst temperature compensation (`ControlTasks.cpp:37-40` `0.0F` defaults force `ph_ok = false` on `Node 1` boot). Declaring `HD01` I2C pins/driver in `node1_pins.h`, wiring `ADS1115` behind the precision `2:1` divider, adding `DS18B20` ATC, and closing `OP-UI-01` are mandatory before automated safety gating.
 
 ### **4.3 Reaction Temperature Sensor**
 
-●        Component: DS18B20 Waterproof Stainless-Steel Temperature Probe
-
-●        Specifications: 1-Wire digital protocol, measurement range: -55 deg C to +125 deg C, accuracy: +/- 0.5 deg C from -10 deg C to +85 deg C.
-
-●        Function: Monitors solution temperature to adjust kinetic rate calculations and calibrate temperature-sensitive pH readings.
+- **Component:** `DS18B20` Waterproof Stainless-Steel Temperature Probe.
+- **Specifications:** 1-Wire digital protocol (`4.7 kOhm` pull-up to `3.3 V`), `-55 °C` to `+125 °C` range, `+/- 0.5 °C` accuracy (`-10 °C` to `+85 °C`), 12-bit (`0.0625 °C`) resolution.
+- **Function:** Verified monotonic across 21 bench cycles (`28.25 °C` to `30.81 °C`, `CAL-20261026-TEMP_DS18B20-001`). In Wave 1 firmware, `DS18B20` actively enforces the fail-closed thermal ceiling `T >= 45.0 °C` -> `Reason::OverTemp = 1024` `HoldReview` (`EggsFertReplay.h:50,105-109`; `defaultLiveConfig()` `max_temperature_c = 45.0` at `BlinkAlgorithmAdapter.h:51`). Target consumer models—`arrhenius()` (`EggsFertAlgorithm.h:110-115`, where `algorithm.py:521,566` sets illustrative default `activation_j_mol = 24500` J/mol = `24.5 kJ/mol` and `overview.py:113` reports `scientific_algorithm: "not_implemented"`), `ScalarRLS`, `evap()`, Nernst pH slope correction, and load-cell thermal drift—remain unwired placeholders pending `EV03-EV06`, while an optional `DHT22`/`SHT31` ambient sensor (`T_amb`, `RH`) is specified for `EV04` evaporation calibration in unconditioned rooms.
 
 
 ## **5. Actuators & Control Hardware**
 
 ### **5.1 Eggshell Crusher Motor**
 
-●        Component: 12V DC Worm Gear Motor (Model: 5840-31ZY)
-
-●        Specifications: Operating Voltage: 12V DC, Speed: 40 RPM, Torque: 8 to 10 kg-cm, self-locking worm gearbox.
-
-●        Function: Drives the mechanical crushing mechanism to reduce eggshell particle size, increasing surface area for chemical reaction.
+- **Component:** 12V DC Worm Gear Motor (`Model: 5840-31ZY`).
+- **Specifications:** `12V DC`, `40 RPM`, `8` to `10 kg-cm` torque, self-locking worm gearbox.
+- **Function:** Drives the mechanical crushing mechanism to reduce eggshell particle size (`MaxCrusherContinuousUs = 60 s` safety ceiling with synchronized `PwmCrusher` GPIO16 and `RelayCrusher` GPIO15 in `ControlTasks.cpp:273-277,347-354`; no motor-current stall sensor currently installed, `HD04`).
 
 ### **5.2 Motor Driver**
 
-●        Component: L298N Dual H-Bridge Motor Driver Module
-
-●        Specifications: Dual H-Bridge, peak current 2A per bridge, logic voltage 5V, load driving voltage 5V to 35V.
-
-●        Function: Provides bi-directional control and power switching for the 12 V DC crusher motor from controller PWM signals. A flyback diode is fitted across the motor terminals, and the driver's 12 V supply is returned to the power supply on a separate conductor from the analog ground, so that commutation transients do not appear on the measurement rail.
+- **Component:** `L298N` Dual H-Bridge Motor Driver Module.
+- **Specifications:** Dual H-Bridge, peak current `2 A` per bridge, logic voltage `5 V`, load driving voltage `5 V` to `35 V`.
+- **Function:** Provides bi-directional PWM control for the `12 V` crusher motor (`PWM` + active-LOW relay interlock on `Node 1`). A flyback diode clamps motor back-EMF, and power ground returns separately to the `12 V` SMPS (Pawłowski et al., 2023).
 
 ### **5.3 Acetic Acid Dosing Pump**
 
-●        Component: 12V DC Peristaltic Dosing Pump
-
-●        Specifications: Flow rate: 19 to 100 mL/min, silicone peristaltic tubing, 12V DC operation.
-
-●        Function: Provides automated volumetric dosing of commercial cane vinegar at 4.5 per cent w/v acetic acid into the reaction vessel. Only food-grade cane vinegar is dosed; glacial, synthetic, industrial and flavoured vinegars are outside the operating envelope. A flyback diode is fitted across the pump motor terminals.
+- **Component:** 12V DC Peristaltic Dosing Pump (`MaxAcidPumpContinuousUs = 15 s` manual bench-jog safety pulse cap in `ControlTasks.cpp:23` and `Blink.ino:57`).
+- **Specifications:** Flow rate `19` to `100 mL/min`, silicone peristaltic tubing, `12V DC` operation.
+- **Function:** Bench-jog / target dosing actuator for food-grade cane vinegar (`4.5% w/v` acetic acid; compile-time disabled via `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`). Because `4.0 L` initial charging is performed by manual pour before batch start in v1, the `15 s` ceiling serves strictly as a manual bench-jog safety pulse cap rather than a bulk-charging timer. Flyback diode fitted across pump terminals.
 
 ### **5.4 Automated Drainage Valve**
 
-●        Component: 12V DC Normally-Closed (NC) Solenoid Valve (1/4 inch or 1/2 inch)
-
-●        Specifications: Operating voltage: 12V DC, normally closed, chemical-resistant body.
-
-●        Function: Target normally-closed drain actuator designed to release finished liquid fertilizer only after candidate endpoint verification (`CANDIDATE_REVIEW`), candidate pH ≥ 5.8 and T < 45 °C safety gates, and explicit hardware/evidence sign-off (`HD01-HD06`/`EV01-EV10`; compile-time disabled via `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` in monitoring mode). A food-grade 80-mesh (177 micrometre) stainless-steel inline sediment filter is installed upstream of the valve inlet, and the vessel bottom carries a 15 degree conical sump, so that unreacted shell fragments and membrane residue are retained at the vessel base rather than reaching the valve seat. A flyback diode is fitted across the solenoid coil.
+- **Component:** 12V DC Normally-Closed (NC) Solenoid Valve (`1/4 inch` or `1/2 inch`).
+- **Specifications:** Operating voltage `12V DC`, normally closed, chemical-resistant body.
+- **Function:** Target drain actuator gated behind `passesActuatorInterlocks(BlinkActuator::DrainValve, ...)` (`CandidateReview || CompleteRecorded`, `pH >= 5.20`, `BlinkAlgorithmAdapter.h:216-224`, distinct from the `COMPLETE_RECORDED` FSM transition at `EggsFertAlgorithm.h:352-357` and `BlinkAlgorithmAdapter.h:154-160`, which currently has `0` live callers and lacks an IPC opcode until **`OP-UI-01`** closes), `T < 45.0 °C` (`!OverTemp`), and `HD01–HD05` (`HD06` SingleNode-only), `DS18B20` ATC, `EV01–EV09`, `OP-UI-01`, `OP-FW-01`, and `OP-PW-01` sign-off (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` strictly preserved; `EV10` tracks archival provenance). Protected upstream by a food-grade `80-mesh` (`177 um`) stainless-steel inline filter below a `15-deg` conical sump, with a flyback diode across the coil.
 
 ### **5.5 High-Current Switching Interface**
 
-●        Component: 4-Channel 5V Optocoupled Relay Module, switched through a PCF8574 I2C I/O expander
-
-●        Specifications: Optocoupled isolation, trigger current 5mA, switching capability up to 10A 250VAC / 30VDC.
-
-●        Function: Interface allowing low-voltage ESP32 GPIO pins (3.3V) to safely switch 12V loads (dosing pump, solenoid valve). The PCF8574 expander drives the relay bank over the same I2C bus already used by the ADS1115, freeing native GPIOs on the  board for the crusher motor driver and sensor lines.
+- **Component:** 4-Channel 5V Optocoupled Relay Module (driven by dedicated active-LOW GPIOs `15/21/38` pre-latched `HIGH` on governing v1 DualNode `Node 1`, or via `PCF8574` I2C expander on deprecated SingleNode `HD06`).
+- **Specifications:** Optocoupled isolation, trigger current `5 mA`, switching capability up to `10 A` `250 VAC / 30 VDC`.
+- **Function:** Galvanically isolates `3.3 V` controller logic from `12 V` actuator switching. On deprecated SingleNode (`esp32_8048s050_pins.h`), sharing I2C between `PCF8574` and `ADS1115` resolves `GPIO 17/43/44` conflicts, but physical PCB trace cuts on `GPIO 18` (`Touch::INT`) and `GPIO 38` (`Touch::RST`) are still required for `HX711` (*IoT Hardware Wiring and System Schematic Specification*), reinforcing DualNode as the governing v1 build.
 
 
 ## **6. Power & Mechanical Infrastructure**
 
 | **Item** | **Technical Specification** | **Function** |
 | --- | --- | --- |
-| Power Supply (SMPS) | 12V 15A Switching Power Supply (120W) | Converts AC grid power to 12V DC for motors, pumps, valves, and step-down converters. |
-| DC Step-Down | LM2596 / MP1584 Buck Converter Module | Steps down 12V DC to 5V DC for powering the ESP32 logic and sensor breakout boards. |
-| Reaction Vessel | 5 L Food-Grade Polypropylene (PP) Vessel | Corrosion-resistant vessel holding reaction fluid and eggshells. |
-| Fluid Tubing & Fittings | Chemical-Resistant Silicone Tubing (4mm ID x 6mm OD) | Routes liquid acetic acid and liquid calcium fertilizer securely. |
-| Structure & Enclosure | Acrylic / Plywood Framing | Mounts electrical boards, load cell cantilever assembly and fluid lines. The crusher motor stand is mechanically decoupled from the load cell base plate and both are seated on rubber isolating grommets, so that crushing vibration is not transmitted into the weighing path. |
-| Inductive-load protection | 1N5819 Schottky or 1N4007 flyback diodes, one per inductive load | Clamps reverse electromotive force from the crusher motor, dosing pump and solenoid valve at the source, preventing switching transients from reaching the logic and analog rails. |
-| Analog rail decoupling | 100 nF ceramic in parallel with 10 microfarad electrolytic at each of the HX711 and ADS1115 supply pins; separate analog ground return to the LM2596 output | Suppresses supply-rail disturbance at the precision front ends, including the current step drawn by the Wi-Fi radio during transmit, which would otherwise register as measurement noise. |
-| Relay isolation | Optocoupled relay inputs, driven from the PCF8574 expander | Galvanically separates the 12 V switching side from controller logic, so that no actuator transient shares a conductive path with the measurement circuitry. |
-| Inline sediment filter | Food-grade 80-mesh (177 micrometre) stainless-steel strainer, upstream of the drain valve | Retains unreacted shell fragments and membrane residue, protecting the solenoid valve seat from mechanical obstruction at drain time. |
-| Vessel sump | 15 degree conical bottom profile | Directs liquid through the mesh filter while settling insoluble heavy particulates at the vessel base. |
+| Power Supply (SMPS) | 12V 15A Switching Power Supply | Converts `220 V AC` mains power to `12 V DC` for motors, pumps, valves, and step-down converters. |
+| DC Step-Down | `LM2596` / `MP1584` Buck Converter Module | Steps down `12 V DC` to `5 V DC` for ESP32 logic and sensor breakout boards. |
+| Precision pH Voltage Divider (`HD01`) | Matched `2:1` resistive divider (`2 x 10 kOhm +/- 0.1%`) | Scales `0-5.0 V` pH output to `0-2.50 V <= 3.6 V` VDD max ahead of `ADS1115` (`0.250 mV/LSB` sensor-referred) / ESP32 ADC. |
+| Ambient Sensor (Optional `EV04`) | `DHT22` or `SHT31` (I2C) ambient `T_amb`/`RH` module | Optional `EV04` expansion for `r_evap(T_liq, T_amb, RH)` in unconditioned spaces (uninstalled in v1 bench BOM). |
+| Reaction Vessel | 5 L Food-Grade Polypropylene (PP) Vessel | Corrosion-resistant vessel holding reaction fluid and eggshells (`4.0 L` working volume). |
+| Fluid Tubing & Fittings | Chemical-Resistant Silicone Tubing (`4 mm ID x 6 mm OD`) | Routes acetic acid and liquid calcium fertilizer securely. |
+| Structure & Enclosure | Acrylic / Plywood Framing | Mounts electrical boards and load-cell cantilever; crusher stand mechanically decoupled on rubber grommets. |
+| Inductive-load protection | `1N5819` Schottky or `1N4007` flyback diodes | Clamps reverse EMF at crusher motor, dosing pump, and solenoid terminals. |
+| Analog rail decoupling | `100 nF` ceramic `//` `10 uF` electrolytic at `HX711` and `ADS1115`/`pH` rails; separate `AGND` return | Suppresses conducted RFI and Wi-Fi transmit current spikes (Fishta & Fiori, 2024; Pawłowski et al., 2023). |
+| Relay isolation | Optocoupled relay inputs (`GPIO 15, 21, 38` DualNode / `PCF8574` SingleNode) | Separates `12 V` switching transients from measurement ground. |
+| Inline sediment filter & sump | Food-grade `80-mesh` (`177 um`) SS strainer + `15-deg` conical sump | Retains unreacted shell fragments and membrane debris upstream of the drain valve. |
+
 
 ## **7. Sensor Evaluation: 7-in-1 RS485 Probe Compatibility Analysis**
 
 ### **7.1 Probe Capabilities**
 
-A 7-in-1 RS485 probe utilizes Modbus RTU protocol over an RS485 bus to measure:
-
-1\.       Soil Moisture
-
-2\.       Soil Temperature
-
-3\.       Soil Electrical Conductivity (EC / Salinity)
-
-4\.       Soil pH
-
-5\.       Nitrogen (N)
-
-6\.       Phosphorus (P)
-
-7\.       Potassium (K)
+A 7-in-1 RS485 probe utilizes Modbus RTU protocol over an RS485 bus to measure: (1) Soil Moisture, (2) Soil Temperature, (3) Soil Electrical Conductivity (EC / Salinity), (4) Soil pH, (5) Nitrogen (N), (6) Phosphorus (P), and (7) Potassium (K).
 
 ### **7.2 Compatibility & Application Boundaries**
 
 | **Application Phase** | **Usable?** | **Technical Evaluation** |
 | --- | --- | --- |
-| Phase A: Reactor Monitoring (In-situ Chemical Extraction) | NO | Unsuitable for Reactor Use: 1. Corrosion Risk: Metal contact pins are designed for soil moisture, not continuous immersion in acetic acid (CH3COOH). Acid immersion corrodes contacts and degrades accuracy. 2. Calibration Mismatch: EC and NPK sensing algorithms rely on soil dielectric matrix models and produce inaccurate readings in pure liquid solutions. 3. Inability to Track Mass/CO2: Cannot measure mass reduction, which is required for calculations of calcium yield (Ca2+). |
-| Phase B: Soil & Plant Efficacy Testing (Ex-situ Agricultural Testing) | YES | Suitable for Agricultural Efficacy Testing: 1. Can be inserted into soil/potting media before and after applying the produced Calcium Acetate fertilizer. 2. Evaluates real-world soil parameter changes (pH correction, EC alteration, and nutrient retention). |
+| Phase A: Reactor Monitoring (In-situ Chemical Extraction) | **NO** | Unsuitable for reactor use: (1) metal pins corrode under continuous `CH3COOH` immersion; (2) dielectric EC/NPK soil models are invalid in concentrated liquid calcium acetate; (3) cannot track `CO2` mass loss for calcium yield. |
+| Phase B: Soil & Plant Efficacy Testing (Ex-situ Agricultural Testing) | **YES** | Suitable for ex-situ potting-media comparison before and after fertilizer application during Objective 7 agronomic trials. |
 
 ### **7.3 Hardware & Software Integration Requirements**
 
-To interface the 7-in-1 RS485 probe with the ESP32 during agricultural testing:
-
-●        Hardware: MAX485 TTL-to-RS485 transceiver module and an external 9V to 24V DC power source (probe operating voltage requirement).
-
-●        Software: ESP32 ModbusMaster C++ library for Modbus RTU serial communications over UART.
-
+- **Hardware:** `MAX485` TTL-to-RS485 transceiver module and external `9 V` to `24 V DC` power source.
+- **Software:** ESP32 `ModbusMaster` C++ library over UART.
 
 
 **References**
 
+Beard, A., Joseph, D., Schmidt, S., & Galster, H. (2023). pH measurement and control. In *Ullmann's Encyclopedia of Industrial Chemistry* (pp. 1–39). Wiley-VCH. https://doi.org/10.1002/14356007.e19_e01.pub2
 
-Beard, A., Joseph, D., Schmidt, S., & Galster, H. (2023). pH measurement and control. In Ullmann’s Encyclopedia of Industrial Chemistry. Wiley-VCH. https://doi.org/10.1002/14356007.e19\_e01.pub2
+Bogdan, R., Paliuc, C., Crişan-Vida, M., Nimară, S., & Barmayoun, D. (2023). Low-cost internet-of-things water-quality monitoring system for rural areas. *Sensors*, *23*(8), Article 3919. https://doi.org/10.3390/s23083919
 
-Bogdan, R., Paliuc, C., Crişan-Vida, M., Nimară, S., & Barmayoun, D. (2023). Low-cost internet-of-things water-quality monitoring system for rural areas. Sensors, 23(8), Article 3919. https://doi.org/10.3390/s23083919
+Dizdar, H., Aydemir, B., & Vatan, C. (2022). Investigation of the effect of load rate on creep and hysteresis errors in strain gauge and piezoelectric force transducer. *Measurement: Sensors*, *22*, Article 100374. https://doi.org/10.1016/j.measen.2022.100374
 
-Ďuďák, J., Gašpar, G., Budjač, R., Sládek, I., & Husár, P. (2023). A low-power data logger with simple file system for long-term environmental monitoring in remote areas. IEEE Sensors Journal. https://doi.org/10.1109/jsen.2023.3328357
+Ďud’ák, J., Gašpar, G., Budjač, R., Sládek, I., & Husár, P. (2023). A low-power data logger with simple file system for long-term environmental monitoring in remote areas. *IEEE Sensors Journal*, *23*(24), 31178–31195. https://doi.org/10.1109/jsen.2023.3328357
 
-Fishta, M., & Fiori, F. (2024). On the robustness of discrete-time and continuous-time sigma-delta modulators to conducted RFI. IEEE Transactions on Electromagnetic Compatibility. https://doi.org/10.1109/temc.2024.3414594
+Fishta, M., & Fiori, F. (2024). On the robustness of discrete-time and continuous-time sigma-delta modulators to conducted RFI. *IEEE Transactions on Electromagnetic Compatibility*, *66*(5), 1515–1524. https://doi.org/10.1109/temc.2024.3414594
 
-Fratz-Berilla, E. J., Kohnhorst, C., Trunfio, N., Bush, X., Gyorgypal, A., & Agarabi, C. (2024). Evaluation of single-use optical and electrochemical pH sensors in upstream bioprocessing. Heliyon, 10(3), Article e25512. https://doi.org/10.1016/j.heliyon.2024.e25512
+Fratz-Berilla, E. J., Kohnhorst, C., Trunfio, N., Bush, X., Gyorgypal, A., & Agarabi, C. (2024). Evaluation of single-use optical and electrochemical pH sensors in upstream bioprocessing. *Heliyon*, *10*(3), Article e25512. https://doi.org/10.1016/j.heliyon.2024.e25512
 
-Jadhav, A. M., Ranpise, P., Jadhav, O., & Gupta, S. (2025). Quantitative assessment and compensation of temperature-induced errors in load cell measurements using thermal drift and hysteresis analysis. Journal of Scientific Research and Reports, 31(8). https://doi.org/10.9734/jsrr/2025/v31i83452
+Liu, K., He, C., Zhao, X., Di, R., Li, X., & Sun, M. (2024). Study of load cell calibration based on adaptive Kalman filter algorithm. *Journal of Physics: Conference Series*, *2849*(1), Article 012132. https://doi.org/10.1088/1742-6596/2849/1/012132
 
-Liu, K., He, C., Zhao, X., Di, R., Li, X., & Sun, M. (2024). Study of load cell calibration based on adaptive Kalman filter algorithm. Journal of Physics: Conference Series, 2849(1), Article 012132. https://doi.org/10.1088/1742-6596/2849/1/012132
+Pawłowski, E., Szlachta, A., & Otomański, P. (2023). The influence of noise level on the value of uncertainty in a measurement system containing an analog-to-digital converter. *Energies*, *16*(3), Article 1060. https://doi.org/10.3390/en16031060
 
-Pawłowski, E., Szlachta, A., & Otomański, P. (2023). The influence of noise level on the value of uncertainty in a measurement system containing an analog-to-digital converter. Energies, 16(3), Article 1060. https://doi.org/10.3390/en16031060
+Silva, J. K. de O., Bittencourt, C., Simões, A. Z., & Alves, A. P. R. (2026). Determination of the processing route for obtaining calcium acetate from eggshell waste. *Sustainability*, *18*(3), Article 1448. https://doi.org/10.3390/su18031448
 
-Silva, J. K. de O., Bittencourt, C., Simões, A. Z., & Alves, A. P. R. (2026). Determination of the processing route for obtaining calcium acetate from eggshell waste. Sustainability, 18(3), Article 1448. https://doi.org/10.3390/su18031448
+Song, W., Wang, X., Wang, T., Li, Z., Zhang, Z., & Yang, L. (2023). Design of factory environmental monitoring system based on ESP32. In *2023 5th International Conference on Frontiers Technology of Information and Computer (ICFTIC)* (pp. 311–314). IEEE. https://doi.org/10.1109/icftic59930.2023.10456317
 
-Song, W., Wang, X., Wang, T., Li, Z., Zhang, Z., & Yang, L. (2023). Design of factory environmental monitoring system based on ESP32. In Proceedings of the 2023 International Conference on Future Technology for Intelligence Control (ICFTIC). IEEE. https://doi.org/10.1109/icftic59930.2023.10456317
+Texas Instruments. (2024). *ADS111x ultra-small, low-power, I2C-compatible, 860-SPS, 16-bit ADCs with internal reference, oscillator, and programmable comparator* (Literature No. SBAS444E). https://www.ti.com/lit/ds/symlink/ads1115.pdf
 
-Texas Instruments. (2025). Fundamentals of precision ADC noise analysis (Rev. A, Application Report SLYY192). https://www.ti.com/lit/SLYY192
+Texas Instruments. (2025). *Fundamentals of precision ADC noise analysis* (Rev. A, Technical E-book SLYY192A). https://www.ti.com/lit/SLYY192
 
-Varma, M. K. N., Muppalla, K., Kim, J., Muli, V. K. R., & Pathakunta, L. R. (2025). Vibration suppression of load cell signal using digital filters. In 2025 International Symposium on Advanced Electrical and Communication Technologies (ISAECT). IEEE. https://doi.org/10.1109/isaect68904.2025.11318687
+Varma N, M. K., Muppalla, K., Kim, J., Reddy Muli, V. K., & Reddy Pathakunta, L. (2025). Vibration suppression of load cell signal using digital filters. In *2025 7th International Symposium on Advanced Electrical and Communication Technologies (ISAECT)* (pp. 1–7). IEEE. https://doi.org/10.1109/isaect68904.2025.11318687
 
-
+Zhuang, S., Yang, W., Zhou, Y., Zou, Y., Liu, C., Zhang, L., Tong, M., & Ma, J. (2024). Temperature field analysis and compensation improvement of load cell. *Scientific Reports*, *14*(1), Article 26213. https://doi.org/10.1038/s41598-024-76688-0

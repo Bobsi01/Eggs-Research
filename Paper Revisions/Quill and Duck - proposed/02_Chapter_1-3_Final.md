@@ -1,6 +1,6 @@
 **CHAPTER 1**
 
-**1.   INTRODUCTION**
+**1. INTRODUCTION**
 
 **1.1. Background of the Study**
 
@@ -8,27 +8,27 @@
 Computing technology now underpins the ordinary functioning of Philippine society. As of October 2025, 98.0 million Filipinos used the internet, equivalent to 83.8 percent of the population, while mobile connections numbered 137 million, or 117 percent of the population (Kemp, 2025). More consequential than these figures, however, is the change in what computers are used for. The computer is no longer confined to clerical and communication work; through low-cost microcontrollers and networked sensors, it now observes and regulates physical processes directly, measuring conditions, recording them, and acting upon them without continuous human supervision. Computing has become an instrument for measuring and managing material resources, and not merely information.
 
 
-The advantage that computerization confers across sectors follows from this capacity. In education, healthcare, banking, governance, and commerce, replacing manual and paper-based procedures with automated systems has converted activities that were once undocumented and dependent on individual recollection into recorded, auditable, and analyzable data. Agriculture has absorbed the same shift most recently. Mansoor et al. (2025) report that integrating sensor networks with Internet of Things platforms now permits remote monitoring, data analysis, and automated control systems across farming operations, while Miller et al. (2025) document the rapid expansion of such systems throughout precision agriculture, alongside low-cost ESP32 and IIoT monitoring deployments for rural agriculture and bio-organic waste processing (Bogdan et al., 2023; Mastul et al., 2023; Song et al., 2023; Al-Fulaiti et al., 2024; Janratchakool et al., 2024; Chaibi et al., 2026). Three fields of computing carry this capability into practice: embedded and Internet of Things development, which allows equipment to sense and report its own condition; web development, which consolidates the resulting data for decision-makers; and cross-platform mobile development, which delivers that information to end users. The present study is situated at the intersection of these three fields.
+The advantage that computerization confers across sectors follows from this capacity. In education, healthcare, banking, governance, and commerce, replacing manual and paper-based procedures with automated systems has converted activities that were once undocumented and dependent on individual recollection into recorded, auditable, and analyzable data. Agriculture has absorbed the same shift most recently. Mansoor et al. (2025) report that integrating sensor networks with Internet of Things platforms now permits remote monitoring, data analysis, and automated control systems across farming operations, while Miller et al. (2025) document the rapid expansion of such systems throughout precision agriculture, alongside low-cost microcontroller, ESP32, and IIoT monitoring deployments for rural agriculture, water quality, and bio-organic waste processing (Bogdan et al., 2023; Mastul et al., 2023; Song et al., 2023; Kalamaras et al., 2024; Chaibi et al., 2026). Three fields of computing carry this capability into practice: embedded and Internet of Things development, which allows equipment to sense and report its own condition; web development, which consolidates the resulting data for decision-makers; and cross-platform mobile development, which delivers that information to end users. The present study is situated at the intersection of these three fields.
 
 
-This computational capability, however, has rarely been applied to the preparation of agricultural inputs, an omission with measurable costs in the Philippines. Approximately half of the country's upland soils are acidic, which inhibits root growth and restricts the uptake of essential nutrients like calcium, making foliar calcium applications a vital agronomic response (Rahman et al., 2024; Jing et al., 2024). Simultaneously, the nation generates a massive, concentrated stream of chemical calcium in the form of discarded eggshells. With Philippine chicken egg production reaching 847.78 thousand metric tons in 2025 (Avinews, 2026), tens of thousands of metric tons of elemental calcium are thrown away by food service institutions as residual waste. Recovering this material would eliminate disposal costs for businesses while addressing a critical agricultural need in a market where fertilizer prices remain high (Briones, 2024).
+This computational capability, however, has rarely been applied to the preparation of agricultural inputs, an omission with measurable costs in the Philippines. Approximately half of the country's upland soils are acidic, which inhibits root growth and restricts the uptake of essential nutrients like calcium, making foliar calcium applications a vital agronomic response (Rahman et al., 2024; Jing et al., 2024). Simultaneously, the nation generates a massive, concentrated stream of chemical calcium in the form of discarded eggshells. With Philippine chicken egg production reaching 847.78 thousand metric tons in 2025 (Philippine Statistics Authority [PSA], 2026), tens of thousands of metric tons of elemental calcium are thrown away by food service institutions as residual waste. Recovering this material would eliminate disposal costs for businesses while addressing a critical agricultural need in a market where fertilizer prices remain high (Briones et al., 2024).
 
 
-Eggshell calcium can be made available to plants by converting insoluble calcium carbonate into water-soluble calcium acetate through a simple acid reaction with commercial vinegar (Chang et al., 2013; Silva et al., 2026). Applied as a foliar spray, this calcium input is shown to reduce blossom-end rot and tipburn and improve marketable crop yields across tomato and leafy greens (Karlsons et al., 2023; Bhargaw et al., 2024; Haleema et al., 2024; Ikiz et al., 2024; Laborte & Hitalia, 2025; Muche et al., 2025; Wu et al., 2025). The primary obstacle to its widespread adoption is not the chemistry, but the inability to specify the final product. Current standard practices rely entirely on visual observation, waiting for bubbling to cease, leaving the pH trajectory, reaction completeness, and ultimate calcium concentration completely unknown. A preparation whose chemical strength cannot be measured cannot be safely or reliably dosed for crops.
+Eggshell calcium can be made available to plants by converting insoluble calcium carbonate into water-soluble calcium acetate through a simple acid reaction with commercial vinegar (Chang et al., 2013; Silva et al., 2026). Applied as a foliar spray, this calcium input is shown to reduce blossom-end rot and tipburn and improve marketable crop yields across tomato and leafy greens (Karlsons et al., 2023; Wu et al., 2025; corroborated by Bhargaw et al., 2024; Haleema et al., 2024; İkiz et al., 2024; Laborte & Hitalia, 2025; Muche et al., 2025). The primary obstacle to its widespread adoption is not the chemistry, but the inability to specify the final product. Current standard practices rely entirely on visual observation, waiting for bubbling to cease, leaving the pH trajectory, reaction completeness, and ultimate calcium concentration completely unknown. A preparation whose chemical strength cannot be measured cannot be safely or reliably dosed for crops.
 
 
-This measurement problem is fundamentally a computational one that can be solved using Industrial Internet of Things techniques, specifically soft sensing (Tomažič, 2023; González-Herbón et al., 2024). Because the reaction between eggshells and vinegar releases carbon dioxide, the process announces its progress through a continuous, measurable loss of mass. By sampling this mass loss and pH at fixed intervals, the system can estimate the quantity of dissolved calcium within a validated error margin and evaluate candidate chemical equilibrium without requiring expensive gas sensors (De Lannoye et al., 2024). This applies an established virtual sensing framework, using easily measurable physical signals to calculate complex, otherwise unmeasured variables, to an agricultural preparation that has traditionally relied on guesswork.
+This measurement problem is fundamentally a computational one that can be solved using Industrial Internet of Things techniques, specifically soft sensing (Tomažič, 2023; González-Herbón et al., 2025). Because the reaction between eggshells and vinegar releases carbon dioxide, the process announces its progress through a continuous, measurable loss of mass; in bench-scale thermal decomposition of calcium carbonate, De Lannoye et al. (2024) likewise confirmed close agreement between online gravimetric mass-loss rates and direct carbon-dioxide gas-analyzer measurements. By sampling this mass loss and pH at fixed intervals, the system can estimate the quantity of dissolved calcium within a validated error margin and evaluate candidate chemical equilibrium without requiring expensive gas sensors. This applies an established virtual sensing framework, using easily measurable physical signals to calculate complex, otherwise unmeasured variables, to an agricultural preparation that has traditionally relied on guesswork.
 
 
-In response, this study proposes Eggsfert, a barangay-scale Internet of Things reactor that automates the extraction of liquid calcium fertilizer from waste eggshells. Governed by an ESP32 microcontroller, the device integrates a motor crusher, a peristaltic dosing pump, a load cell, and environmental sensors to feed real-time data to a Python and FastAPI backend. The system translates continuous mass loss into an estimated calcium concentration, validated against EDTA titration for accuracy, and evaluates candidate completion through a deterministic seven-state monitoring controller (with physical drain actuation compile-time disabled pending hardware and safety sign-off). Extraction records and computed dilution ratios are then distributed to agricultural officers and to community gardeners via On-Device Human-Machine Interface (HMI) attached directly to the reactor, while remote monitoring is consolidated into the mobile app. By replacing unverifiable judgment with reproducible measurement, the project transforms commercial waste into a quantified agricultural asset, directly advancing Sustainable Development Goal 12: Responsible Consumption and Production.
+In response, this study proposes Eggsfert, a barangay-scale Internet of Things reactor that automates the extraction of liquid calcium fertilizer from waste eggshells. Governed by an ESP32-S3-N16R8 microcontroller architecture, the device integrates a motor crusher, a peristaltic dosing pump, a load cell, and environmental sensors to feed real-time telemetry over verified HTTPS REST to a Python and FastAPI backend (with authenticated MQTTS retained as a target telemetry transport). In the Wave-1 software baseline, the controller already executes deterministic `LossFilter` mass-loss rate estimation, `PhWindowCapacity = 512` pH-slope tracking, `OverTemp` (`T >= 45.0 °C`) protection, and the seven-state monitoring finite state machine (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`, keeping physical drain actuation compile-time disabled pending hardware and safety release gates `HD01-HD05` [`HD06` legacy-SingleNode-only / N/A on DualNode], active `EV01-EV09` [with `EV10` archival-only], and operational gates `OP-UI-01`, `OP-FW-01`, and `OP-PW-01`, all defined in Section 3.1.3, Table 3.1.2), while evaporation-corrected calcium soft-sensing and kinetic completion-time wiring close during Phase 2 software integration (`EV03–EV07`) prior to EDTA titration validation. Extraction records, commissioning analytics, and computed dilution ratios are surfaced locally via an On-Device Human-Machine Interface (HMI) attached to the reactor, administratively via an implemented React 19 and Vite web commissioning dashboard, and remotely to barangay officers and community gardeners via a cross-platform React Native (`0.88.1` / `Expo ^58.0.26`) mobile application (`Eggs - App`, currently an existing `StyleSheet`-styled UI/scaffold repository seeded with legacy mock parameters [`21`-day / `360 g` / `450 mL` / `5.72 g/L` / `1:42`] awaiting Phase 2 live REST sync and `134.2 g` / `4.0 L` parameter alignment, backed by a printed bottle-label and laminated dosing-card fallback for growers without compatible smartphones). By replacing unverifiable judgment with reproducible measurement, the project transforms commercial waste into a quantified agricultural asset, directly advancing Sustainable Development Goal 12: Responsible Consumption and Production.
 
 
-**1.2.  Statement of the Problem or Opportunity**
+**1.2. Statement of the Problem or Opportunity**
 
 
 **1.2.1 An abundant source of agricultural calcium is discarded while Philippine soils remain calcium-limited.**
 
-Philippine chicken egg production reached 847.78 thousand metric tons in 2025 (Philippine Statistics Authority data, as reported by Avinews, 2026), which implies on the order of eighty thousand metric tons of eggshell annually once the shell fraction of 9 to 12 percent of egg weight is applied (Saraliev et al., 2025). Secondary poultry egg streams—particularly duck eggs, with Philippine Statistics Authority reports recording roughly 14.01 million ducks in inventory and 12.5 thousand metric tons of duck eggs in Q1 2025, alongside commercial quail egg production—contribute additional calcium-rich shell waste, although salted and incubated duck egg streams introduce distinct salt and tissue contamination constraints (Mopera et al., 2021; Li et al., 2022; Wang et al., 2024; corroborated by earlier salting studies by Kaewmanee et al., 2009). Although chicken eggshell material is 95 to 98.5 percent calcium carbonate (Putri et al., 2025), and although Republic Act No. 9003 mandates the diversion of biodegradable waste toward resource recovery, it is almost entirely landfilled. At the same time, approximately half of Philippine upland soils are acidic, and acidity reduces the calcium available to plants while raising aluminium phytotoxicity that disturbs nutrient uptake (Jing et al., 2024; Rahman et al., 2024). A calcium resource is therefore being discarded in a country whose soils are calcium-limited.
+Philippine chicken egg production reached 847.78 thousand metric tons in 2025 (PSA, 2026), which implies on the order of eighty thousand metric tons of eggshell annually once the shell fraction of 9 to 12 percent of egg weight is applied (Saraliev et al., 2025). Secondary poultry egg streams—particularly duck eggs, with Philippine Statistics Authority reports recording roughly 14.01 million ducks in inventory and 12.5 thousand metric tons of duck eggs in Q1 2025 (PSA, 2025), alongside commercial quail egg production—contribute additional calcium-rich shell waste, although salted and incubated duck egg streams introduce distinct salt and tissue contamination constraints (Mopera et al., 2021; Li et al., 2022; Wang et al., 2024; corroborated by earlier salting studies by Kaewmanee et al., 2009). Although chicken eggshell material is 95 to 98.5 percent calcium carbonate (Putri et al., 2025), and although Republic Act No. 9003 (2001) mandates the diversion of biodegradable waste toward resource recovery, it is almost entirely landfilled. At the same time, approximately half of Philippine upland soils are acidic, and acidity reduces the calcium available to plants while raising aluminum phytotoxicity that disturbs nutrient uptake (Jing et al., 2024; Rahman et al., 2024). A calcium resource is therefore being discarded in a country whose soils are calcium-limited.
 
 
 **1.2.2 The calcium concentration of the finished fertilizer is unknown, so it cannot be dosed responsibly.**
@@ -41,9 +41,9 @@ Because no instrument monitors the extraction, the strength of the resulting sol
 The prevailing protocol instructs the preparer to judge completion by checking whether bubbles are still present in the vessel, adding further shells and waiting one to two additional days whenever bubbling persists (Chang et al., 2013). This visual criterion is not confined to informal practice: Strelec et al. (2023) confirmed dissolution by inspecting the vessel every fifteen minutes, and Silva et al. (2026) defined completion as the point at which eggshell pieces had visibly dissolved. The criterion is perceptual rather than quantitative. It depends on the attentiveness and experience of the individual, it cannot be audited afterward, and it produces no evidence that the reaction reached completion.
 
 
-**1.2.4 Extraction is slow and labour-intensive, requiring sustained human attendance.**
+**1.2.4 Extraction is slow and labor-intensive, requiring sustained human attendance.**
 
-Every stage of the conventional process is performed by hand. Shells are crushed manually, vinegar is measured and poured manually, the vessel is inspected repeatedly across a seven- to ten-day period, and the finished liquid is strained and decanted manually (Chang et al., 2013). Even under controlled laboratory conditions with continuous stirring, complete dissolution in an open system at room temperature required approximately twenty-nine hours (Silva et al., 2026). The cumulative labour requirement discourages consistent production at community scale, and any lapse in attendance extends the cycle further.
+Every stage of the conventional process is performed by hand. Shells are crushed manually, vinegar is measured and poured manually, the vessel is inspected repeatedly across a seven- to ten-day period, and the finished liquid is strained and decanted manually (Chang et al., 2013). Even under controlled laboratory conditions with continuous stirring, complete dissolution in an open system at room temperature required approximately twenty-nine hours (Silva et al., 2026). The cumulative labor requirement discourages consistent production at community scale, and any lapse in attendance extends the cycle further.
 
 
 **1.2.5 Barangay operators lack a direct on-device monitoring screen and community gardeners have no notification.**
@@ -65,19 +65,19 @@ The general objective of this study is to develop Eggsfert, a barangay-scale Int
 Specifically, the study aims to accomplish the following:
 
 
-1\. To gather waste eggshell and acetic acid as physical inputs, process them through a tabletop reactor governed by an ESP32 microcontroller and instrumented with a load cell for gravimetric tracking of evolved carbon dioxide, a pH probe, and a temperature sensor, and produce a continuous timestamped telemetry stream of the reaction in progress, achieving mass resolution of 0.5 grams or better and uninterrupted logging across a full batch;
+1. To gather waste eggshell and acetic acid as physical inputs, process them through a tabletop reactor governed by an ESP32-S3-N16R8 microcontroller architecture and instrumented with a load cell for gravimetric tracking of evolved carbon dioxide, a pH probe, and a temperature sensor, and produce a continuous timestamped telemetry stream of the reaction in progress, achieving static/settled mass resolution of 0.5 grams or better (verified against loaded thermal-drift and 30-hour creep bounds under `EV03`) and uninterrupted logging across a full batch;
 
-2\. To gather the mass-loss and pH time series from the reactor, process them through a reaction-kinetic soft-sensor model that converts cumulative carbon dioxide loss into fractional conversion and then into estimated calcium concentration, and produce a live concentration estimate in grams of calcium per litre from the first ten minutes of reaction onward;
+2. To gather the mass-loss and pH time series from the reactor, process them through a reaction-kinetic soft-sensor model (`evap()` evaporation correction and stoichiometric conversion wired during Phase 2 integration under `EV03–EV07`, building on the Wave-1 `ReplayEngine` skeleton where `calcium_estimate_g` remains `None` / unavailable and backend readiness marks `"scientific_algorithm": "not_implemented"`) that converts evaporation-corrected cumulative carbon dioxide loss into fractional conversion and then into estimated calcium concentration, and produce a live concentration estimate in grams of calcium per liter once initial settling and empirical nuisance bounds (`EV05`) are satisfied;
 
-3\. To gather the noisy raw telemetry, process it through a Kalman filter that estimates reaction rate together with its statistical uncertainty and through a kinetic model fitted to early reaction data, and produce both a deterministic seven-state monitoring endpoint decision (`BOOT_SAFE` through `COMPLETE_RECORDED`, keeping physical drain actuation disabled by default via `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` until hardware and safety release gates `HD01-HD06`/`EV01-EV10` are independently closed) and an advance prediction of completion time issued to the operator within 15 percent of the observed value once kinetic parameters are calibrated;
+3. To gather the noisy raw telemetry, process it through the Wave-1 linear discrete-time Kalman filter (`LossFilter`) that estimates apparent net mass-loss rate together with its statistical uncertainty and through a Phase 2 kinetic model (`ScalarRLS` and `arrhenius()`, currently standalone library primitives not yet wired into `ReplayEngine::ingest()`), and produce both a deterministic seven-state monitoring endpoint decision (`BOOT_SAFE` through `COMPLETE_RECORDED`, keeping physical drain actuation disabled by default via `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` until hardware, operational, and active safety release gates `HD01-HD05` [`HD06` legacy-SingleNode-only / N/A on DualNode], `EV01-EV09` [`EV10` archival-only], `OP-UI-01`, `OP-FW-01`, and `OP-PW-01` in Table 3.1.2 are independently closed) and an advance prediction of completion time (`eta_s`, currently `None` / unavailable and evaluated from `t >= 2 h` onward once wired and calibrated in Phase 2 under `EV06`/`EV08`) issued to the operator within 15 percent of the observed value;
 
-4\. To gather paired measurements from thirty independent validation batches (of the 35 total research batches budgeted in Financial Feasibility, the remaining five being commissioning and blank runs) spanning the operating concentration range, process them through EDTA complexometric titration performed in triplicate as the reference method, and produce a quantified accuracy statement for the soft sensor of no more than 10 percent mean absolute percentage error with limits of agreement within a pre-specified margin;
+4. To gather paired measurements from thirty independent validation batches (of the 35 total automated research batches budgeted in Financial Feasibility, the remaining five being commissioning and blank runs) spanning the operating concentration range, process them through Patton-Reeder (`CAS 3737-95-9`) EDTA complexometric titration performed in triplicate as the reference method, and produce a quantified accuracy statement for the soft sensor of no more than 10 percent mean absolute percentage error with 95% Bland-Altman limits of agreement within the pre-specified ±15 percent margin (`±1.91 g Ca/L` at the `12.76 g Ca/L` nominal baseline; any exceedance triggers mandatory `EV06` variance retuning and foliar safety-factor widening `> 1.15x` prior to Objective 7);
 
-5\. To gather matched batches prepared by the conventional manual protocol and by Eggsfert from the same feedstock, process them through identical titration and timing measurement, and produce a comparison of cycle time, calcium yield, and batch-to-batch variance in final concentration that demonstrates a reduction in variance relative to the manual method;
+5. To gather `n = 5` matched batches prepared by the conventional manual protocol alongside five split-lot automated Eggsfert batches from the same feedstock, process them through identical titration, cycle timing, and active operator labor time-motion logging (`h/batch`), and produce a comparison of total cycle time, active operator labor (`h/batch`, explicitly adjudicating the Financial Feasibility and Cost-Benefit Analysis `<= 1.5 h/batch` [`48.6%` VR] versus `2.0–2.75 h/batch` [`54.8–58.0%` VR] deployment gates), calcium yield, and batch-to-batch variance in final concentration via parametric `F`-testing (`df1 = 4, df2 = 4`, `F_crit(0.05) = 6.388` one-sided / `9.605` two-sided, which detects only large `>2.5–3.1x` SD reductions) paired with Brown-Forsythe robustness testing and descriptive CV/IQR reporting to assess variance reduction relative to the manual method;
 
-6\. To gather batch records from the system database, process them through a Python and FastAPI backend exposed by a REST API, and produce an On-Device HMI for local hardware operation, alongside a unified cross-platform React Native mobile application that now serves both as an analytics platform for officers and a notification guide for community gardeners;
+6. To gather batch records from the system PostgreSQL database, process them through a Python and FastAPI backend exposed by a REST API (supporting the implemented React 19 and Vite web commissioning dashboard for administrators and laboratory operations), and produce an On-Device HMI for local hardware operation alongside the cross-platform React Native (`0.88.1` / `Expo ^58.0.26`) mobile application (completing Phase 2 live REST sync and `134.2 g` / `4.0 L` parameter alignment over the existing `Eggs - App` `StyleSheet`-styled UI/scaffold and read-only native mobile API) serving as a remote analytics platform for officers and a notification/dosing guide for community gardeners, supplemented by printed bottle-label dosing cards;
 
-7\. To gather fertilizer produced by Eggsfert and apply it in a replicated pot trial alongside an untreated control and a commercial calcium product, process the resulting plant measurements, and produce evidence of agronomic effect together with a publicly released dataset of all paired reaction curves and titration values.
+7. To gather fertilizer produced by Eggsfert and apply it in a 50-pot Randomized Complete Block Design (RCBD) tomato trial alongside an untreated control, a commercial calcium product, and a manual WCA comparator, process the resulting plant measurements via ANOVA and Tukey HSD, and produce evidence of agronomic effect together with a publicly released, CC BY 4.0-licensed dataset of all paired reaction curves and titration values.
 
 
 **1.4. Scope and Limitations**
@@ -88,44 +88,50 @@ Specifically, the study aims to accomplish the following:
 The scope of the project covers the following deliverables, features, and functions:
 
 
-1\. Instrumented Reactor Fabrication: The design and assembly of a tabletop reactor governed by an ESP32-S3-N16R8 integrated controller-and-display board (ESP32-S3 class), comprising a worm-geared DC motor crusher for eggshell driven through an L298N H-bridge, a peristaltic pump for controlled dosing of clear, filtered commercial Philippine cane vinegar (Suka ng Tubo) standardised at 4.5 per cent w/v acetic acid, a 5.0-litre reaction vessel operated at a 4.0-litre working volume and mounted on a five-kilogram load cell read through an HX711 amplifier, an analog pH probe read through an ADS1115 sixteen-bit converter, a DS18B20 digital temperature probe, and an actuated normally-closed solenoid drain valve protected by an 80-mesh inline sediment filter and switched through an optocoupled relay bank addressed from a PCF8574 expander. All inductive loads carry flyback diodes and the analog supply to the measurement front ends is separately decoupled.
+1. Instrumented Reactor Fabrication and Hardware Topology Reconciliation: The design and assembly of a tabletop reactor built around a 5.0-liter food-grade polypropylene vessel operated at a 4.0-liter working volume (manually charged in v1, while the 12 V peristaltic dosing pump is retained behind a `15 s` manual bench-jog safety pulse cap, `MaxAcidPumpContinuousUs`, under compile-time actuation lockout), mounted on a 5 kg single-point load cell read through a 24-bit HX711 amplifier, with a DS18B20 digital temperature probe, a worm-geared DC motor crusher (`PwmCrusher` and `RelayCrusher` synchronized under a `60 s` hard cutoff), and a normally-closed solenoid drain valve (paralleled by a manual bypass ball valve for v1 operation while physical actuation stays locked) protected by an 80-mesh (177 micrometer) stainless-steel inline sediment filter below a 15-degree conical sump. Two ESP32-S3-N16R8 (`16 MB Flash / 8 MB PSRAM`) hardware topologies are explicitly distinguished:
+   - *Legacy SingleNode Reference (`A1 = ₱9,746.00`):* An integrated 5.0-inch `800x480` Sunton ESP32-8048S050C controller-and-display board, `SEN0161` analog pH probe, `L298N` H-bridge crusher driver, and 4-channel optocoupled relay bank, paired with proposed `HD01` (`ADS1115` 16-bit I2C ADC behind a precision `2:1` resistor divider to stay within `VDD + 0.3 V = 3.6 V` and `±4.096 V` full-scale range) and `HD06` (`PCF8574` I2C GPIO expander) upgrades plus mandatory physical PCB trace cuts on `GPIO 18` (`HX711_DOUT`/`Touch::INT`) and `GPIO 38` (`HX711_SCK`/`Touch::RST`/`RELAY_SOLENOID_DRAIN` three-way collision), which otherwise remain physically collided in the SingleNode carrier pinout alongside `GPIO 17` (`DS18B20_DATA`/`PH_ANALOG_IN`) and `GPIO 43/44` (`UART0`).
+   - *Governing v1 `Eggs - IoT` DualNode Build (`A1 = ₱12,246.00`, `+₱2,500.00` over SingleNode reference; `+₱3,500.00` upper stress bound):* A split dual-ESP32-S3-DevKitC-1 N16R8 architecture communicating over full-duplex UART1 (`460,800 bps`, `0xAA 0x55` SOF binary header, `CRC16-CCITT`) separating a radio-free `Node 1` real-time controller (`PH-4502C` read via `10 kOhm / 15 kOhm` `0.60x` bench resistor divider on native `GPIO 7` `ADC1_6`, with `HD01` `ADS1115` + precision `2:1` divider budgeted for production precision while `node1_pins.h:15-41` currently declares zero I2C `SDA/SCL` pins and `Node1_Controller` lacks an `ADS1115` driver and `DS18B20` Automatic Temperature Compensation [ATC]; `HX711`; `DS18B20`; `PwmAgitator`; synchronized `PwmCrusher`/`RelayCrusher`; hardware NC `EstopInput` on `GPIO 8` compile-gated via `NODE1_ESTOP_HARDWARE_INSTALLED = 0` until switch installation; optional ultrasonic `LevelSensor` gated via `NODE1_LEVEL_SENSOR_INSTALLED = 0`; fail-closed active-LOW relays omitting `PCF8574` `HD06`, which is legacy-SingleNode-only / N/A on DualNode; and dedicated FSPI MicroSD) from a `Node 2` HMI/wireless gateway (`4.0-inch 480x320 ST7796S` SPI touchscreen with `FT6336` capacitive touch, `NimBLE` 5.0 BLE GATT relay, and verified-TLS HTTPS cloud client). All inductive loads carry flyback diodes and analog supply rails are separately decoupled. The `+₱2,500.00` DualNode hardware delta is fully itemized and funded in Financial Feasibility (`A1 = ₱12,246.00`).
 
-2\. Gravimetric Reaction Tracking: Reaction progress is tracked primarily by mass loss, since carbon dioxide leaving the vessel is measurable directly and the method rests on conservation of mass rather than on a gas sensor calibration. Because raw mass loss also contains evaporation of water and acetic acid, a blank run charged with vinegar alone and no eggshell, held at matched stirring conditions, establishes an empirical evaporation rate function referenced to measured temperature. This baseline is integrated over the elapsed batch and subtracted from cumulative mass loss at every time step, so that the quantity entering the soft sensor is corrected carbon dioxide mass rather than total mass change. Gravimetric sampling is suspended while the crusher motor is energised and resumes five seconds after de-energisation, and raw readings pass through a five-point median filter before state estimation, so that crushing vibration cannot corrupt the record.
+2. Gravimetric Reaction Tracking: Reaction progress is tracked primarily by mass loss, since carbon dioxide leaving the vessel is measurable directly and the method rests on conservation of mass rather than on a gas sensor calibration. Because raw mass loss also contains evaporation of water and acetic acid, a blank run charged with vinegar alone and no eggshell, held at matched conditions, establishes an empirical evaporation rate function referenced to measured liquid temperature and ambient humidity. In Phase 2 software integration (`EV03–EV07`), this baseline is integrated over the elapsed batch and subtracted from cumulative mass loss at every time step (`evap()`), so that the quantity entering the soft sensor is corrected carbon dioxide mass rather than total mass change; in the current Wave-1 `ReplayEngine::ingest()` baseline, `evap()` exists only as a standalone calculation primitive and is not yet wired into live ingestion. Gravimetric sampling is gated by the `moving` flag and a settling window (`settling_s = 60 s` default in the edge and server algorithm libraries, configurable down to a `5 s` target after crusher vibration settling tests under `EV03`), while valid readings pass through a five-point median filter before state estimation so that crushing vibration cannot corrupt the record. Under the Wave-1 operational SOP (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`, `PwmAgitator` duty `0%`, and `ControlTasks.cpp` hardcoding `msg.moving = false`), manual initial mixing occurs at `t = 0` (`Sample_0` baseline capture), after which active gravimetric logging proceeds quiescently until `EV03` wires motor-activity gating and quantifies quiescent versus stirred cycle duration against the `~29 h` stirred benchmark (Silva et al., 2026); unflagged mid-batch stirring with `moving = false` passes through the 5-point median filter while bypassing `HOLD_REVIEW` motion gating and `settling_s` reset. Additionally, `LoadCellCalibrationFactor` / `PhNeutralVoltageMv` / `PhAcidVoltageMv` ship with uncalibrated `1.0F` / `0.0F` defaults (`isCalibrated() == false` forcing `HOLD_REVIEW`) until bench calibration values, live motor-activity gating, and HMI runtime calibration (`OP-UI-01`) are wired in Phase 2 (`EV03–EV04`).
 
-3\. Reaction-Kinetic Soft-Sensor Model: A Python implementation that converts cumulative mass loss into fractional conversion and then into estimated calcium concentration, with a kinetic model fitted to early reaction data in order to predict completion time in advance rather than only detect it after the fact.
+3. Reaction-Kinetic Soft-Sensor Model: An identical binary64 algorithm library (`EggsFertAlgorithm` in firmware and the server algorithm module) paired with standalone calculation primitives (`evap()`, `ScalarRLS`, `depletedTime()`, and parameterized `arrhenius()` without a hardcoded `42 kJ/mol` constant in C++, whereas the server example contract sets `24,500 J/mol` = `24.5 kJ/mol`) to convert evaporation-corrected cumulative mass loss into fractional conversion and estimated calcium concentration (`calcium_estimate_g`), and to project completion time (`eta_s`). In Wave-1 `ReplayEngine::ingest()`, `calcium_estimate_g` and `eta_s` remain unassigned (`None` / `available = false`), `evap()` and `ScalarRLS` are not yet wired into live ingestion, and the backend readiness overview explicitly reports `"scientific_algorithm": "not_implemented"`; online wiring and calibration close in Phase 2 software integration (`EV03–EV07`) once empirical nuisance bounds (`EV05`) and kinetic parameters (`EV06`/`EV08`) are validated.
 
-4\. Filtered Endpoint Detection and Control Loop: A causal discrete-time linear Kalman filter estimating apparent net mass-loss rate and its uncertainty from noisy telemetry, coupled to a deterministic seven-state monitoring finite state machine (`BOOT_SAFE`, `IDLE_SAFE`, `MONITORING`, `CANDIDATE_REVIEW`, `HOLD_REVIEW`, `FAULT_LATCHED`, `COMPLETE_RECORDED`) that runs identically in the Server (`algorithm_math.py`) and IoT (`EggsFertAlgorithm`) binary64 libraries. Physical actuation remains compile-time disabled in monitoring mode (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`, all automatic actuator permissions `false`) until hardware and safety release gates (`HD01-HD06`, `EV01-EV10`) are independently closed; the pH >= 5.8 floor and T < 45 °C ceiling are retained as fail-closed candidate safety gates rather than installed autonomous defaults. The filter and monitoring state machine execute on the microcontroller rather than in the cloud, so batch monitoring completes reliably during a network outage. Telemetry recorded locally is reconciled with the backend once connectivity is restored, by an idempotent chunked protocol: records are written to the MicroSD card in fixed blocks of fifty, each carrying the batch identifier and a monotonically increasing sequence index, and a local block is deleted only after the backend has acknowledged that block identifier, so that an interruption part-way through reconnection resumes at the first unacknowledged block and can neither duplicate nor lose records.
+4. Filtered Endpoint Detection, Control Loop, and Store-and-Forward Buffering: A Wave-1 causal discrete-time linear Kalman filter (`LossFilter`) estimating apparent net mass-loss rate and its uncertainty from noisy telemetry, coupled to a deterministic seven-state monitoring finite state machine (`BOOT_SAFE`, `IDLE_SAFE`, `MONITORING`, `CANDIDATE_REVIEW`, `HOLD_REVIEW`, `FAULT_LATCHED`, `COMPLETE_RECORDED`) initialized at startup via `configure(defaultLiveConfig(), defaultModeARecipe())` in both DualNode `Node 1` and legacy `SingleNode` firmware. **Parity boundary:** `LossFilter`, the seven-state `Monitor` FSM, and the `21` `calculate()` primitives are parity-matched across `Eggs - Server` and `Eggs - IoT`, whereas **`OverTemp` (`max_temperature_c = 45.0 °C`, `Reason::OverTemp = 1024`) and `streaming_mode = true` (`PhWindowCapacity = 512`) are currently `Eggs - IoT` firmware extensions pending backend `algorithm.py` parity sync** (where `Eggs - Server`'s `AlgorithmConfig`, `replay()`, and `DeviceReplay` still omit `max_temperature_c` / `OverTemp` / `streaming_mode` and cap `samples` at `max_length = 500`). In live monitoring configuration (`streaming_mode = true`), `EggsFertReplay` replaces the `MaxSamples = 500` batch-replay halt (retained strictly for stateless replay parity when `streaming_mode = false`) with a circular `PhWindowCapacity = 512` sliding window (`phSlopeRing`) capable of continuous 24–29 hour monitoring. Physical actuation remains compile-time disabled in monitoring mode (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`, all automatic actuator permissions `false`) until hardware, operational, and active safety release gates (`HD01-HD05` [`HD06` legacy-SingleNode-only / N/A on DualNode], `EV01-EV09` [`EV10` archival-only], `OP-UI-01`, `OP-FW-01`, `OP-PW-01`, and `DS18B20` ATC, Table 3.1.2) are independently closed; the implemented `T >= 45.0 °C` fail-closed thermal ceiling (`Reason::OverTemp = 1024`) latches `HOLD_REVIEW` until temperature drops below `45.0 °C`, and the `DrainValve` interlock floor is aligned to `pH >= 5.20` paired with the `CANDIDATE_REVIEW || COMPLETE_RECORDED` dwell gate (preserving a `0.31 pH` ideal margin—or `~0.20 pH` after Davies ionic-strength shift—below the `pH_eq = 5.509` baseline equilibrium while keeping physical actuation locked until `HD01` + `DS18B20` ATC and `EV04`/`EV07`/Objective 7 confirm broth safety). Three Wave-1 commissioning and Phase 2 firmware gaps are explicitly disclosed: (a) shipped `defaultLiveConfig()` sets `rate_limit_g_h = 30.0 g/h` while steady-state `LossFilter` `rate_sd_g_h` is `17.19 g/h` (`dt = 2 s`) or `21.85 g/h` (`dt = 60 s`) against a `~1.93–2.34 g/h` mean batch rate (`56.06 g / 24–29 h`), so `|rate| + rate_sd < 30.0` passes trivially from startup and requires retuning (`q` and `rate_limit_g_h < 2 g/h`) during `EV03`/`EV06` commissioning; (b) `Node 2` HMI runtime `4.01/7.00` pH / load-cell span calibration and `requestRecordComplete()` operator confirmation UI/IPC remain to be wired (`OP-UI-01`); and (c) `Node 1` `sample_seq` resets to `0UL` on cold reboot (`ControlTasks.cpp:469, 508, 541`) while `GatewayTasks.cpp:113-124` regenerates volatile `HMI_B_<millis/1000>_<ui_batch_nonce>` `batch_id`s, risking `uq_device_telemetry_seq` `HTTP 409` collisions and permanent head-of-line sync stalls in `CloudSync.cpp:244-246` (`OP-FW-01`) alongside lost in-memory batch state on extended blackouts (`OP-PW-01`). Because the filter and monitoring FSM execute on the microcontroller, batch monitoring continues through network outages. In active `Node 1` firmware (`SdBatchLogger`), `2 s` (`0.5 Hz`) HMI telemetry publishing is decoupled from **`60 s` persistent batch logging** (`LogRecordPeriodUs = 60000000LL`, plus immediate log on batch start and `COMPLETE_RECORDED`) written into an SD-primary bounded FIFO (`/eggsfert_log_v1.bin`, `MaxSdPendingRecords = 4096U`, holding `~68.27 h` at `60 s` cadence, with crash-safe `.tmp` compaction and a `50U` RAM fallback holding `50 min` at `60 s` without SD; legacy `SingleNode` does not integrate SD). `Node 2` (`CloudSync`) uploads `LogRecordPayload` frames (`batch_id`, `sequence`, `time_s`, `mass_g`, `ph`, `temperature_c`, `fsm_state`, `validity_flags`, `record_crc32`) via verified-TLS HTTPS REST to **`POST /api/v1/iot/telemetry`**, issuing `MSG_LOG_ACK` to advance `Node 1`'s SD cursor **only** after PostgreSQL commits the row and returns HTTP 200 `"durable": true` with matching `batch_id`, `sequence`, and `record_crc32`; `POST /api/v1/iot/algorithm/replay` remains strictly stateless replay (`max_length = 500`), and authenticated MQTTS pub/sub remains a target pre-field deliverable.
 
-5\. Extensible Multi-Species Calibration Architecture: The reaction model is implemented behind a species-agnostic `BatchRecipe` contract (`shell_g`, `carbonate_fraction`, `acid_g_l`, `acid_volume_l`) alongside conditional `flake_edges`, `species_scaling`, and `salt_dilution` primitives verified in both the Server and IoT algorithm libraries. This architecture explicitly accommodates supplementary clean avian feedstocks—specifically quail (*Coturnix japonica*) and clean, unsalted duck (*Anas platyrhynchos* / *Cairina moschata*) eggshells—once lot-specific composition, kinetic/creep behavior, and titration accuracy are empirically validated under Release Gate `EV09`. Within the funded thesis budget (Ledger 1), only the chicken eggshell and cane vinegar profile is empirically validated across thirty paired batches.
+5. Extensible Multi-Species Calibration Architecture: The reaction model is implemented behind a species-agnostic `BatchRecipe` contract (`shell_g`, `carbonate_fraction`, `acid_g_l`, `acid_volume_l`) alongside conditional `flake_edges`, `species_scaling`, and `salt_dilution` primitives verified in both the Server and IoT algorithm libraries. This architecture explicitly accommodates supplementary clean avian feedstocks—specifically quail (*Coturnix japonica*) and clean, unsalted duck (*Anas platyrhynchos* / *Cairina moschata*) eggshells—once lot-specific composition, kinetic/creep behavior, and titration accuracy are empirically validated under Release Gate `EV09`. Within the funded thesis budget (Ledger 1), only the chicken eggshell and cane vinegar profile is empirically validated across thirty paired batches.
 
-6\. Backend Services and Data Persistence: A Python and FastAPI backend exposing a REST API, with a PostgreSQL database with TimescaleDB for time-series telemetry database persisting full telemetry, reaction states, material consumption, batch durations, estimated concentrations, and titrated reference values for every batch performed.
+6. Backend Services and Data Persistence: A Python 3.12+ and FastAPI backend (`Eggs - Server`) exposing a REST API, persisting accounts, devices, batches, measurements (`ph`, `ec_us_cm`, `temperature_c`), and durable device telemetry (`device_telemetry_records` via `POST /api/v1/iot/telemetry`, storing unsigned 32-bit `record_crc32` in `BigInteger` with idempotent `(device_id, batch_id, sequence)` unique constraints committed before `"durable": true` acknowledgment) in PostgreSQL 17, while keeping `POST /api/v1/iot/algorithm/replay` strictly stateless (`max_samples = 500`) and keeping the legacy simulator `/telemetry` route gated at `HTTP 409` for physical devices. Planned pre-field schema extensions add `mass_g`, `concentration_estimates`, `titration_references`, `batch_labels`, `collection_points`, and `shell_contributions` tables alongside optional TimescaleDB hypertable indexing for continuous 1 Hz reaction curves.
 
-7\. On-Device HMI and Unified App for Barangay Officers: An intelligent local touchscreen interface that displays live telemetry, predicted completion time, historical yield and concentration comparisons, and raw material consumption against output, enabling the barangay to report diversion and productivity.
+7. On-Device HMI and Administrative Web Commissioning Dashboard: An embedded LVGL touchscreen interface (`800x480` on legacy SingleNode Sunton; `480x320` on governing DualNode `Node 2`) for local hardware operation and live diagnostics (with runtime calibration and `requestRecordComplete()` confirmation UI queued for Phase 2 integration under `OP-UI-01`), complemented by the implemented React 19 and Vite web commissioning dashboard used by system administrators and laboratory operators for device credential provisioning, stateless algorithm sandbox replay testing, release management, and batch inspection.
 
-8\. Unified Mobile Application for Analytics and Dosing Guidance: A cross-platform React Native application serving as the sole remote interface for the system, operating through secure role-based access to serve distinct user groups. For community gardeners it delivers batch-ready push notifications and presents each batch's estimated concentration alongside a computed dilution ratio for safe foliar application. Because that concentration is an estimate bounded at no more than 10 per cent mean absolute percentage error, the dilution engine applies a conservative 15 per cent agronomic safety margin to the estimate before deriving the ratio, so that a recommendation issued at the upper bound of estimation error yields a more dilute spray than the crop tolerance limit rather than a stronger one. The target concentration is read from a crop tolerance table grounded in published dose-response evidence (Ikiz et al., 2024; Muche et al., 2025; Wu et al., 2025) rather than a single constant, since tolerance is crop and cultivar specific. For barangay agricultural officers and system administrators the application absorbs all remote monitoring functions, presenting live telemetry, predicted completion times, historical yield and concentration comparisons, and raw material consumption against output, to enable accurate barangay productivity reporting. No web portal or web dashboard forms part of the system; local operation is served by the On-Device HMI and remote access solely by this application.
+8. Target Mobile Application, Notification, and Dosing Guidance: A cross-platform React Native (`0.88.1` / `Expo ^58.0.26`) mobile application (`Eggs - App`) targeting Android (`minSdkVersion 24 / targetSdkVersion 36`); currently an existing `StyleSheet`-styled UI/scaffold repository integrating read-only native bearer-token authentication, organization listing, and batch record counts (`mobile.py`) while still seeded in local sandbox state with legacy mock parameters (`21`-day cycle, `360 g` shell, `450 mL` acid, `5.72 g/L`, `1:42` mix ratio) awaiting Phase 2 live REST sync and `134.2 g` / `4.0 L` / `12.76 g Ca/L` / `1:500` parameter alignment, while noting Firebase Cloud Messaging (FCM) push notifications remain simulated (`"push": "simulation_only"`) and barangay collection-point / shell-contribution tracking (`collection_points`, `shell_contributions`) are planned Phase 2 pre-field extensions pending mobile client integration. For community gardeners, the completed system delivers batch-ready alerts and presents each batch's verified concentration alongside a conservative dilution ratio (`2,000 L` nominal / **`2,004 L` exact** ready-to-use spray per `4.0 L` batch at `1:500` dilution, dilution factor `D = 501`, applying a nominal 15 percent agronomic safety factor `1.15 * C_hat` over the `<= 10%` MAPE bound—while noting that under Gaussian errors at `MAPE = 10%` [`sigma ~ 12.53%`, `95% LoA ~ ±24.6%`], a static `1.15x` factor leaves `~11.6%` one-sided tail exceedance risk unless empirical `EV04` titration bias/precision supports a run-specific $k$-sigma margin [Objective 4 requires 95% Bland-Altman LoA within `±15%` / `±1.91 g Ca/L` nominal, widening `> 1.15x` under `EV06` if exceeded]—and crop-tolerance tables grounded in Karlsons et al., 2023; Wu et al., 2025; İkiz et al., 2024; Muche et al., 2025). To ensure equitable community access for gardeners without compatible smartphones, every dispensed container carries a physical printed bottle label and laminated barangay dosing card showing batch ID, titrated/estimated `g Ca/L`, and crop dilution ratios.
 
-9\. Validation Programme: Thirty independent validation batches titrated in triplicate by the EDTA complexometric method as ground truth, giving ninety titrations, drawn from thirty-five research batches in total of which the remaining five are commissioning and blank runs; a matched manual-versus-automated comparison; and a replicated pot trial against an untreated control and a commercial calcium product.
+9. Validation Program: Thirty independent automated validation batches titrated in triplicate by the Patton-Reeder (`CAS 3737-95-9`) EDTA complexometric method as ground truth (90 titrations), drawn from thirty-five automated research batches in total of which five are commissioning and blank runs; `n = 5` matched split-lot manual-versus-automated comparison batches; and a replicated 50-pot Randomized Complete Block Design (RCBD) tomato trial against an untreated control, a commercial calcium product, and a manual WCA comparator.
 
 
 **1.4.2. Limitations**
 
 The project is bounded by the following limitations, which define what is not included within its coverage:
 
-1\. Feedstock and acid reagent specification. Only the waste chicken eggshell and cane vinegar chemistry is empirically validated across the thirty-batch laboratory programme within Ledger 1 funding (₱1,858.50 headroom cannot absorb additional thirty-batch EDTA campaigns for supplementary species). Feedstock source and avian specificity: the primary validated baseline uses waste chicken eggshells (*Gallus gallus domesticus*) collected from local food-service establishments, bakeries and canteens. Supplementary clean avian eggshells—specifically Japanese quail (*Coturnix japonica*) and clean, unsalted duck (*Anas platyrhynchos* / *Cairina moschata*)—are architecturally supported and stoichiometrically verified in the Server and IoT algorithms (`stoichiometry`, `flake_edges`, `species_scaling`, `salt_dilution`; see `05c_Multi_Species_Feasibility_and_Algorithm_Cross_Examination.md`), as corroborated by quail calcium acetate synthesis (Menglieva et al., 2024) and comparative `2021–2025` avian shell studies (Gautron et al., 2021; Kalbarczyk et al., 2022; Zhang et al., 2022; Fu et al., 2023; Kalaycı et al., 2025; Nowaczewski et al., 2025; Wang et al., 2025). However, duck and quail remain gated under Release Gate `EV09` and excluded from enabled operational profiles pending separate empirical validation because duck shell ultrastructure, organic matrix, and calcium deposition vary across breeds and age (Zhang et al., 2022; Fu et al., 2023; corroborated by earlier breed-range assays reporting 75 to 91 per cent `CaCO3` by Ajayan et al., 2020), thicker duck shells (~0.475 mm) and outer cuticle barriers (Kulshreshtha et al., 2021; Mahato et al., 2024; corroborated by earlier Anseriform lipophilic cuticle studies by Wellman-Labadie et al., 2008, 2010) conditionally rescale cycle duration to roughly 63 to 89 hours (exceeding the 30-hour load-cell creep baseline), and `MgCO3` evolution alters the `Ca/CO2` mass ratio. Salted duck eggs (*itlog na maalat*, which absorb significant `NaCl` per Mopera et al., 2021; Li et al., 2022; Wongnen et al., 2023; Wang et al., 2024; corroborated by earlier microstructure work by Kaewmanee et al., 2009), pidan/century eggs, tissue-contaminated *balut* shells, other uncharacterized avian shells (e.g., ostrich), and non-eggshell calcium materials (animal bone, clam shell, oyster shell) are strictly excluded. Shell colour and composition: white and brown chicken eggshells are equally valid inputs and are treated identically, because brown pigmentation arises from protoporphyrin IX deposited in the outer cuticle (a porphyrin precursor, not iron-containing heme) while the underlying mineral phase of both is calcite (Wang, H. et al., 2023; Kalaycı et al., 2025). Design calculations assume commercial chicken eggs averaging 57.5 grams with a shell fraction of approximately 10.5 per cent of egg mass, consistent with the 56.77 to 66.20 gram range measured across genotype and hen age by Wegner et al. (2026), and a calcium carbonate content of 95 per cent by mass, against the approximately 94 per cent calcium carbonate reported by Kalaycı et al. (2025) alongside about 1 per cent magnesium carbonate, 1 per cent calcium phosphate and 4 per cent organic matter. Acid reagent specificity: extraction is validated strictly using clear, filtered commercial Philippine cane vinegar (*Suka ng Tubo*) at a nominal 4.5 per cent w/v acetic acid (assayed per lot by NaOH titration under `EV01`), operating within the 4.0 to 5.0 per cent w/v retail range that Rahouma (2025) confirmed by titration of retail vinegars, measuring cane vinegar at 5.14 per cent by weight (noting w/w and w/v must not be interchanged without density). Glacial and synthetically concentrated acetic acid, industrial-grade reagents, cloudy/unfiltered or spiced vinegars (such as *pinakurat*), and specialty or flavoured vinegars such as coconut, apple cider or balsamic, which carry residual sugars, suspended solids, and uncalibrated organic acids, are explicitly excluded from the reactor's operational scope. Where the Financial Feasibility study retains a concentrated-acid case at higher w/v, it does so solely as an economic sensitivity scenario that is expressly not adopted, and that scenario lies outside the operational envelope defined here.
+1. Feedstock and acid reagent specification. Only the waste chicken eggshell and cane vinegar chemistry is empirically validated across the thirty-batch laboratory program within Ledger 1 funding (₱2,168.25 cash headroom plus ₱1,514.93 uncommitted contingency cannot absorb additional thirty-batch EDTA campaigns for supplementary species). The primary validated baseline uses waste chicken eggshells (*Gallus gallus domesticus*) collected from local food-service establishments, bakeries and canteens. Supplementary clean avian eggshells—specifically Japanese quail (*Coturnix japonica*) and clean, unsalted duck (*Anas platyrhynchos* / *Cairina moschata*)—are architecturally supported and stoichiometrically verified in the Server and IoT algorithms (`stoichiometry`, `flake_edges`, `species_scaling`, `salt_dilution`; see the Multi-Species Feasibility Cross-Examination), as corroborated by quail calcium acetate synthesis (Menglieva et al., 2024) and comparative 2021–2025 avian shell studies (Gautron et al., 2021; Kalbarczyk et al., 2022; Zhang et al., 2022; Fu et al., 2023; Kalaycı et al., 2025; Nowaczewski et al., 2025; Wang et al., 2025). However, duck and quail remain gated under Release Gate `EV09` and excluded from enabled operational profiles pending separate empirical validation because duck shell ultrastructure, organic matrix, and calcium deposition vary across breeds and age (Zhang et al., 2022; Fu et al., 2023; Wang et al., 2025), thicker duck shells (~0.475 mm) and outer cuticle barriers (Kulshreshtha et al., 2021; Mahato et al., 2024; corroborated by earlier Anseriform lipophilic cuticle studies by Wellman-Labadie et al., 2008, 2010) conditionally rescale cycle duration to roughly 63 to 89 hours (exceeding the 30-hour load-cell creep baseline), and `MgCO3` evolution alters the `Ca/CO2` mass ratio. Salted duck eggs (*itlog na maalat*, which absorb significant `NaCl` per Mopera et al., 2021; Li et al., 2022; Wongnen et al., 2023; Wang et al., 2024; corroborated by earlier microstructure work by Kaewmanee et al., 2009), pidan/century eggs, tissue-contaminated *balut* shells, other uncharacterized avian shells (e.g., ostrich), and non-eggshell calcium materials (animal bone, clam shell, oyster shell) are strictly excluded.
 
-2\. The product is a calcium nutrient source and not a liming agent. Dissolving calcium carbonate in acetic acid consumes the carbonate that gives limestone its acid-neutralising capacity. The output supplies calcium as a plant nutrient and does not raise soil pH in the manner of agricultural lime. The system addresses the impaired calcium uptake that accompanies soil acidity, not the acidity itself.
+   Regarding shell color and composition, white and brown chicken eggshells are equally valid inputs and are treated identically, because brown pigmentation arises from protoporphyrin IX deposited in the outer cuticle (a porphyrin precursor, not iron-containing heme) while the underlying mineral phase of both is calcite (H. Wang et al., 2023; Kalaycı et al., 2025). Design calculations assume commercial chicken eggs averaging 57.5 grams with a shell fraction of approximately 10.5 percent of egg mass, consistent with the 56.77 to 66.20 gram range measured across genotype and hen age by Wegner et al. (2026), and a calcium carbonate content of 95 percent by mass, against the approximately 94 percent calcium carbonate reported by Kalaycı et al. (2025) alongside about 1 percent magnesium carbonate, 1 percent calcium phosphate and 4 percent organic matter. Because the proteinaceous inner membrane contributes non-carbonate mass, shells are stripped of membrane (or adjusted via a lot-specific dry membrane tare fraction) and oven-dried before weighing into `shell_g`.
 
-3\. The prototype processes approximately one to five litres per batch; every costed evaluation run in this study standardizes on the 4.0-litre working volume in a 5.0-litre vessel (20 percent freeboard for foaming) described in Financial Feasibility, and the study constructs, calibrates and validates one reactor unit only. Industrial production, continuous-flow operation, and multi-reactor deployment are outside the study, and any barangay-scale figures reported are projections derived from prototype data rather than demonstrated throughput. The six-unit clustered configuration appearing in the Financial Feasibility, Market Feasibility and Cost-Benefit analyses is an illustrative scale-up scenario, included to establish whether the design's unit economics improve under replication; it is neither constructed, procured nor deployed within the scope of this study.
+   Regarding acid reagent specificity, extraction is validated strictly using clear, filtered commercial Philippine cane vinegar (*Suka ng Tubo*) at a nominal 4.5 percent w/v acetic acid (assayed per lot by NaOH titration under `EV01` as the primary verification control, operating within the 4.0 to 5.0 percent w/v retail range corroborated by Rahouma, 2025, who measured 5.14 percent by weight in cane vinegar while noting w/w and w/v must not be interchanged without density). Glacial and synthetically concentrated acetic acid, industrial-grade reagents, cloudy/unfiltered or spiced vinegars (such as *pinakurat*), and specialty or flavored vinegars such as coconut, apple cider or balsamic, which carry residual sugars, suspended solids, and uncalibrated organic acids, are explicitly excluded from the reactor's operational scope. Where the Financial Feasibility study retains a concentrated-acid case at higher w/v, it does so solely as an economic sensitivity scenario that is expressly not adopted, and that scenario lies outside the operational envelope defined here.
 
-4\. Concentration is estimated rather than directly measured. The system infers calcium concentration from mass loss and pH and does not perform an on-board chemical assay. Its accuracy claim extends only as far as the reported agreement with EDTA titration across the validated concentration range.
+2. The product is a calcium nutrient source and not a liming agent. Dissolving calcium carbonate in acetic acid consumes the carbonate that gives limestone its acid-neutralizing capacity. The output supplies calcium as a plant nutrient and does not raise soil pH in the manner of agricultural lime. The system addresses the impaired calcium uptake that accompanies soil acidity, not the acidity itself.
 
-5\. Gravimetric tracking cannot by itself distinguish evaporation from carbon dioxide. Measured mass loss includes evaporation of water and acetic acid alongside evolved carbon dioxide, and commercial vinegar is largely water, so over a batch of twenty-four to twenty-nine hours the evaporative term is not negligible. It is corrected by a blank baseline run whose evaporation rate is referenced to measured temperature and integrated over the elapsed batch, but the correction is empirical rather than first-principles: it transfers only across conditions resembling the blank run, and the residual after correction is the dominant contributor to the soft sensor error budget and is reported as such rather than absorbed into the headline accuracy figure. Foam ejection or mechanical vibration will still corrupt individual readings, which is why sampling is inhibited during crushing and a median pre-filter precedes state estimation.
+3. The prototype processes approximately one to five liters per batch; every costed evaluation run in this study standardizes on the 4.0-liter working volume in a 5.0-liter vessel (20 percent freeboard for foaming) described in Financial Feasibility (`2,000 L` nominal / **`2,004 L` exact** ready-to-use spray at `1:500` dilution, `D = 501`), and the study constructs, calibrates and validates one reactor unit only. Industrial production, continuous-flow operation, and multi-reactor deployment are outside the study, and any barangay-scale figures reported are projections derived from prototype data rather than demonstrated throughput. The six-unit clustered configuration appearing in the Financial Feasibility, Market Feasibility and Cost-Benefit analyses is an illustrative scale-up scenario, included to establish whether the design's unit economics improve under replication; it is neither constructed, procured nor deployed within the scope of this study.
 
-6\. The pot trial is a controlled study on a single crop. It is not a multi-site, multi-season field trial and does not establish yield effects under production conditions.
+4. Concentration is estimated rather than directly measured. The system infers calcium concentration from mass loss and pH and does not perform an on-board chemical assay. Its accuracy claim extends only as far as the reported agreement with EDTA titration across the validated concentration range.
 
-7\. The system requires uninterrupted mains power to log a continuous reaction curve. Battery backup and uninterruptible power supply integration are not included, and a reaction interrupted by a power failure cannot be reconstructed. Network outages, by contrast, are tolerated through on-device buffering and are not a limitation of the system.
+5. Gravimetric tracking cannot by itself distinguish evaporation from carbon dioxide, nor can raw `CO2` mass escape capture transient aqueous dissolved inorganic carbon (DIC) and headspace gas holdup without Henry-law / mass-balance accounting (`EV05`). Measured mass loss includes evaporation of water and acetic acid alongside evolved carbon dioxide, and commercial vinegar is largely water, so over a batch of twenty-four to twenty-nine hours the evaporative term is not negligible. It is corrected by a blank baseline run whose evaporation rate is referenced to measured liquid temperature and ambient humidity and integrated over the elapsed batch, but the correction is empirical rather than first-principles: it transfers only across conditions resembling the blank run, and the residual after correction is the dominant contributor to the soft sensor error budget and is reported as such rather than absorbed into the headline accuracy figure. Foam ejection or mechanical vibration will still corrupt individual readings, which is why sampling is gated by `moving` and `settling_s` and a median pre-filter precedes state estimation.
 
-8\. The reactor is an academic prototype for controlled indoor use. It is not weatherproofed, is not certified for unattended industrial deployment, and carries no regulatory certification for the commercial manufacture or sale of fertilizer products.
+6. The pot trial is a controlled study on a single crop (*Solanum lycopersicum*, determinate tomato). It is not a multi-site, multi-season field trial and does not establish yield effects under production conditions.
+
+7. The system requires uninterrupted mains power to log a continuous reaction curve. Battery backup and uninterruptible power supply integration are not built into the reactor chassis (requiring an external **`500 VA` uninterruptible power supply [UPS]** on site—never a bare Automatic Voltage Regulator [AVR], with Base CAPEX `₱14,588.00` assuming an existing municipal UPS vs. `₱16,088.00` for Year-0 UPS capitalization—sustaining `~2–4 h` practical blackout ride-through after inverter quiescent tare and tropical SLA aging), and a reaction interrupted by an extended power failure cannot be reconstructed until `OP-PW-01` persistent reboot recovery is implemented. Network outages, by contrast, are tolerated on DualNode `Node 1` only up to the SD-primary bounded FIFO ceiling (`MaxSdPendingRecords = 4096` records, or approximately 68.27 hours at the 60 s persistent log cadence, which covers a single 24–29 hour chicken batch); if the MicroSD card is absent or unmounted (including on the legacy SingleNode build without SD integration), the `50`-record RAM fallback saturates after 50 minutes at the 60 s cadence and overwrites/drops excess unacknowledged records (`dropped_overflow_`).
+
+8. The reactor is an academic prototype for controlled indoor use. It is not weatherproofed, is not certified for unattended industrial deployment, and carries no regulatory certification for the commercial manufacture or sale of fertilizer products.
 
 
 
@@ -136,39 +142,58 @@ The project is bounded by the following limitations, which define what is not in
 
 **REVIEW OF RELATED LITERATURE AND COMPARISON OF SYSTEMS**
 
-This chapter presents the review of related literature and studies. The researchers have gone through profound readings of the materials, both printed and published from the internet, which have a great significance to the problem during the research process.
+This chapter presents the review of related literature and studies. The researchers conducted a systematic review of peer-reviewed journal articles, conference proceedings, technical standards, and institutional datasets directly relevant to the research problem.
 
 
 **2.1 Review of Related Literature**
 
-The review of related literature examines the facts, principles, algorithms, and theories on which Eggsfert depends: the chemistry by which eggshell calcium carbonate is converted into plant-available calcium acetate, the analytical principle that permits the extent of that reaction to be measured gravimetrically, the algorithmic basis for estimating an unmeasurable concentration from measurable signals, and the agronomic evidence that the resulting product benefits crops. Sources are drawn from peer-reviewed journals published within the last five years.
+The review of related literature examines the facts, principles, algorithms, and theories on which Eggsfert depends: the chemistry by which eggshell calcium carbonate is converted into plant-available calcium acetate, the analytical principle that permits the extent of that reaction to be measured gravimetrically, the algorithmic basis for estimating an unmeasurable concentration from measurable signals, and the agronomic evidence that the resulting product benefits crops. Primary supporting sources are drawn predominantly from peer-reviewed journals and conference proceedings published within the 2021–2026 recency window, complemented by statutory/regulatory instruments and clearly separated pre-2021 foundational works (e.g., U.S. Environmental Protection Agency [EPA], 1983; Bland & Altman, 1986).
 
 
 
 
 **2.1.1 Foreign Literature**
 
-Strelec, Tomičić, Zajec, Ostojčić, and Budžaki (2023) characterised the conversion of eggshell waste into calcium acetate using dilute acetic acid, establishing the quantitative basis for the reaction on which Eggsfert operates. Treating 100 grams of eggshell waste with 10 percent acetic acid at room temperature under stirring at 500 revolutions per minute for three hours produced 111.41 ± 2.13 grams of calcium acetate monohydrate, a chemical yield of 79.16 ± 1.98 percent, at a conversion rate of 22.22 grams per litre-hour. The authors also recovered the eggshell membrane as a usable by-product. Significantly for the present study, the authors determined the completion of the dissolution by inspecting the vessel visually every fifteen minutes and taking completion at the three-hour mark, which demonstrates that even in a controlled laboratory setting the endpoint of this reaction is established by human observation rather than by instrument.
+Strelec et al. (2023) characterized the conversion of eggshell waste into calcium acetate using dilute acetic acid, establishing the quantitative basis for the reaction on which Eggsfert operates. Treating 100 grams of eggshell waste with 10 percent acetic acid at room temperature under stirring at 500 revolutions per minute for three hours produced 111.41 ± 2.13 grams of calcium acetate monohydrate, a chemical yield of 79.16 ± 1.98 percent, at a conversion rate of 22.22 grams per liter-hour. The authors also recovered the eggshell membrane as a usable by-product. Significantly for the present study, the authors determined the completion of the dissolution by inspecting the vessel visually every fifteen minutes and taking completion at the three-hour mark, which demonstrates that even in a controlled laboratory setting the endpoint of this reaction is established by human observation rather than by instrument.
 
 *Source: Eggshell-Waste-Derived Calcium Acetate, Calcium Hydrogen Phosphate and Corresponding Eggshell Membranes. Published in Applied Sciences, Volume 13, Issue 13, Article 7372, 2023.*
 
 *URL: https://doi.org/10.3390/app13137372*
 
-Silva, Bittencourt, Simões, and Alves (2026) determined the most efficient processing route for obtaining calcium acetate from eggshell waste, and confirmed that ordinary commercial vinegar containing four to five percent acetic acid is sufficient to drive the conversion without laboratory-grade reagents. Comparing three configurations, the authors found that complete dissolution required approximately twenty-nine hours in an open system at room temperature with stirring at 1,000 revolutions per minute, approximately six and a half hours using a Soxhlet extractor at 90 degrees Celsius, and four and a half hours using a spherical condenser at 90 degrees Celsius, with comparable membrane by-product yields across all three. As with earlier work, completion was defined as the point at which the eggshell pieces had visibly dissolved. Taken together with Strelec et al. (2023), this establishes both that the reaction is feasible with household-grade acid and that the determination of its endpoint remains an unaided visual judgement in the current literature.
+Silva et al. (2026) determined the most efficient processing route for obtaining calcium acetate from eggshell waste, and confirmed that ordinary commercial vinegar containing four to five percent acetic acid is sufficient to drive the conversion without laboratory-grade reagents. Comparing three configurations, the authors found that complete dissolution required approximately twenty-nine hours in an open system at room temperature with stirring at 1,000 revolutions per minute, approximately six and a half hours using a Soxhlet extractor at 90 degrees Celsius, and four and a half hours using a spherical condenser at 90 degrees Celsius, with comparable membrane by-product yields across all three. As with earlier work, completion was defined as the point at which the eggshell pieces had visibly dissolved. Taken together with Strelec et al. (2023), this establishes both that the reaction is feasible with household-grade acid and that the determination of its endpoint remains an unaided visual judgment in the current literature.
 
 *Source: Determination of the Processing Route for Obtaining Calcium Acetate from Eggshell Waste. Published in Sustainability, Volume 18, Issue 3, Article 1448, 2026.*
 
 *URL: https://doi.org/10.3390/su18031448*
 
-Menglieva, Khozhiev, Usmanova, and Tukhtaev (2024) demonstrated the viability of substituting poultry-sector waste for quarried limestone in the manufacture of calcium acetate. Treating 50 grams of quail eggshells with a 10 percent acetic acid solution yielded 60.09 grams of calcium acetate monohydrate, a maximum chemical transformation yield of 76 percent, and X-ray diffraction confirmed the product as calcium acetate with a crystallinity of 72.57 percent. The study confirms that the reaction produces a single, identifiable, high-purity salt rather than a poorly defined mixture, which is a precondition for the present study's premise that the calcium content of the product can be meaningfully stated as a concentration.
+Menglieva et al. (2024) demonstrated the viability of substituting poultry-sector waste for quarried limestone in the manufacture of calcium acetate. Treating 50 grams of quail eggshells with a 10 percent acetic acid solution yielded 60.09 grams of calcium acetate monohydrate, a maximum chemical transformation yield of 76 percent, and X-ray diffraction confirmed the product as calcium acetate with a crystallinity of 72.57 percent. The study confirms that the reaction produces a single, identifiable, high-purity salt rather than a poorly defined mixture, which is a precondition for the present study's premise that the calcium content of the product can be meaningfully stated as a concentration.
 
 *Source: The Technology of Green Synthesis of Calcium Acetate from Quail Egg Shells. Published in BIO Web of Conferences, Volume 82, Article 04001, 2024.*
 
 *URL: https://doi.org/10.1051/bioconf/20248204001*
 
-Extending gravimetric soft-sensing beyond chicken eggshells to quail (*Coturnix japonica*) and duck (*Anas platyrhynchos* / *Cairina moschata*) eggshells requires accounting for species-level mineral, microstructural, and contamination differences documented in verified `2021–2025` avian biomineralization and food-science literature. Gautron, Stapane, Le Roy, Nys, Rodriguez-Navarro, and Hincke (2021) reviewed avian eggshell biomineralization and confirmed that while calcite predominates across avian taxa, shell thickness, pore architecture, organic matrix proteins, and minor mineral inclusions vary substantially by species. Kalbarczyk, Szcześ, Kantor, May, and Sternik (2022) comparatively characterized quail, hen, duck, and pigeon eggshells (with and without membranes) as calcium precursors, establishing both their common calcium-carbonate utility and their distinct inter-species structural profiles. Focusing specifically on ducks, Zhang et al. (2022) quantified age-dependent physical properties, ultrastructure, and calcium deposition in commercial laying ducks, Fu et al. (2023) established significant relationships between organic matrix fractions and shell properties in Muscovy ducks (*Cairina moschata*), and Wang et al. (2025) demonstrated shell-color-linked differences in duck eggshell strength—findings corroborated by earlier breed-range assays reporting 75 to 91 per cent calcium carbonate across duck varieties (Ajayan et al., 2020, other supporting study). Similarly, Nowaczewski et al. (2025) documented physical and biochemical shell variation across Japanese quail (*Coturnix japonica*) color morphs, confirming that species- and lot-specific characterization is required before enabling fixed kinetic presets. Regarding surface transport barriers, Kulshreshtha et al. (2021) and Mahato et al. (2024) characterized the eggshell cuticle as a primary outer physical and chemical layer governing surface permeability (corroborated by earlier waterfowl cuticle studies demonstrating lipophilic barriers on duck shells by Wellman-Labadie et al., 2008, 2010), explaining why unwashed duck shells can exhibit delayed acid wetting relative to chicken shells. Finally, in the Philippine context where duck eggs are heavily processed into *itlog na maalat* (salted eggs), Mopera, Saludo, Flores, Oliveros, and Tan (2021) measured 1.03 per cent sodium chloride in salted Philippine mallard duck eggs, while Li et al. (2022), Wongnen et al. (2023), and Wang et al. (2024) reviewed and quantified sodium chloride diffusion pathways across duck eggshell barriers during brining (corroborated by earlier salting microstructure work by Kaewmanee et al., 2009), establishing why salted and tissue-contaminated *balut* shells must be excluded from enabled reactor profiles unless validated desalination and ion-specific `Na+`/`Cl-` assays confirm crop-safe salinity after dilution.
+Extending gravimetric soft-sensing beyond chicken eggshells to quail (*Coturnix japonica*) and duck (*Anas platyrhynchos* / *Cairina moschata*) eggshells requires accounting for species-level mineral, microstructural, and contamination differences documented in verified 2021–2025 avian biomineralization and food-science literature. Gautron et al. (2021) reviewed avian eggshell biomineralization and confirmed that while calcite predominates across avian taxa, shell thickness, pore architecture, organic matrix proteins, and minor mineral inclusions vary substantially by species. Kalbarczyk et al. (2022) comparatively characterized quail, hen, duck, and pigeon eggshells (with and without membranes) as calcium precursors, establishing both their common calcium-carbonate utility and their distinct inter-species structural profiles. Focusing specifically on ducks, Zhang et al. (2022) quantified age-dependent physical properties, ultrastructure, and calcium deposition in commercial laying ducks, Fu et al. (2023) established significant relationships between organic matrix fractions and shell properties in Muscovy ducks (*Cairina moschata*), and Wang et al. (2025) demonstrated shell-color-linked differences in duck eggshell strength—confirming inter-breed variability across duck varieties without relying on fixed defaults. Similarly, Nowaczewski et al. (2025) documented physical and biochemical shell variation across Japanese quail (*Coturnix japonica*) color morphs, confirming that species- and lot-specific characterization is required before enabling fixed kinetic presets. Regarding surface transport barriers, Kulshreshtha et al. (2021) and Mahato et al. (2024) characterized the eggshell cuticle as a primary outer physical and chemical layer governing surface permeability (corroborated by earlier waterfowl cuticle studies demonstrating lipophilic barriers on duck shells by Wellman-Labadie et al., 2008, 2010), explaining why unwashed duck shells can exhibit delayed acid wetting relative to chicken shells. Finally, in the Philippine context where duck eggs are heavily processed into *itlog na maalat* (salted eggs), Mopera et al. (2021) measured 1.03 percent sodium chloride in salted Philippine mallard duck eggs, while Li et al. (2022), Wongnen et al. (2023), and Wang et al. (2024) reviewed and quantified sodium chloride diffusion pathways across duck eggshell barriers during brining (corroborated by earlier salting microstructure work by Kaewmanee et al., 2009), establishing why salted and tissue-contaminated *balut* shells must be excluded from enabled reactor profiles unless validated desalination and ion-specific `Na+`/`Cl-` assays confirm crop-safe salinity after dilution.
 
-*Primary Supporting Sources (2021–2025): BMC Molecular and Cell Biology, 22(1), Article 11 (2021), https://doi.org/10.1186/s12860-021-00350-0; Materials, 15(3), Article 934 (2022), https://doi.org/10.3390/ma15030934; Poultry Science, 101(2), Article 101573 (2022), https://doi.org/10.1016/j.psj.2021.101573; Poultry Science, 102(9), Article 102836 (2023), https://doi.org/10.1016/j.psj.2023.102836; Poultry Science, 103(3), Article 103428 (2024), https://doi.org/10.1016/j.psj.2024.103428; Foods, 10(11), Article 2559 (2021), https://doi.org/10.3390/foods10112559; Food Research, 5(4), 279–287 (2021), https://doi.org/10.26656/fr.2017.5(4).025; Foods, 11(19), Article 2949 (2022), https://doi.org/10.3390/foods11192949; Foods, 12(11), Article 2261 (2023), https://doi.org/10.3390/foods12112261; Sustainable Food Technology, 2(5), 1409–1427 (2024), https://doi.org/10.1039/d4fb00129j; Animal Science Papers and Reports, 43(2), 203–214 (2025), https://doi.org/10.2478/aspr-2025-0014; BMC Genomics, 26(1), Article 410 (2025), https://doi.org/10.1186/s12864-025-11452-w. Other Supporting Studies (Pre-2021): Ajayan et al. (2020), https://doi.org/10.13189/azb.2020.080101; Kaewmanee et al. (2009), https://doi.org/10.1002/jsfa.3492; Wellman-Labadie et al. (2008, 2010), https://doi.org/10.1016/j.cbpb.2008.01.001, https://doi.org/10.1021/jf101954g.*
+*Primary Supporting Sources (2021–2025):*
+
+- *Fu et al. (2023):* *Poultry Science*, 102(9), Article 102836. https://doi.org/10.1016/j.psj.2023.102836
+- *Gautron et al. (2021):* *BMC Molecular and Cell Biology*, 22(1), Article 11. https://doi.org/10.1186/s12860-021-00350-0
+- *Kalbarczyk et al. (2022):* *Materials*, 15(3), Article 934. https://doi.org/10.3390/ma15030934
+- *Kulshreshtha et al. (2021):* *Foods*, 10(11), Article 2559. https://doi.org/10.3390/foods10112559
+- *Li et al. (2022):* *Foods*, 11(19), Article 2949. https://doi.org/10.3390/foods11192949
+- *Mahato et al. (2024):* *Poultry Science*, 103(3), Article 103428. https://doi.org/10.1016/j.psj.2024.103428
+- *Mopera et al. (2021):* *Food Research*, 5(4), 279–287. https://doi.org/10.26656/fr.2017.5(4).025
+- *Nowaczewski et al. (2025):* *Animal Science Papers and Reports*, 43(2), 203–214. https://doi.org/10.2478/aspr-2025-0014
+- *Wang et al. (2024):* *Sustainable Food Technology*, 2(5), 1409–1427. https://doi.org/10.1039/d4fb00129j
+- *Wang et al. (2025):* *BMC Genomics*, 26(1), Article 410. https://doi.org/10.1186/s12864-025-11452-w
+- *Wongnen et al. (2023):* *Foods*, 12(11), Article 2261. https://doi.org/10.3390/foods12112261
+- *Zhang et al. (2022):* *Poultry Science*, 101(2), Article 101573. https://doi.org/10.1016/j.psj.2021.101573
+
+*Other Supporting Studies (Pre-2021):*
+
+- *Kaewmanee et al. (2009):* *Journal of the Science of Food and Agriculture*, 89(4), 625–633. https://doi.org/10.1002/jsfa.3492
+- *Wellman-Labadie et al. (2008):* *Comparative Biochemistry and Physiology Part B: Biochemistry and Molecular Biology*, 149(4), 640–649. https://doi.org/10.1016/j.cbpb.2008.01.001
+- *Wellman-Labadie et al. (2010):* *Journal of Agricultural and Food Chemistry*, 58(18), 10156–10161. https://doi.org/10.1021/jf101954g
 
 Memar and Manteghian (2024) conducted a kinetic analysis of the acidification of calcium carbonate using acetic acid, examining the effect of temperature at 35, 45, and 50 degrees Celsius and of acid concentration from five to thirty percent by weight on the reaction rate. Increasing either the temperature or the acid concentration produced a directly proportional increase in reaction rate, but at thirty percent by weight the acid was entirely consumed and calcium acetate precipitated out of solution. Applying Response Surface Methodology, the authors identified an optimum of 19.468 percent acetic acid by weight at 50 degrees Celsius, which achieved the highest reaction velocity while keeping the calcium in solution. For Eggsfert, this defines the upper bound of useful acid strength: the reactor must dose enough acid to drive the reaction quickly, but not so much that the product precipitates and clogs the drain path.
 
@@ -176,19 +201,19 @@ Memar and Manteghian (2024) conducted a kinetic analysis of the acidification of
 
 *URL: https://cpd.usb.ac.ir/article_8752.html*
 
-Bartels, Miller, Cao, Lahiri, Holliman, Stanfield, and Schaef (2024) established the quantitative relationship between evolved carbon dioxide and carbonate content, quantifying carbonate minerals down to parts-per-million levels by measuring the mass of carbon dioxide released during thermal decomposition using thermogravimetric analysis coupled to mass spectrometry. The principle the study validates is the one on which the Eggsfert soft sensor rests: because each mole of carbonate that reacts releases exactly one mole of carbon dioxide, the mass a vessel loses as that gas escapes is directly proportional to the quantity of carbonate consumed, and therefore to the quantity of calcium brought into solution. Although the study operates at high temperature rather than at bench-scale acid dissolution, the stoichiometric relationship it exploits is independent of the mechanism by which the carbonate is decomposed.
+Bartels et al. (2024) established the quantitative relationship between evolved carbon dioxide and carbonate content, quantifying carbonate minerals down to parts-per-million levels by measuring the mass of carbon dioxide released during thermal decomposition using thermogravimetric analysis coupled to mass spectrometry. The principle the study validates is the one on which the Eggsfert soft sensor rests: because each mole of carbonate that reacts releases exactly one mole of carbon dioxide, the mass a vessel loses as that gas escapes is directly proportional to the quantity of carbonate consumed, and therefore to the quantity of calcium brought into solution. Although the study operates at high temperature rather than at bench-scale acid dissolution, the stoichiometric relationship it exploits is independent of the mechanism by which the carbonate is decomposed.
 
 *Source: Parts-Per-Million Carbonate Mineral Quantification with Thermogravimetric Analysis–Mass Spectrometry. Published in Analytical Chemistry, Volume 96, Issue 11, 2024.*
 
 *URL: https://doi.org/10.1021/acs.analchem.3c03936*
 
-Schiemer, Weggen, Schmitt, and Hubbuch (2023) developed an adaptive soft sensor for the real-time monitoring of a chemical conjugation reaction, addressing the twin problems of high experimental noise and model uncertainty. The authors implemented an Extended Kalman Filter to fuse discrete sensor measurements with the continuous predictions of a kinetic model, updating the estimated reaction state at each step rather than relying on either source alone. The fused estimator reduced prediction error by up to 23 percent relative to the kinetic model used on its own, with an average improvement of 17.2 percent across the test set. This study supplies the algorithmic foundation of Eggsfert, which applies the same principle of fusing a noisy physical signal with a kinetic model in order to estimate a quantity that no probe measures directly.
+Schiemer et al. (2023) developed an adaptive soft sensor for the real-time monitoring of a chemical conjugation reaction, addressing the twin problems of high experimental noise and model uncertainty. The authors implemented an Extended Kalman Filter to fuse discrete sensor measurements with the continuous predictions of a kinetic model, updating the estimated reaction state at each step rather than relying on either source alone. The fused estimator reduced prediction error by up to 23 percent relative to the kinetic model used on its own, with an average improvement of 17.2 percent across the test set. This study supplies the algorithmic foundation of Eggsfert, which applies the same principle of fusing a noisy physical signal with a kinetic model in order to estimate a quantity that no probe measures directly.
 
 *Source: An Adaptive Soft-Sensor for Advanced Real-Time Monitoring of an Antibody-Drug Conjugation Reaction. Published in Biotechnology and Bioengineering, Volume 120, Issue 7, pages 1914–1928, 2023.*
 
 *URL: https://doi.org/10.1002/bit.28428*
 
-Sainz-Hernández, Renganathan, and Rueda Puente (2026) reviewed the valorisation of eggshell waste for sustainable agriculture, synthesising its applications, recent nanotechnology advances, and its place within circular bioeconomy thinking. The review establishes that several million metric tons of eggshell residue are generated worldwide each year, that this residue is predominantly calcium carbonate in the calcite form, and that its conversion into plant-available calcium is a recognised route to agricultural value rather than a novel proposition. The review therefore situates Eggsfert within an established field and confirms that the material supply underpinning the project is substantial and continuous.
+Sainz-Hernández et al. (2026) reviewed the valorization of eggshell waste for sustainable agriculture, synthesizing its applications, recent nanotechnology advances, and its place within circular bioeconomy thinking. The review establishes that several million metric tons of eggshell residue are generated worldwide each year, that this residue is predominantly calcium carbonate in the calcite form, and that its conversion into plant-available calcium is a recognized route to agricultural value rather than a novel proposition. The review therefore situates Eggsfert within an established field and confirms that the material supply underpinning the project is substantial and continuous.
 
 *Source: Eggshell Waste Valorization for Sustainable Agriculture: Applications, Nanotechnology Advances, and Circular Bioeconomy Perspectives. Published in Clean Technologies, Volume 8, Issue 3, Article 69, 2026.*
 
@@ -197,7 +222,7 @@ Sainz-Hernández, Renganathan, and Rueda Puente (2026) reviewed the valorisation
 
 **2.1.2 Local Literature**
 
-Argonza, De Chavez, Supan, and Cabral (2023) conducted a comparative study in the Philippines on the effect of eggshell tea, a liquid calcium fertilizer produced by steeping eggshells, on Capsicum annuum or bell pepper. The researchers tested four mass-per-volume concentrations, namely 0 percent, 2 percent, 4.5 percent, and 7 percent, measuring plant height, leaf surface area, and growth rate. The 4.5 percent concentration produced the fastest and healthiest growth, but the 7 percent concentration caused over-fertilization expressed as leaf yellowing, damage, and curling. This finding is the single strongest local justification for the present study: the same preparation is beneficial at one concentration and harmful at another, so a preparation whose concentration is unknown cannot be applied safely, which is precisely the problem Eggsfert's automated concentration measurement and dilution guidance are designed to solve.
+Argonza et al. (2023) conducted a comparative study in the Philippines on the effect of eggshell tea, a liquid preparation produced by steeping eggshells in water, on *Capsicum annuum* or bell pepper. The researchers tested four mass-per-volume concentrations, namely 0 percent, 2 percent, 4.5 percent, and 7 percent, measuring plant height, leaf surface area, and growth rate. The 4.5 percent concentration produced the fastest and healthiest growth, whereas the 7 percent concentration caused over-fertilization expressed as leaf yellowing, damage, and curling. Crucially, plain aqueous eggshell tea differs chemically from acetic-acid-extracted water-soluble calcium (calcium acetate) and does not provide an equivalent bioavailable calcium-ion dose curve; rather, Argonza et al. (2023) provide a local empirical caution that uncalibrated homemade eggshell preparations can injure crops when over-applied, motivating Eggsfert's concentration measurement and conservative dilution guidance.
 
 *Source: A Comparative Study on the Effects of Varying Concentrations of Eggshell Tea Fertilizer on Capsicum annum (Bell Pepper). Published in Sinaya: A Philippine Journal for Senior High School Teachers and Students, Volume 2, Issue 1, pages 173–199, 2023.*
 
@@ -209,7 +234,7 @@ Laborte and Hitalia (2025) conducted a field trial at the SEAIT Agricultural Res
 
 *URL: https://doi.org/10.12692/ijb/27.6.251-272*
 
-Vasquez, Fuentes, and Casinillo (2024) evaluated eco-friendly soil neutralisers, specifically pulverised eggshells and clam shells, for correcting the acidity of rice field soils in Leyte, Philippines. Mixing the pulverised shell material with soil produced a significant adjustment of pH toward the neutral range, reaching a mean of 7.71 after seven days. The study confirms that shell-derived calcium carbonate is chemically available and agriculturally potent under Philippine conditions, and that eggshell waste is abundant enough locally to be treated as a usable input. It is important to note that this study applies the material as a solid soil amendment acting on soil pH, whereas Eggsfert dissolves the same calcium and delivers it as a foliar nutrient; the two therefore address different agronomic routes to the same underlying calcium resource.
+Vasquez et al. (2024) evaluated eco-friendly soil neutralizers, specifically pulverized eggshells and clam shells, for correcting the acidity of rice field soils in Leyte, Philippines. Mixing the pulverized shell material with soil produced a significant adjustment of pH toward the neutral range, reaching a mean of 7.71 after seven days. The study confirms that shell-derived calcium carbonate is chemically available and agriculturally potent under Philippine conditions, and that eggshell waste is abundant enough locally to be treated as a usable input. It is important to note that this study applies the material as a solid soil amendment acting on soil pH, whereas Eggsfert dissolves the same calcium and delivers it as a foliar nutrient; the two therefore address different agronomic routes to the same underlying calcium resource.
 
 *Source: Evaluating Eco-Friendly Soil Neutralizers: The Use of Pulverized Eggshells and Clam Shells in Enhancing Rice Field Soil Acidity. Published in EDUCATUM Journal of Science, Mathematics and Technology, Volume 11, Issue 1, pages 101–109, 2024.*
 
@@ -229,23 +254,23 @@ The review of related studies surveys existing systems, projects, and applicatio
 
 *Authors: Naga P. D. Boppana, Robyn A. Snow, Paul S. Simone, Gary L. Emmert, and Michael A. Brown*
 
-*Reference: Boppana, N. P. D., Snow, R. A., Simone, P. S., Emmert, G. L., & Brown, M. A. (2023). Automated system for performing pH-based titrations. Instrumentation Science & Technology, 51(4), 355–370. https://doi.org/10.1080/10739149.2023.2180031*
+**Reference:** Boppana, N. P. D., Snow, R. A., Simone, P. S., Emmert, G. L., & Brown, M. A. (2023). Automated system for performing pH-based titrations. *Instrumentation Science & Technology*, *51*(5), 574–590. https://doi.org/10.1080/10739149.2023.2180031
 
-Description: This study developed a low-cost, open-source automatic titrator built from a Raspberry Pi single-board computer, a stepper-motor-driven syringe pump for titrant delivery, and a pH electrode, and validated it for potentiometric alkalinity titrations at a working water treatment plant, achieving analyte recoveries between 92 and 104 percent. The system replaces the operator's judgement of the endpoint with a computed determination from the logged pH curve, demonstrating that an inexpensive microcontroller platform can perform an analytical determination to a standard acceptable for operational use. This is the closest published analogue to the measurement function of Eggsfert. The difference in approach is instructive: Boppana et al. add titrant and locate the endpoint of that titration, whereas Eggsfert observes a reaction it is not titrating and infers the concentration of the product from mass loss and pH, then validates that inference against exactly the kind of titration this study automates.
+Description: This study developed a low-cost, open-source automatic titrator built from a Raspberry Pi single-board computer, a stepper-motor-driven syringe pump for titrant delivery, and a pH electrode, and validated it for potentiometric alkalinity titrations at a working water treatment plant, achieving analyte recoveries between 92 and 104 percent. The system replaces the operator's judgment of the endpoint with a computed determination from the logged pH curve, demonstrating that an inexpensive microcontroller platform can perform an analytical determination to a standard acceptable for operational use. This is the closest published analogue to the measurement function of Eggsfert. The difference in approach is instructive: Boppana et al. add titrant and locate the endpoint of that titration, whereas Eggsfert observes a reaction it is not titrating and infers the concentration of the product from mass loss and pH, then validates that inference against exactly the kind of titration this study automates.
 
 **Title: Calcium Determination by Complexometric Titration with Calcein Indicator Using Webcam for Endpoint Detection**
 
 *Authors: Alexander Shyichuk, Dorota Ziółkowska, Jan Lamkiewicz, and Maria Kowalska*
 
-*Reference: Shyichuk, A., Ziółkowska, D., Lamkiewicz, J., & Kowalska, M. (2025). Calcium determination by complexometric titration with calcein indicator using webcam for endpoint detection. Water, 17(12), Article 1757. https://doi.org/10.3390/w17121757*
+**Reference:** Shyichuk, A., Ziółkowska, D., Lamkiewicz, J., & Kowalska, M. (2025). Calcium determination by complexometric titration with calcein indicator using webcam for endpoint detection. *Water*, *17*(12), Article 1757. https://doi.org/10.3390/w17121757
 
-Description: This study automated the endpoint detection of an EDTA complexometric titration for calcium specifically, replacing the analyst's visual judgement of the indicator colour change with a webcam that continuously monitors the hue of the solution, achieving a standard deviation of 0.1 micromole. The work is directly relevant because calcium is the analyte and EDTA complexometric titration is the same reference method Eggsfert adopts for validation in Section 3.2.1. It establishes that the perceptual step in calcium determination can be replaced by a computed signal, which is the general principle Eggsfert applies to the reaction itself rather than to the titration. Where Shyichuk et al. instrument the laboratory reference method, Eggsfert instruments the production process and uses the reference method to prove its estimate correct.
+Description: This study automated the endpoint detection of an EDTA complexometric titration for calcium specifically, replacing the analyst's visual judgment of the indicator color change with a webcam that continuously monitors the hue of the solution, achieving a standard deviation of 0.1 micromole. The work is directly relevant because calcium is the analyte and EDTA complexometric titration is the same reference method Eggsfert adopts for validation in Section 3.2.1. It establishes that the perceptual step in calcium determination can be replaced by a computed signal, which is the general principle Eggsfert applies to the reaction itself rather than to the titration. Where Shyichuk et al. instrument the laboratory reference method, Eggsfert instruments the production process and uses the reference method to prove its estimate correct.
 
 **Title: Smart Processing of Organic Waste into Liquid Fertilizer: Automation, Sensor Validation and System Performance Assessment**
 
-*Authors: Sukma Nur'Aden, Ahmad Fauzan 'Adziimaa, and Putri Yeni Aisyah*
+*Authors: Sukma Nur’Aden, Ahmad Fauzan Adziimaa, and Putri Yeni Aisyah*
 
-*Reference: Nur'Aden, S., 'Adziimaa, A. F., & Aisyah, P. Y. (2025). Smart processing of organic waste into liquid fertilizer: Automation, sensor validation and system performance assessment. In 2025 8th International Conference on Vocational Education and Electrical Engineering (ICVEE) (pp. 120–126). IEEE. https://doi.org/10.1109/ICVEE66651.2025.11281403*
+**Reference:** Nur’Aden, S., Fauzan Adziimaa, A., & Aisyah, P. Y. (2025). Smart processing of organic waste into liquid fertilizer: Automation, sensor validation and system performance assessment. In *2025 Eight International Conference on Vocational Education and Electrical Engineering (ICVEE)* (pp. 120–126). IEEE. https://doi.org/10.1109/ICVEE66651.2025.11281403
 
 Description: This study designed and validated an automated reactor that converts organic waste into liquid organic fertilizer, using real-time pH and temperature sensors to monitor the breakdown of the waste and to shorten the production cycle, with particular attention to sensor calibration, signal denoising, and empirical validation against standard laboratory indices. It is the closest published precedent for the overall shape of Eggsfert: a sensor-instrumented reactor that turns a waste stream into a liquid agricultural input and validates its own readings against laboratory measurement. Eggsfert differs in the feedstock and chemistry, in adding load-cell gravimetric telemetry alongside pH and temperature, and in reporting a calcium concentration for each finished batch rather than only monitoring process conditions.
 
@@ -253,7 +278,7 @@ Description: This study designed and validated an automated reactor that convert
 
 *Authors: Anees Abu Sneineh and Arafat A. A. Shabaneh*
 
-*Reference: Abu Sneineh, A., & Shabaneh, A. A. A. (2023). Design of a smart hydroponics monitoring system using an ESP32 microcontroller and the Internet of Things. MethodsX, 11, Article 102401. https://doi.org/10.1016/j.mex.2023.102401*
+**Reference:** Abu Sneineh, A., & Shabaneh, A. A. A. (2023). Design of a smart hydroponics monitoring system using an ESP32 microcontroller and the Internet of Things. *MethodsX*, *11*, Article 102401. https://doi.org/10.1016/j.mex.2023.102401
 
 Description: This study built an ESP32-based platform that integrates total dissolved solids, pH, water level, and temperature sensors to track nutrient solution quality in real time, and that automatically actuates water, phosphoric acid, and fertilizer pumps to correct imbalances, while also permitting manual dosing through a smartphone interface. The system successfully regulated nutrient concentration and pH without continuous human supervision. It establishes that the ESP32 can reliably close a sensing-to-actuation loop on a liquid chemical medium, which is the same control pattern Eggsfert targets for controlled acid dosing and candidate endpoint gating (with physical drain actuation compile-time disabled until hardware and safety release gates close). Eggsfert extends the pattern by computing a derived quantity, the calcium concentration, rather than acting only on directly measured setpoints.
 
@@ -261,7 +286,7 @@ Description: This study built an ESP32-based platform that integrates total diss
 
 *Developer: Yeong Han Lau (bealc.com)*
 
-*Reference: Lau, Y. H. (n.d.). Simple Fertilizer Calculator [Mobile application]. Google Play Store. https://play.google.com/store/apps/details?id=com.bealc.fertilizercalculator*
+**Reference:** Lau, Y. H. (n.d.). *Simple Fertilizer Calculator* [Mobile application]. Google Play Store. Retrieved November 28, 2026, from https://play.google.com/store/apps/details?id=com.bealc.fertilizercalculator
 
 Description: Simple Fertilizer Calculator is a mobile application that computes the quantity of liquid fertilizer required in a stock tank to achieve a target concentration in parts per million, taking as input the target concentration, the tank volume, the injector ratio, and the nutrient analysis of the fertilizer. It is included here as the concept source for the dosing interface of the Eggsfert mobile application. The essential limitation it illustrates is that such a calculator can only be as accurate as the concentration the user enters, and for a home-prepared water-soluble calcium that figure is not known. Eggsfert closes that loop by publishing each batch's measured calcium concentration to its backend, from which the mobile application generates a concentration label and a computed dilution ratio rather than asking the user to supply a value they cannot obtain.
 
@@ -272,7 +297,7 @@ Description: Simple Fertilizer Calculator is a mobile application that computes 
 
 *Authors: Lean Karlo S. Tolentino, Cherry P. De Pedro, Jane D. Icamina, John Benedic E. Navarro, Litos Jed D. Salvacion, Gian Carlo D. Sobrevilla, Aaron A. Villanueva, Timothy M. Amado, Maria Victoria C. Padilla, Gilfred Allen M. Madrigal, and Lean Angelo C. Enriquez*
 
-*Reference: Tolentino, L. K. S., De Pedro, C. P., Icamina, J. D., Navarro, J. B. E., Salvacion, L. J. D., Sobrevilla, G. C. D., Villanueva, A. A., Amado, T. M., Padilla, M. V. C., Madrigal, G. A. M., & Enriquez, L. A. C. (2021). Development of an IoT-based intensive aquaculture monitoring system with automatic water correction. International Journal of Computing and Digital Systems, 10(1). https://doi.org/10.12785/ijcds/1001120*
+**Reference:** Tolentino, L. K. S., De Pedro, C. P., Icamina, J. D., Navarro, J. B. E., Salvacion, L. J. D., Sobrevilla, G. C. D., Villanueva, A. A., Amado, T. M., Padilla, M. V. C., Madrigal, G. A. M., & Enriquez, L. A. C. (2021). Development of an IoT-based intensive aquaculture monitoring system with automatic water correction. *International Journal of Computing and Digital Systems*, *10*(1), 1355–1366. https://doi.org/10.12785/ijcds/1001120
 
 Description: Developed by researchers at the Technological University of the Philippines, this system monitors six water quality parameters in Nile tilapia tanks using an Arduino Mega for acquisition and a Raspberry Pi for processing and transmission over LoRaWAN to a web application. When a reading falls outside its threshold the system automatically actuates a correcting device: a motor that dispenses sodium bicarbonate solution to raise pH, a solenoid-valve water pump for replacement, and a heater. The controlled setup achieved a 30.70 percent weekly fish growth rate against 20.76 percent in the conventional setup, with no fish kills. This is the closest Philippine analogue to Eggsfert: a sensor-triggered chemical dosing loop on a liquid medium, reported through a web interface. Eggsfert differs in that its dosing serves a chemical extraction rather than a corrective set point, and that it reports the concentration of the liquid it produces.
 
@@ -280,7 +305,7 @@ Description: Developed by researchers at the Technological University of the Phi
 
 *Authors: Yuri Christian Santiago, Ericson Forbes, Ira Monica Sial, Hannah Shamira P. Santonil, Dhon Niño B. Canela, and Ronaldo C. Maaño*
 
-*Reference: Santiago, Y. C., Forbes, E., Sial, I. M., Santonil, H. S. P., Canela, D. N. B., & Maaño, R. C. (2025). IoT-based monitoring and automatic fertilizer for Olmetie lettuce growth in greenhouse environments. IOP Conference Series: Earth and Environmental Science, 1572(1), Article 012020. https://doi.org/10.1088/1755-1315/1572/1/012020*
+**Reference:** Santiago, Y. C., Forbes, E., Sial, I. M., Santonil, H. S. P., Canela, D. N. B., & Maaño, R. C. (2025). IoT-based monitoring and automatic fertilizer for Olmetie lettuce growth in greenhouse environments. *IOP Conference Series: Earth and Environmental Science*, *1572*(1), Article 012020. https://doi.org/10.1088/1755-1315/1572/1/012020
 
 Description: Researchers at the Manuel S. Enverga University Foundation built an IoT-based protective greenhouse cultivation system in Kopia-Sipag Farmers' Village, Lucban, Quezon, in which a microcontroller-driven sensor array tracks microclimate conditions including temperature, humidity, and soil moisture and automates liquid fertilizer sprinkling, with monitoring surfaced through cloud and mobile dashboards. Evaluation by local agricultural experts returned an overall weighted mean of 3.40, indicating positive local perception of automated agricultural systems. The study establishes both the technical feasibility and, importantly for Eggsfert, the community readiness of Filipino growers to adopt sensor-driven agricultural equipment. Eggsfert adopts the same pattern of capturing sensor data, processing it, and surfacing it through an interface, and adds deterministic candidate endpoint evaluation at chemical equilibrium (with physical drain actuation gated pending safety sign-off).
 
@@ -288,7 +313,7 @@ Description: Researchers at the Manuel S. Enverga University Foundation built an
 
 *Authors: Reygorio E. Palileng, Maria Vekka Katrina A. Ridon, and Thelma Domingo-Palaoag*
 
-*Reference: Palileng, R. E., Ridon, M. V. K. A., & Domingo-Palaoag, T. (2024). Design and architecture of BenguetFresh: An IoT-enabled data-driven system for sustainable agriculture. Journal of Electrical Systems, 20(1), Article 2095. https://doi.org/10.52783/jes.2095*
+**Reference:** Palileng, R. E., Ridon, M. V. K. A., & Domingo-Palaoag, T. (2024). Design and architecture of BenguetFresh: An IoT-enabled data-driven system for sustainable agriculture. *Journal of Electrical Systems*, *20*(4s), 736–742. https://doi.org/10.52783/jes.2095
 
 Description: BenguetFresh is a microcontroller-based precision agriculture platform developed for farmers in Benguet province, combining real-time environmental sensing with a data-driven decision support layer and designed with explicit reference to Philippine Good Agricultural Practices compliance. The study is significant for Eggsfert as a documented Philippine precedent that a locally developed, low-cost sensing platform can be architected for genuine agricultural use and accepted by Filipino growers. Where BenguetFresh advises on field conditions, Eggsfert applies the same architectural pattern to the preparation of an agricultural input, and adds a validated measurement of the product it produces.
 
@@ -296,9 +321,26 @@ Description: BenguetFresh is a microcontroller-based precision agriculture platf
 
 *Authors: Erwin E. Abaa, Angelo Miguel K. P. Vidal, and Lean D. Valiente*
 
-*Reference: Abaa, E. E., Vidal, A. M. K. P., & Valiente, L. D. (2022). AgriSmart: IoT system-based weather monitoring system for smart agriculture in Puerto Princesa, Palawan. In 2022 IEEE 14th International Conference on Humanoid, Nanotechnology, Information Technology, Communication and Control, Environment, and Management (HNICEM). IEEE. https://doi.org/10.1109/HNICEM57413.2022.10109581*
+**Reference:** Abaa, E. E., Vidal, A. M. K. P., & Valiente, L. D. (2022). AgriSmart: IoT system-based weather monitoring system for smart agriculture in Puerto Princesa, Palawan. In *2022 IEEE 14th International Conference on Humanoid, Nanotechnology, Information Technology, Communication and Control, Environment, and Management (HNICEM)* (pp. 1–6). IEEE. https://doi.org/10.1109/HNICEM57413.2022.10109581
 
 Description: AgriSmart was developed and deployed for farmers in Puerto Princesa City, Palawan, collecting temperature, humidity, light intensity, atmospheric pressure, wind speed, and soil moisture readings and presenting them both through a smartphone application and on an on-device display. Validation against forecast weather data returned low error rates, including 2.50 percent for temperature, 1.00 percent for soil moisture, and 0.07 percent for atmospheric pressure. The study is relevant to Eggsfert as a Philippine precedent for the dual-client pattern, in which the same sensor data is presented both to a remote mobile user and locally at the device. AgriSmart is purely a monitoring system with no actuation, whereas Eggsfert adds real-time reaction-kinetic state estimation and gated candidate endpoint supervision.
+
+
+**2.3 Critical Synthesis of Related Literature and Studies**
+
+Taken together, the foreign and local literature establish four complementary pillars and a clear unresolved gap that Eggsfert addresses: (1) calcium acetate conversion from chicken and quail eggshells works reliably even with household-strength 4–5% w/v acetic acid (Strelec et al., 2023; Menglieva et al., 2024; Silva et al., 2026), yet every published batch-preparation route still relies on unaided visual endpoint inspection; (2) foliar calcium consistently mitigates blossom-end rot and tipburn in solanaceous and leafy crops (Karlsons et al., 2023; Wu et al., 2025; corroborated by Bhargaw et al., 2024; İkiz et al., 2024; Laborte & Hitalia, 2025), whereas unmeasured homemade eggshell extracts risk phytotoxic over-application (Argonza et al., 2023); (3) analytical endpoint automation exists for laboratory titrations (Boppana et al., 2023; Shyichuk et al., 2025) and gravimetric carbonate assay (Bartels et al., 2024), while adaptive Kalman soft sensing reduces estimation error on noisy chemical processes (Schiemer et al., 2023); and (4) Philippine and international ESP32/microcontroller IoT reactors demonstrate community acceptance and dual local/remote telemetry (Tolentino et al., 2021; Abaa et al., 2022; Palileng et al., 2024; Nur’Aden et al., 2025; Santiago et al., 2025), but none pairs gravimetric mass-loss soft sensing with validated concentration labeling and conservative crop dilution. Table 2.1 synthesizes these technical benchmarks against Eggsfert.
+
+**Table 2.1.** Comparative Synthesis Matrix of Related Literature and Systems
+
+| **Study** | **Domain / Feedstock** | **Sensing & Estimation Method** | **Platform & Transport** | **Reported Benchmark / Performance** | **Gap Addressed by Eggsfert** |
+| --- | --- | --- | --- | --- | --- |
+| Strelec et al. (2023); Silva et al. (2026) | Chicken eggshell in 4–10% acetic acid | Manual visual inspection (every 15 min / dissolution end) | Open stirred flask / Soxhlet / condenser | 79.16% yield (10%, 3 h); ~29 h open ambient at 1,000 rpm (4–5%) | Replaces subjective visual endpoint and unmeasured product strength with gravimetric soft sensing |
+| Menglieva et al. (2024); Kalaycı et al. (2025) | Quail & multi-species avian shells | XRD crystallinity; thermogravimetric / compositional assay | Laboratory synthesis & characterization | 76% yield (72.57% crystallinity); ~94% chicken CaCO3 baseline | Quantifies species variance and gates supplementary quail/duck profiles under `EV09` |
+| Bartels et al. (2024); Schiemer et al. (2023) | Carbonate mass loss; chemical conjugation | TGA-MS CO2 stoichiometry; Extended Kalman Filter soft sensor | Analytical lab instrument; bioprocess estimator | ppm carbonate sensitivity; up to 23% error reduction (17.2% avg) | Adapts CO2 mass-loss stoichiometry and linear Kalman filtering to low-cost ESP32-S3 load cell |
+| Boppana et al. (2023); Shyichuk et al. (2025) | Alkalinity & Ca2+ complexometric titration | Automated pH electrode titrator; webcam calcein color detection | Raspberry Pi + stepper syringe; webcam | 92–104% recovery; 0.1 µmol Ca SD | Automates the production reactor and uses Patton-Reeder (`CAS 3737-95-9`) EDTA titration as reference truth |
+| Nur’Aden et al. (2025); Abu Sneineh & Shabaneh (2023) | Organic liquid fertilizer; hydroponic nutrients | pH, TDS, temperature, water level with denoising | Microcontroller / ESP32-based closed loop | Shortened cycle; automated nutrient pH/TDS regulation | Adds gravimetric CO2 tracking, derived `[Ca]` estimation, and `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` gating |
+| Tolentino et al. (2021); Abaa et al. (2022); Santiago et al. (2025) | Philippine aquaculture, weather, greenhouse lettuce | Multi-probe environmental sensing | Arduino/RPi LoRaWAN; ESP/MCU local + mobile | 30.70% vs 20.76% fish growth; 1–2.5% sensor error; 3.40/4 usability | Extends Philippine dual-display IoT pattern to chemical extraction with offline buffering and dosing safety |
+| Argonza et al. (2023); Laborte & Hitalia (2025) | Philippine bell pepper & tomato Ca trials | Comparative concentration & RCBD field trials | Manual steeping / organic extracts | 4.5% optimal vs 7% leaf damage; up to 323.97% return, reduced BER | Prevents unmeasured-strength crop burn by pairing concentration bounds with a 15% safety margin |
 
 **CHAPTER 3**
 
@@ -309,9 +351,9 @@ Description: AgriSmart was developed and deployed for farmers in Puerto Princesa
 
 Requirements analysis for Eggsfert defines the technical, physical, algorithmic, and operational parameters required to build an automated IoT-based reactor. The system digests waste eggshell calcium carbonate (CaCO₃) using acetic acid (CH₃COOH) to produce concentration-verified liquid calcium fertilizer (calcium acetate, Ca(CH₃COO)₂).
 
-To optimize field operations and enforce edge autonomy, Eggsfert V1.0 adopts a Four-Tier Layered IoT Architecture. Remote user interactions and alerts are consolidated into a cross-platform **Mobile Application**, while real-time reactor diagnostics, live gauges, and physical control overrides are handled locally via an **On-Device Human-Machine Interface (HMI) Screen** integrated into the tabletop reactor chassis.
+To optimize field operations and enforce edge autonomy, Eggsfert V1.0 adopts a Four-Tier Layered IoT Architecture. Real-time reactor diagnostics, live gauges, and physical control overrides are handled locally via an **On-Device Human-Machine Interface (HMI) Screen**, administrative commissioning and algorithm replay run on an implemented **React 19 and Vite Web Dashboard**, and remote community notifications and dosing guidance target a cross-platform **React Native Mobile Application** backed by printed bottle-label dosing cards.
 
-### **3.1.1 Requirements Elicitation and Analysis Methodology**
+**3.1.1 Requirements Elicitation and Analysis Methodology**
 
 System requirements were elicited and synthesized using four structured methodologies:
 
@@ -322,139 +364,228 @@ System requirements were elicited and synthesized using four structured methodol
    Each mole of evolved carbon dioxide (CO₂, 44.009 g/mol) corresponds stoichiometrically to one mole of solubilized calcium ions (Ca²⁺, 40.078 g/mol), establishing the mathematical foundation for gravimetric soft-sensing.
 
 
-2. **On-Site Operational Workflow Analysis:** Assessed the operational constraints of barangay agricultural sites and community gardens. This established the requirement for an autonomous **On-Device HMI Screen** so local operators can view real-time pH, temperature, gravimetric mass loss, and reactor status without needing an on-site computer or web portal.
+2. **On-Site Operational Workflow Analysis:** Assessed the operational constraints of barangay agricultural sites and community gardens. This established the requirement for an autonomous **On-Device HMI Screen** so local operators can view real-time pH, temperature, gravimetric mass loss, and reactor status without needing an on-site computer, alongside printed bottle-label dosing cards for gardeners without compatible smartphones.
 
 
-3. **End-User Stakeholder Consultation:** Conducted structured consultations with barangay agricultural officers and community urban gardeners to define mobile push notification workflows, batch-ready alert triggers, concentration labeling (g Ca/L), and crop-specific dilution calculators delivered to mobile devices.
+3. **End-User Stakeholder Consultation:** Defined structured consultation protocols with barangay agricultural officers and community urban gardeners (pending formal Barangay 173 council endorsement) to specify mobile notification workflows, batch-ready alert triggers, concentration labeling (g Ca/L), and crop-specific dilution calculators.
 
 
-4. **Laboratory Reference Calibration Benchmarking:** Evaluated standard EDTA complexometric titration protocols to specify the accuracy targets (≤ 10% MAPE) and reference calibration datasets required to validate the soft-sensing algorithm.
+4. **Laboratory Reference Calibration Benchmarking:** Evaluated standard EDTA complexometric titration protocols (U.S. Environmental Protection Agency [EPA], 1983, Method 215.2; Patton-Reeder indicator, `CAS 3737-95-9`) to specify the accuracy targets (`<= 10%` MAPE) and reference calibration datasets required to validate the soft-sensing algorithm.
 
 
-### **3.1.2 Layered System Architecture and Behavioral Models**
+**3.1.2 Layered System Architecture and Behavioral Models**
 
 
-#### **A. Four-Tier Layered Architecture**
+**A. Four-Tier Layered Architecture**
 
 
 
 1. **Physical Layer (Perception, Processing, and Local HMI):**
-    - **Physical Reaction Subsystem:** Automates the chemical digestion of crushed eggshell calcium carbonate with volumetric acetic acid dosing inside a chemical-resistant 5.0 L polypropylene reaction vessel (4.0 L working volume).
-    - **Sensory Acquisition Subsystem:** Samples gravimetric mass loss via a 5 kg aluminum cantilever load cell paired with a 24-bit HX711 ADC, solution acidity via an analog SEN0161 pH probe, and thermal variations via a waterproof DS18B20 digital temperature probe.
-    - **Signal Integrity Subsystem:** Protects the gravimetric channel on which the concentration estimate depends. Load cell sampling is inhibited for as long as the crusher motor is energised and resumes five seconds after de-energisation to permit mechanical settling; the crusher stand is mechanically decoupled from the load cell base plate and both are seated on isolating grommets; and raw readings pass through a five-point median filter to reject transient impulses before entering the recursive estimator (Burman et al., 2024; Varma et al., 2025). A tare and a known-mass check are recorded at the start and end of every batch, and load cell thermal drift is compensated from the DS18B20 reading (Jadhav et al., 2025), with sustained-load creep characterised over a continuous thirty-hour loading run during commissioning.
-    - **Central Microcontroller:** Governed by the ESP32-S3-N16R8 integrated controller-and-display board, built on a dual-core ESP32-S3-class microcontroller (Xtensa LX7, 240 MHz) running FreeRTOS. Core 0 manages sensor polling, digital pre-filtering, and real-time kinetic calculations.
-    - **Actuation Subsystem:** Controls physical processing using a 12 V, 40 RPM DC worm gear crusher motor driven by an L298N motor driver, a 12 V peristaltic acid dosing pump, and a 12 V normally-closed solenoid drain valve triggered via optocoupled relay modules (with physical actuation compile-time disabled in monitoring mode pending hardware and safety gates).
-    - **Protective Hardware Subsystem:** Flyback diodes are fitted across the crusher motor, the dosing pump and the solenoid valve so that reverse electromotive force is clamped at the source; every relay input is optocoupler-isolated so that switching transients cannot reach the logic ground shared by the measurement front end; and the analog supply to the HX711 and ADS1115 is decoupled with parallel ceramic and electrolytic capacitors and returned separately to the regulator, so that conducted radio-frequency interference and ADC noise from the Wi-Fi radio do not register as measurement error (Pawłowski et al., 2023; Fishta & Fiori, 2024). On the fluid side, a food-grade 80-mesh stainless-steel inline sediment filter of 177 micrometre aperture sits upstream of the solenoid valve inlet and the vessel bottom carries a 15 degree conical sump, so that unreacted shell fragments and membrane residue settle at the base rather than obstructing the valve seat.
-    - **Local Reliability Module:** Uses an SPI-interfaced MicroSD module as an offline data buffer, logging time-stamped JSON telemetry locally during network drops and executing an automatic store-and-forward sync upon reconnection (Ďuďák et al., 2023; Guo et al., 2024).
-    - **Synchronisation Protocol:** Reconciliation after an outage is transactional rather than best-effort (Demiroglou et al., 2023). Telemetry is written to the card in fixed blocks of fifty records, each block carrying the batch identifier and a monotonically increasing sequence index. On restoration the controller posts blocks sequentially to the backend synchronisation endpoint, and a local block is marked synchronised and eligible for deletion only once the backend has acknowledged that block identifier, so an interruption part-way through reconnection resumes at the first unacknowledged block and can neither duplicate nor lose records. Live telemetry during normal operation is carried over MQTT, which is materially more efficient than HTTP on a constrained link (Tran et al., 2024), while bulk reconciliation and all application programming interface traffic use HTTP REST. Because buffered records may arrive hours after their timestamps, late arrival is handled as an expected ingestion case in the time-series store rather than as an exception (Wang, C. et al., 2023; Zhang, Z. et al., 2023).
-    - **On-Device HMI Screen:** Rendered directly on the ESP32-S3-N16R8’s own integrated 5.0-inch display via an integrated RGB/SPI display controller, utilizing Core 1 and embedded GUI graphics libraries (LVGL) to render live reactor pH, temperature, mass-loss kinetics, concentration estimations, and hardware diagnostic statuses for on-site operators.
+    - **Physical Reaction Subsystem:** Automates the chemical digestion of crushed eggshell calcium carbonate with volumetric acetic acid dosing inside a chemical-resistant 5.0 L polypropylene reaction vessel (4.0 L working volume, 20% freeboard).
+    - **Sensory Acquisition Subsystem:** Samples gravimetric mass loss via a 5 kg single-point aluminum cantilever load cell paired with a 24-bit HX711 ADC, thermal variations via a waterproof DS18B20 1-Wire digital temperature probe, and solution acidity via an analog pH probe. Two verified hardware topologies govern the pH and display path: the **legacy SingleNode Reference (`A1 = ₱9,746.00`)** pairs a `SEN0161` probe with a proposed `HD01` 16-bit I2C `ADS1115` ADC (behind a precision `2:1` resistor divider, `2 x 10 kOhm ±0.1%`, scaling `0–5.0 V` to `0–2.50 V <= 3.6 V` `VDD + 0.3 V` abs max inside `±4.096 V` PGA FSR for `0.125 mV/LSB` at pin = `0.250 mV/LSB` sensor-referred) and proposed `HD06` `PCF8574` I2C expander on an integrated 5.0-inch `800x480` Sunton ESP32-8048S050C board plus **mandatory physical PCB trace cuts on `GPIO 18` (`HX711_DOUT`/`Touch::INT`) and `GPIO 38` (`HX711_SCK`/`Touch::RST`/`RELAY_SOLENOID_DRAIN` three-way collision)** to resolve remaining expansion-header collisions in the Sunton pin map (alongside `GPIO 17` and `GPIO 43/44`); whereas the **governing v1 `Eggs - IoT` DualNode Build (`A1 = ₱12,246.00`, `+₱2,500.00` delta)** splits a radio-free `Node 1` controller (`PH-4502C` via `10 kOhm / 15 kOhm` `0.60x` bench divider on native ADC `GPIO 7`, with `HD01` `ADS1115` + `2:1` divider budgeted for production precision while `node1_pins.h:15-41` currently declares zero I2C `SDA/SCL` pins and `Node1_Controller` lacks an `ADS1115` driver and `DS18B20` Automatic Temperature Compensation [ATC] in `NonBlockingPH4502C.cpp:60-68`; optional ultrasonic `LevelSensor` gated via `NODE1_LEVEL_SENSOR_INSTALLED = 0` on `GPIO 1/2`; hardware NC `EstopInput` on `GPIO 8` compile-gated via `NODE1_ESTOP_HARDWARE_INSTALLED = 0`; `PwmAgitator` on `GPIO 14`; synchronized `PwmCrusher`/`RelayCrusher` on `GPIO 16/15`; active-LOW relays on `GPIO 15/21/38` omitting `PCF8574` `HD06`, which is legacy-SingleNode-only / N/A on DualNode; FSPI MicroSD on `GPIO 10–13`) from a `Node 2` gateway (`4.0-inch 480x320 ST7796S` SPI LCD with `FT6336` capacitive touch, `NimBLE 5.0` BLE GATT relay, and verified-TLS HTTPS cloud sync) over `460,800 bps` UART1 (`0xAA 0x55` SOF + `CRC16-CCITT`). Note that Wave-1 `ControlTasks.cpp:36-40` ships with uncalibrated defaults (`LoadCellCalibrationFactor = 1.0F`, `PhNeutralVoltageMv = 0.0F`, `PhAcidVoltageMv = 0.0F`), so `isCalibrated() == false` forces `HOLD_REVIEW` until bench calibration values are flashed or HMI runtime calibration (`OP-UI-01`) is wired in Phase 2 (`EV03–EV04`).
+    - **Signal Integrity Subsystem:** Protects the gravimetric channel on which the concentration estimate depends. Load cell sampling (`100 Hz` MCU polling of `10 Hz` HX711 DRDY, `2 s` publish cadence to `taskAlgorithm`) is gated by the `moving` flag while the crusher motor is energized and enters a configurable settling window (`settling_s = 60 s` default in the edge and server algorithm libraries, with a `5 s` target after crusher vibration settling is empirically verified under `EV03`, while noting Wave-1 `ControlTasks.cpp` hardcodes `msg.moving = false` and batches proceed quiescently after `t = 0` manual mixing until motor-activity wiring closes in Phase 2); the crusher stand is mechanically decoupled from the load cell base plate and both are seated on isolating grommets; and fresh valid readings pass through a seven-sample driver median plus five-point algorithm median filter to reject transient impulses before entering the recursive estimator (Liu et al., 2022; Kok et al., 2024; Varma N et al., 2025). A tare and a known-mass check are recorded at the start and end of every batch, and load cell thermal drift and hysteresis are characterized and compensated from the DS18B20 reading (Dizdar et al., 2022; Zhuang et al., 2024), with sustained-load creep characterized over a continuous thirty-hour loading run during commissioning (`EV03`).
+    - **Central Microcontroller:** Built on the ESP32-S3-N16R8 class (`16 MB Flash / 8 MB PSRAM`, dual-core Xtensa LX7 at 240 MHz running FreeRTOS with `esp_task_wdt` watchdogs). In the SingleNode topology, Core 0/1 share acquisition, binary64 estimation, and LVGL rendering; in the governing DualNode topology, `Node 1` isolates real-time `100 Hz` (`10 ms`) safety/sensor/UART polling, SD logging, and `EggsFertAlgorithm` while `Node 2` runs the LVGL HMI, NimBLE, and TLS uplink.
+    - **Actuation Subsystem:** Controls physical processing using a 12 V, 40 RPM DC worm gear crusher motor (driven via L298N H-bridge on SingleNode or synchronized `RelayCrusher`/`PwmCrusher` on DualNode with `60 s` hard cutoff), a 12 V peristaltic dosing pump (`MaxAcidPumpContinuousUs = 15 s` manual bench-jog safety pulse cap, with initial `4.0 L` vinegar charging performed by manual pour in v1), a PWM agitator (`Node 1` `GPIO 14` on DualNode, locked at `0%` duty under `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`), and a 12 V normally-closed solenoid drain valve (paralleled by a manual bypass ball valve for v1 drainage while physical actuation remains compile-time disabled via `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` pending `HD01-HD05`, active `EV01-EV09` [`EV10` archival-only], `OP-UI-01`, `OP-FW-01`, and `OP-PW-01`).
+    - **Protective Hardware Subsystem:** Flyback diodes are fitted across inductive loads so reverse electromotive force is clamped at the source; every relay input is optocoupler-isolated so switching transients cannot reach the logic ground shared by the measurement front end; and the analog supply is decoupled with parallel ceramic and electrolytic capacitors and returned separately to the regulator so conducted RFI and ADC noise from the Wi-Fi radio do not register as measurement error (Pawłowski et al., 2023; Fishta & Fiori, 2024). On the fluid side, a food-grade 80-mesh stainless-steel inline sediment filter of 177 micrometer aperture sits upstream of the solenoid valve inlet and the vessel bottom carries a 15-degree conical sump so unreacted shell fragments and membrane residue settle at the base rather than obstructing the valve seat.
+    - **Local Reliability Module:** Uses a dedicated SPI MicroSD interface (`FSPI` `GPIO 10–13` on DualNode `Node 1`) as the primary bounded durable FIFO queue (`/eggsfert_log_v1.bin`, `MaxSdPendingRecords = 4096U` = `~68.27 h` at `60 s` persistent log cadence, with crash-safe `.tmp` compaction and a `50`-record RAM ring fallback = `50 min` at `60 s` without SD; Ďud’ák et al., 2023; Guo et al., 2024).
+    - **Transport and Synchronization Protocol:** Live cloud uplink in the implemented `Eggs - IoT` and `Eggs - Server` codebases runs over **verified-TLS HTTPS REST** (`POST /api/v1/iot/telemetry` using X.509 CA validation, SNTP wall-clock gating, `256 KiB` PSRAM response buffering, and 2 s–60 s exponential backoff; the backend readiness overview explicitly marks `"mqtt": "not_integrated"`, while legacy simulator `/telemetry` returns `HTTP 409` for physical devices and `POST /api/v1/iot/algorithm/replay` remains strictly stateless replay). In governing DualNode `Node 1` firmware (`SdBatchLogger`), `2 s` (`0.5 Hz`) HMI telemetry publishing is decoupled from **`60 s` persistent batch logging** (plus immediate log on batch start and `COMPLETE_RECORDED`) into the `4096`-record SD-primary FIFO (or `50`-record RAM fallback without SD). `Node 2` (`CloudSync`) uploads `LogRecordPayload` frames (`batch_id`, `sequence`, `time_s`, `mass_g`, `ph`, `temperature_c`, `fsm_state`, `validity_flags`, `record_crc32`) to `POST /api/v1/iot/telemetry` and returns `MSG_LOG_ACK` to advance `Node 1`'s SD checkpoint **only** after PostgreSQL commits `device_telemetry_records` (`BigInteger` `record_crc32`, idempotent `(device_id, batch_id, sequence)` unique constraint) and returns HTTP 200 `"durable": true` with matching `batch_id`, `sequence`, and `record_crc32` (requiring `OP-FW-01` non-volatile persistence so rebooting `ControlTasks.cpp:469` `sample_seq = 0UL` and `GatewayTasks.cpp:113-124` `HMI_B_<millis/1000>_<ui_batch_nonce>` do not collide with `uq_device_telemetry_seq` `HTTP 409` and stall `CloudSync.cpp:244-246` head-of-line SD acknowledgment). Authenticated MQTTS pub/sub (Tran et al., 2024) and multi-block chunked MicroSD batching (`50-record` blocks; Demiroglou et al., 2023) remain target pre-field optimizations; late-arriving timestamps are handled in order by sequence and monotonic event time (C. Wang et al., 2023; Zhang et al., 2023).
+    - **On-Device HMI Screen:** Rendered via LVGL 8.x (`800x480` RGB ST7262 on legacy SingleNode Sunton; `480x320` SPI ST7796S on governing DualNode `Node 2`) to display live reactor pH, temperature, mass-loss kinetics, concentration status, and hardware diagnostics for on-site operators.
 
 
 2. **Network and Communication Layer:**
-    - Uses embedded 2.4 GHz Wi-Fi to transmit telemetry over local facility access points via outbound TLS-encrypted HTTPS REST requests or authenticated MQTTS messages, with Bluetooth Low Energy (BLE) reserved for optional short-range local device provisioning or inter-node telemetry (e.g., DualNode HMI relay).
+    - Uses embedded 2.4 GHz Wi-Fi to transmit telemetry over local facility access points via outbound TLS-encrypted HTTPS REST requests (`POST /api/v1/iot/telemetry` for durable batch telemetry persistence, distinct from stateless `/api/v1/iot/algorithm/replay`), with authenticated MQTTS reserved as a target transport upgrade. On DualNode `Node 2`, `BleGateway` (`BleGateway.cpp:118-242`) implements authenticated local **`NimBLE 5.0` BLE GATT telemetry relay (`TelemetryCharUuid`) and three remote commands (`E_HOLD`, `ACK`, `START`)**, whereas `CloudSync::init()` (`CloudSync.cpp:136-163`) reads Wi-Fi and API credentials read-only from pre-flashed NVS (`"eggsfert_net"`), with field BLE Wi-Fi provisioning reserved as a Phase 2 target.
 
 
 3. **Cloud Application Layer:**
-    - Implements asynchronous Python/FastAPI services to manage JWT-based user authentication, role-based access control, real-time telemetry ingestion, post-batch statistical analysis, titration reference calibration, and notification dispatch pipelines.
-    - Persists data in a PostgreSQL database augmented with TimescaleDB hypertables optimized for high-frequency time-series telemetry.
+    - Implements asynchronous Python 3.12+ / FastAPI services (`Eggs - Server`) managing Argon2id password hashing, TOTP MFA, session/CSRF and bearer-token authentication, role-based access control, durable device telemetry ingestion, stateless algorithm replay verification, and durable job/notification queues (Redis + Celery).
+    - Persists data in PostgreSQL 17 (including `device_telemetry_records` with `BigInteger` `record_crc32` and `(device_id, batch_id, sequence)` idempotency), with planned schema extensions for gravimetric `mass_g` on `measurements`, `concentration_estimates`, `titration_references`, `batch_labels`, and optional TimescaleDB hypertable indexing prior to 1 Hz field logging.
 
 
 4. **User-Facing Interface Layer:**
-    - Consists of the cross-platform **React Native Mobile Application**, delivering Firebase Cloud Messaging (FCM) batch-completion alerts, live reaction progress, historical production logs, verified calcium concentration labels (g Ca/L), and crop-specific dilution calculations.
+    - Consists of two distinct client tiers: (a) the **implemented React 19 and Vite Web Admin / Commissioning Dashboard** serving system administrators and laboratory operators for device provisioning, stateless algorithm sandbox replay, and release oversight; and (b) the **cross-platform React Native (`0.88.1` / `Expo ^58.0.26`) Mobile Application (`Eggs - App`)**, currently an existing `StyleSheet`-styled UI/scaffold repository wired to the implemented read-only native bearer API (`/auth/mobile/*`, `/mobile/organizations`) and seeded in local mock state with legacy parameters (`21`-day cycle, `360 g` shell, `450 mL` acid, `5.72 g/L`, `1:42` mix ratio) awaiting Phase 2 live REST sync and `134.2 g` / `4.0 L` / `12.76 g Ca/L` / `1:500` parameter alignment to deliver simulated/eventual FCM batch-ready alerts, concentration labels, and conservative dilution ratios to barangay officers and community gardeners—supplemented at the barangay site by printed bottle labels and laminated dosing cards.
 
 
-#### **B. System Actor Specifications**
+**B. System Actor Specifications**
 
-- **Barangay Agricultural Officer / Site Operator:** Conducts feedstock loading and batch configuration, inspects live sensor telemetry and diagnostic logs directly on the **On-Device HMI Screen**, executes manual calibration or emergency drain overrides, and inspects historical production records on the mobile application.
-- **Community Urban Gardener:** Receives automated push notifications when a batch completes, views verified calcium concentration labels (g Ca/L), and accesses computed dilution guidelines through the mobile application.
-- **ESP32-S3-N16R8 Embedded Node:** Autonomously executes digital signal filtering (Median and Kalman filters), evaluates candidate endpoint criteria through the deterministic seven-state monitoring FSM (with physical drain actuation compile-time disabled via `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` pending hardware/safety gates), updates the on-device screen, and buffers telemetry to on-board storage during network drops.
-
-
-#### **C. Operational Activity Workflow**
-
-The operational execution of a batch processing cycle moves across four primary swimlanes:
-
-1. **Feedstock Loading:** The operator loads prepared eggshells and acetic acid into the reaction vessel and starts the cycle.
-2. **Sensory Acquisition & Local Display:** The ESP32-S3-N16R8 samples the load cell, the SEN0161 pH probe conditioned through an ADS1115 16-bit ADC, and the DS18B20 temperature sensor at 1 to 10 s logging intervals (10 Hz raw load-cell sampling). The raw signals pass through an edge median pre-filter and recursive Kalman filter while continuously updating the **On-Device HMI Screen** with live readings.
-3. **Kinetic Soft-Sensing & State Estimation:** The ESP32-S3-N16R8 calculates cumulative CO₂ mass loss, determines fractional conversion, estimates current calcium concentration (g Ca/L), and fits the kinetic model to project time-to-completion.
-4. **Mass-Balance Correction:** Before fractional conversion is computed, the cumulative mass loss is corrected for evaporation. A blank run charged with vinegar alone establishes an empirical evaporation rate function referenced to measured temperature, and the integral of that rate over the elapsed batch is subtracted from total measured mass loss at each time step, so that the quantity driving the soft sensor is corrected carbon dioxide mass. Formally, the corrected carbon dioxide loss at step k is the total measured loss at k less the integral from zero to k of the evaporation rate evaluated at the temperature actually recorded at each instant. The eggshell inner membrane, being proteinaceous and yielding no carbonate (Zhang et al., 2026), is accounted for in the initial dry tare rather than in the reaction curve.
-5. **State Estimator Specification:** The estimator is a discrete-time linear Kalman filter over a two-element state vector comprising cumulative corrected mass loss and its first derivative, the instantaneous reaction rate (Liu, K. et al., 2024). The state propagates as a constant-velocity model whose transition matrix carries the sample interval in its off-diagonal term, and only mass is observed, so the measurement matrix is the row vector [1, 0]. Measurement noise covariance is initialised from the instrument itself, taken as the static variance of the load cell and HX711 output at the operating load, of the order of 0.04 grams squared, corresponding to a standard deviation of about 0.2 grams and consistent with the 0.5-gram resolution requirement. Process noise covariance is a diagonal matrix with terms of the order of 10⁻⁴ on the mass state and 10⁻⁵ on the rate state, expressing the physical expectation that the reaction rate decays smoothly rather than jumping. Both covariances are re-estimated against titrated endpoints during the commissioning runs rather than fixed permanently at these values (Liu & McAuley, 2024).
-6. **Discontinuity Handling:** Commanded events that change vessel mass instantaneously, such as a dosing addition or the opening of the drain valve, are known to the state machine; on such an event the mass reference is re-based and the estimator re-initialised at the new level with inflated initial covariance, so the step is not read as an impossible reaction rate. Uncommanded impulses are rejected upstream by the median pre-filter, and any residual outlier exceeding a gate of several standard deviations of the predicted measurement is excluded from the update step. Handling discontinuities outside the filter is deliberate, since a filter tuned to absorb genuine step changes would necessarily be too sluggish to track the true kinetic decay.
-7. **Thermal Compensation:** The rate constant used by the kinetic model is corrected for the measured fluid temperature on an Arrhenius basis, the rate constant being the pre-exponential factor multiplied by the exponential of the negative activation energy divided by the product of the gas constant and absolute temperature. The activation energy is treated as a sensitivity input (initialised at 42 kilojoules per mole after Prokudina & Gabisov, 2024), and the pre-exponential factor is fitted from commissioning runs rather than assumed universal across chicken, quail, or duck feedstocks. Above the candidate 45 degrees Celsius ceiling, the firmware raises a thermal warning and transitions to `HOLD_REVIEW`, since aqueous acetic acid volatilisation becomes material at elevated temperature (Hsieh et al., 2025) and the evaporation baseline is no longer valid. The reactor has no heating or cooling actuation, so the designed response to an out-of-range temperature is to warn, widen stated uncertainty, and withhold dispensing rather than to attempt correction.
-8. **Monitoring State Machine & Candidate Endpoint Review:** The audited edge and server algorithm libraries (`EggsFertAlgorithm`, `algorithm_math.py`) evaluate observations through a deterministic seven-state monitoring finite state machine (`BOOT_SAFE`, `IDLE_SAFE`, `MONITORING`, `CANDIDATE_REVIEW`, `HOLD_REVIEW`, `FAULT_LATCHED`, `COMPLETE_RECORDED`). Physical actuation remains compile-time disabled in monitoring mode (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`, all automatic pump, crusher, and drain requests literally `false`) until hardware and safety release gates (`HD01-HD06`, `EV01-EV10`) are independently closed. Entering `CANDIDATE_REVIEW` prompts operator/laboratory verification rather than autonomous valve opening, and `COMPLETE_RECORDED` is an explicit administrative disposition.
-9. **Candidate Safety Interlocks:** Two fail-closed candidate gates protect against unsafe dispensing in addition to the kinetic stopping condition. A candidate pH floor of 5.8 guards against residual unreacted acetic acid, because a fully reacted calcium acetate solution is near neutral (British Pharmacopoeia Commission, 2025, specifying pH 7.2 to 8.2 for a 10% w/v solution); however, ideal buffer arithmetic for the 134.2 g chicken baseline (17.66% excess acid) yields an illustrative pH of roughly 5.51 at complete shell conversion, which neither proves pH 5.8 is reached without excess shell nor justifies lowering the safety floor prior to empirical activity and crop validation. A candidate thermal ceiling of 45 degrees Celsius likewise holds dispensing. Both gates remain historical candidate targets for test design and validation—not installed autonomous actuation defaults—and fail safe by retaining the batch and alerting the operator.
-10. **Telemetry Uplink & Notification:** The final batch record and time-series telemetry are dispatched via HTTPS REST/MQTT to the FastAPI cloud backend, stored in PostgreSQL/TimescaleDB, and pushed as a batch-ready alert to the Mobile Application.
+- **Barangay Agricultural Officer / Site Operator:** Conducts feedstock loading and batch configuration, inspects live sensor telemetry and diagnostic logs directly on the **On-Device HMI Screen**, executes authorized manual calibration or emergency stops, inspects production records on the web/mobile client, and applies printed concentration labels to dispensed containers.
+- **System Administrator / Laboratory Analyst:** Provisions device credentials, audits algorithm replay diagnostics on the implemented React 19 web dashboard, enters triplicate Patton-Reeder EDTA titration reference values, and verifies Bland-Altman accuracy reports.
+- **Community Urban Gardener:** Receives batch-ready notifications and views verified concentration labels (`g Ca/L`) and crop dilution guidelines via the target mobile application or printed bottle-label dosing cards.
+- **ESP32-S3-N16R8 Embedded Node:** Autonomously executes digital signal filtering (Median and linear Kalman `LossFilter`), evaluates candidate endpoint criteria through the deterministic seven-state monitoring FSM (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`), updates the on-device HMI, and buffers telemetry locally during network drops.
 
 
-### **3.1.3 Conceptual Framework (Input-Process-Output Model)**
+**C. Operational Activity Workflow and Governing Mathematical Equations**
+
+The operational execution of a batch processing cycle spans ten stages governed by explicit stoichiometric, mass-balance, kinetic, and filtering equations (with `LossFilter`, the seven-state `Monitor` FSM, and the `21` `calculate()` primitives parity-matched across `Eggs - Server` and `Eggs - IoT`, while `OverTemp` and `streaming_mode = true` remain `Eggs - IoT` firmware extensions pending backend `algorithm.py` parity sync). **Implementation maturity boundary:** in the current Wave-1 codebase, `EggsFertReplay` and `Node 1` firmware execute `BatchRecipe` stoichiometry, the 5-point median pre-filter, `PhWindowCapacity = 512` `phSlopeRing()`, Joseph-form `LossFilter` (`rate_g_h`, `rate_sd_g_h`), the 7-state `Monitor` FSM, `OverTemp = 1024`, `DrainValve` `pH >= 5.20` interlocking, `SdBatchLogger`, and `POST /api/v1/iot/telemetry` persistence. Conversely, `evap()` ($E(t)$ subtraction), `ScalarRLS`, parameterized `arrhenius()`, `calcium_estimate_g = None`, `eta_s = None`, `ControlTasks.cpp` `msg.moving = false` gating, `ControlTasks.cpp:36-40` uncalibrated `1.0F/0.0F` defaults, volatile `sample_seq` / `HMI_B_*` reboot persistence (`OP-FW-01`, `OP-PW-01`), `DS18B20` ATC (`NonBlockingPH4502C.cpp:60-68`), HMI runtime calibration / `requestRecordComplete()` UI (`OP-UI-01`), and `overview.py:113` (`"scientific_algorithm": "not_implemented"`) are **not yet wired into `ReplayEngine::ingest()` or `ControlTasks.cpp`** and close during **Phase 2 software integration (`EV03–EV07`)**:
+
+1. **Feedstock Loading and Membrane/Dry-Tare Preparation:** To eliminate unmeasured proteinaceous membrane mass (Zhang et al., 2026) and moisture bias, collected chicken eggshells are washed/sanitized via the boiling-water plus air-dry primary protocol, stripped of inner membrane (or adjusted using an empirically assayed dry membrane tare fraction under `EV02`), oven-dried, crushed, and weighed as dry `shell_g` (`134.2 g` baseline) alongside `4.0 L` of `4.5% w/v` cane vinegar (`45.0 g/L` HAc, assayed per lot under `EV01`, manually poured in v1 with manual initial mixing at `t = 0` for `Sample_0` capture followed by quiescent logging until `EV03`). On the conventional molar-mass basis (`CaCO3 = 100.086`, `CH3COOH = 60.052`, `Ca = 40.078`, `CO2 = 44.009 g/mol`), the balanced stoichiometry and limiting-reagent upper bounds are:
+
+   $$\mathrm{CaCO_3(s) + 2\,CH_3COOH(aq) \longrightarrow Ca(CH_3COO)_2(aq) + H_2O(l) + CO_2(g)} \qquad (1a)$$
+
+   $$n_{B,0} = \frac{m_s f}{M_{\mathrm{CaCO_3}}}, \quad n_{A,0} = \frac{c_a V_a}{M_{\mathrm{CH_3COOH}}}, \quad \xi_{\max} = \min\!\left(n_{B,0},\,\frac{n_{A,0}}{2}\right), \quad m_{\mathrm{Ca},\max} = M_{\mathrm{Ca}}\,\xi_{\max}, \quad m_{\mathrm{CO_2},\max} = M_{\mathrm{CO_2}}\,\xi_{\max} \qquad (1b)$$
+
+   where $m_s$ ($\mathrm{g}$) is dry eggshell mass (`shell_g`), $f \in [0, 1]$ (dimensionless) is the dry $\mathrm{CaCO_3}$ mass fraction (`fraction`), $c_a$ ($\mathrm{g/L}$) is the acetic acid mass concentration (`acid_g_l`, $45.0\;\mathrm{g/L}$ nominal), $V_a$ ($\mathrm{L}$) is the working vinegar volume (`volume_l`, $4.0\;\mathrm{L}$), $M_{\mathrm{CaCO_3}} = 100.086\;\mathrm{g/mol}$, $M_{\mathrm{CH_3COOH}} = 60.052\;\mathrm{g/mol}$, $M_{\mathrm{Ca}} = 40.078\;\mathrm{g/mol}$, and $M_{\mathrm{CO_2}} = 44.009\;\mathrm{g/mol}$ are the respective molar masses matching `EggsFertCalculations.h:87-98`, $n_{B,0}, n_{A,0}, \xi_{\max}$ ($\mathrm{mol}$) are initial carbonate moles, initial acetic acid moles, and limiting reaction extent, and $m_{\mathrm{Ca},\max}, m_{\mathrm{CO_2},\max}$ ($\mathrm{g}$) are the stoichiometric upper bounds on dissolved calcium and evolved $\mathrm{CO_2}$. For the `134.2 g` (`f = 0.95`) baseline in `4.0 L` of `45.0 g/L` acid ($c_a V_a / M_{\mathrm{CH_3COOH}} = (45.0 \times 4.0)/60.052$), $n_{B,0} = 1.27380\;\mathrm{mol}$ and $n_{A,0} = 2.99740\;\mathrm{mol}$ (`17.66%` stoichiometric acid excess, leaving `27.01 g` or `15.01%` unreacted acetic acid), giving an ideal limiting bound of $51.0515\;\mathrm{g\ Ca}$ ($12.76\;\mathrm{g/L}$) and $56.0589\;\mathrm{g\ CO_2}$ (an average evolution rate of `~1.93–2.34 g/h` across a `24–29 h` batch).
+
+2. **Sensory Acquisition & Local Display:** On governing DualNode `Node 1`, deterministic `100 Hz` (`10 ms`) safety/sensor/UART polling reads the HX711 (`10 Hz` DRDY, seven-sample driver median), pH probe, and DS18B20 temperature probe, publishing live HMI telemetry at `0.5 Hz` (`2 s`) while decoupling persistent batch logging to `60 s` (`LogRecordPeriodUs = 60000000LL`). Valid samples require `moving == false` and elapsed time past the settling window (`settling_s = 60 s` default, `5 s` target post-`EV03`; noting Wave-1 `ControlTasks.cpp` leaves `msg.moving = false` and `1.0F/0.0F` defaults until Phase 2 calibration/motor gating is wired) before entering the five-point median pre-filter and updating the **On-Device HMI Screen**.
+
+3. **Mass-Balance Correction and Carbon Inventory:** Measured apparent cumulative mass loss $L(t) = m_{\mathrm{read}}(0) - m_{\mathrm{read}}(t)$ combines net $\mathrm{CO_2}$ escape $G(t)$ with evaporation $E(t)$, entrained aerosol $A(t)$, nongaseous outputs $O(t)$, inputs $I(t)$, and sensor/creep drift $D(t)$:
+
+   $$G(t) = L(t) - E(t) - A(t) - O(t) + I(t) - D(t) \qquad (2a)$$
+
+   Because aqueous dissolved inorganic carbon ($\Delta n_{\mathrm{DIC}}$), headspace $\mathrm{CO_2}$ ($\Delta n_{\mathrm{CO_2,head}}$), and retained bubbles ($\Delta n_{\mathrm{bubbles}}$) lag net gas escape (governed at dilute equilibrium by Henry's law $c_{\mathrm{CO_2}}^* = H_{\mathrm{cp}}(T)\,p_{\mathrm{CO_2}}$), total reacted carbonate relates to net escaped gas as:
+
+   $$n_{\mathrm{carb,reacted}}(t) = n_{\mathrm{CO_2,escaped}}(t) + \Delta n_{\mathrm{DIC}}(t) + \Delta n_{\mathrm{CO_2,head}}(t) + \Delta n_{\mathrm{bubbles}}(t) \qquad (2b)$$
+
+   A blank run charged with vinegar alone under matched conditions establishes an empirical evaporation baseline $E(t) = \int_0^t r_{\mathrm{evap}}(\tau)\,d\tau$, modeled as an illustrative vapor-pressure driving force:
+
+   $$r_{\mathrm{evap}}(t) = 1000\,A_s\,h\,\Big[f_{\mathrm{sol}}\,e_s\big(T_{\mathrm{liq}}(t)\big) - \mathrm{RH}\,e_s\big(T_{\mathrm{amb}}(t)\big)\Big], \quad e_s(T) = 0.61078\,\exp\!\left(\frac{17.27\,T}{T + 237.3}\right)\;\mathrm{kPa} \qquad (3)$$
+
+   where $r_{\mathrm{evap}}(t)$ is the evaporation rate ($\mathrm{g/h}$), $A_s$ ($\mathrm{m^2}$) is the exposed liquid cross-sectional surface area, $h$ ($\mathrm{kg\,m^{-2}\,h^{-1}\,kPa^{-1}}$, implemented as `h_kg_m2_h_kpa` in `EggsFertCalculations`) is the empirical mass-transfer coefficient paired with the leading $1000\;\mathrm{g/kg}$ conversion factor to yield $\mathrm{g/h}$ (equivalently, when $h$ is expressed per second as $h_s$ in $\mathrm{g\,m^{-2}\,s^{-1}\,kPa^{-1}}$, $h = 3.6\,h_s$ and $1000\,h = 3600\,h_s$, yielding $r_{\mathrm{evap}} = 3600\,A_s\,h_s\,[\dots]\;\mathrm{g/h}$), $f_{\mathrm{sol}}$ (dimensionless) is the solute/acetic-acid vapor-pressure lowering factor, $\mathrm{RH} \in [0, 1]$ (dimensionless) is ambient relative humidity, and $e_s(T)$ ($\mathrm{kPa}$) is the Tetens saturation vapor pressure evaluated at liquid temperature $T_{\mathrm{liq}}$ and ambient temperature $T_{\mathrm{amb}}$ ($^\circ\mathrm{C}$). In Wave-1 firmware, `evap()` is implemented only as a standalone calculation primitive (`EggsFertCalculations.h`) and is not yet wired into `ReplayEngine::ingest()`; until Phase 2 integration (`EV03–EV07`) and `EV05` nuisance bounds close, `calcium_estimate_g` remains `None` / unavailable rather than emitting an unverified point estimate.
+
+4. **Stoichiometric Calcium & Concentration Conversion:** Under Phase 2 wiring with bounded nuisance terms (`EV05`) and known final liquid volume $V_{\mathrm{final}}$, corrected gas evolution yields estimated dissolved calcium and concentration:
+
+   $$m_{\mathrm{Ca}}(t) = \frac{M_{\mathrm{Ca}}}{M_{\mathrm{CO_2}}}\,G(t) = 0.910677\,G(t), \qquad C_{\mathrm{Ca}}(t) = \frac{m_{\mathrm{Ca}}(t)}{V_{\mathrm{final}}} \qquad (4)$$
+
+5. **Conditional Depleted-Slab Kinetics & Thermal Sensitivity:** For candidate completion-time modeling (`depletedTime` and `arrhenius` standalone primitives in `EggsFertAlgorithm.h`), conversion $X \in [0, 1]$ under first-order acid depletion ($\beta = 2 n_{B,0}/n_{A,0}$, $\beta X < 1$) and surface/diffusive resistances ($a_s > 0, b_s \ge 0$) follows:
+
+   $$t(X) = \int_0^X \frac{a_s + 2 b_s u}{1 - \beta u}\,du = -\left(\frac{a_s}{\beta} + \frac{2 b_s}{\beta^2}\right)\ln(1 - \beta X) - \frac{2 b_s X}{\beta}, \qquad A(T) = \exp\!\left[-\frac{E_a}{R}\left(\frac{1}{T} - \frac{1}{T_r}\right)\right] \qquad (5)$$
+
+   where $t(X)$ ($\mathrm{s}$) is predicted elapsed reaction time, $X \in [0, 1]$ (dimensionless) is fractional conversion, $\beta = 2 n_{B,0}/n_{A,0}$ (dimensionless, $\beta X < 1$) is the carbonate-to-acid equivalence ratio, $a_s > 0$ ($\mathrm{s}$) and $b_s \ge 0$ ($\mathrm{s}$) are the surface-reaction and slab-diffusion time-scale resistance constants (`a_s`, `b_s` in `EggsFertCalculations.h:101`), $A(T)$ (dimensionless) is the Arrhenius thermal acceleration factor, $T$ ($\mathrm{K}$) is liquid absolute temperature, $T_r = 298.15\;\mathrm{K}$ ($25\;^\circ\mathrm{C}$) is the reference absolute temperature (`reference_k`), $R = 8.31446\;\mathrm{J/(mol\cdot K)}$ is the universal gas constant, and $E_a$ ($\mathrm{J/mol}$) is an explicitly parameterized activation energy in `arrhenius()` (C++ `EggsFertAlgorithm.h` does not hardcode `42 kJ/mol`, whereas the server calculation example sets `24,500 J/mol` = `24.5 kJ/mol` and research sensitivity modeling also examines `42 kJ/mol`; carbonate-ore organic-acid leaching kinetics are documented by Raiymbekov et al., 2024 as a literature analog reporting $14.69$–$35.78\;\mathrm{kJ/mol}$ in formic/citric acid systems, while `arrhenius()` and `depletedTime()` remain unwired standalone tools until Phase 2 `EV06` eggshell-vinegar calibration). Above the `45.0 °C` ceiling (`max_temperature_c = 45.0`), aqueous acetic acid volatilization becomes material (Hsieh et al., 2026) and the `Eggs - IoT` firmware immediately sets `Reason::OverTemp = 1024`, forces an invalid sample flag, and latches `HOLD_REVIEW` across acknowledgments until temperature drops below `45.0 °C` (note: `OverTemp` [`max_temperature_c = 45.0 °C`] is currently an `Eggs - IoT` firmware extension pending backend `algorithm.py` parity sync).
+
+6. **Linear Kalman State Estimator (`LossFilter`):** Apparent net mass loss $x_1 = L$ (g) and instantaneous mass-loss rate $x_2 = \dot{L}$ (g/s) are estimated live in Wave-1 `ReplayEngine::ingest()` by a discrete-time constant-velocity Kalman filter using actual monotonic step intervals $\Delta t_k$ (Liu et al., 2024; Liu & McAuley, 2025), continuous white-noise acceleration (CWNA) process noise $q = 10^{-6}\;\mathrm{g^2/s^3}$, measurement variance $R$ (initialized at $0.04\;\mathrm{g^2}$ in `defaultLiveConfig()` and re-estimated during `EV03`), and the Joseph-form covariance update to preserve positive semidefiniteness:
+
+   $$x_k^- = F_k x_{k-1}^+, \quad F_k = \begin{bmatrix}1 & \Delta t_k \\ 0 & 1\end{bmatrix}, \quad H = \begin{bmatrix}1 & 0\end{bmatrix}, \quad Q(\Delta t_k) = q\begin{bmatrix}\Delta t_k^3/3 & \Delta t_k^2/2 \\ \Delta t_k^2/2 & \Delta t_k\end{bmatrix} \qquad (6a)$$
+
+   $$P_k^- = F_k P_{k-1}^+ F_k^T + Q(\Delta t_k), \quad S_k = H P_k^- H^T + R, \quad K_k = \frac{P_k^- H^T}{S_k}, \quad P_k^+ = (I - K_k H) P_k^- (I - K_k H)^T + K_k R K_k^T \qquad (6b)$$
+
+   With shipped `defaultLiveConfig()` (`R = 0.04 g^2`, `q = 1e-6 g^2/s^3`), steady-state `LossFilter` `rate_sd_g_h` converges to `17.19 g/h` (`dt = 2 s`) or `21.85 g/h` (`dt = 60 s`), while the shipped `rate_limit_g_h = 30.0 g/h` exceeds both the uncertainty floor and the `~1.93–2.34 g/h` batch average rate; `q` and `rate_limit_g_h < 2 g/h` therefore require commissioning retuning under `EV03`/`EV06` before the gravimetric rate criterion becomes discriminating.
+
+7. **Scalar RLS Parameter Fitting & Conditional ETA (`ScalarRLS`):** For hypothetical slab-diffusion scaling $y_k = \Phi_g(X_k) = X_k^2 = \phi_k \theta$ ($\phi_k = t_k$ in $\mathrm{s}$, $\theta = 1/\tau$ in $\mathrm{s^{-1}}$) with forgetting factor $\lambda \in (0,1]$, parameter and covariance updates follow:
+
+   $$\theta_k = \frac{\lambda \theta_{k-1} + P_{k-1}\,\phi_k\,y_k}{\lambda + \phi_k^2 P_{k-1}}, \quad P_k = \frac{P_{k-1}}{\lambda + \phi_k^2 P_{k-1}}, \quad \mathrm{ETA} = \frac{\Phi_g(X_{\mathrm{target}}) - \Phi_g(X_{\mathrm{now}})}{\theta_k\,A(T_{\mathrm{now}})} \qquad (7)$$
+
+   where $\Phi_g(X)$ (dimensionless; $\Phi_g(X) = X^2$ for slab diffusion) denotes the dimensionless geometric conversion function—distinct from $G(t)$ ($\mathrm{g}$) in Equations (2a) and (4), which strictly denotes cumulative evolved $\mathrm{CO_2}$ mass—so $\mathrm{ETA}$ evaluates dimensionally in seconds ($\mathrm{s}$). In Wave-1 `EggsFertAlgorithm`, `ScalarRLS` exists only as a standalone primitive and is not yet wired into `ReplayEngine::ingest()`; `eta_s` stays `None` / unavailable and `overview.py:113` reports `"scientific_algorithm": "not_implemented"` until Phase 2 (`EV06`/`EV08`) wiring and empirical identification.
+
+8. **Discontinuity Handling:** Commanded mass changes (`transfer_in_g`, `transfer_out_g`) or physical disturbances (`moving == true`) clear the median window, trigger `settling_s`, and route the FSM to `HOLD_REVIEW` rather than allowing step changes to corrupt rate estimates.
+
+9. **Monitoring State Machine, Candidate Safety Gates, and Conservative Dilution:** `LossFilter`, the seven-state monitoring `Monitor` FSM (`BOOT_SAFE`, `IDLE_SAFE`, `MONITORING`, `CANDIDATE_REVIEW`, `HOLD_REVIEW`, `FAULT_LATCHED`, `COMPLETE_RECORDED`), and the `21` `calculate()` primitives are parity-matched across `EggsFertAlgorithm` (`Eggs - IoT`) and `Eggs - Server` (`algorithm.py` / `algorithm_math.py`), enforcing `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` and startup `configure(defaultLiveConfig(), defaultModeARecipe())` in firmware—whereas **`OverTemp` (`max_temperature_c = 45.0 °C`, `Reason::OverTemp = 1024`) and `streaming_mode = true` (`PhWindowCapacity = 512`) are currently `Eggs - IoT` firmware extensions pending backend `algorithm.py` parity sync** (where `Eggs - Server` `AlgorithmConfig`, `replay()`, and `DeviceReplay` omit `max_temperature_c`/`OverTemp`/`streaming_mode` and cap `samples` at `max_length = 500`). Two fail-closed safety gates govern discharge readiness: the `Eggs - IoT` `T < 45.0 °C` thermal interlock (`Reason::OverTemp = 1024`) and the updated `DrainValve` release floor of **`pH >= 5.20` paired with the `CANDIDATE_REVIEW || COMPLETE_RECORDED` dwell gate**. Whereas pure calcium acetate is near neutral (`pH 7.2–8.2` at `10% w/v`, British Pharmacopoeia Commission, 2025), ideal Henderson-Hasselbalch buffer arithmetic (`pKa = 4.756`) for the `134.2 g` (`17.66%` excess acid) baseline predicts **`pH_eq = 5.509`** (`~5.51`) at complete shell conversion; applying a Davies ionic-strength activity correction at **`I ~ 0.955 M`** shifts **`pH_eq` to `~5.40`**, narrowing the theoretical safety margin above the `pH >= 5.20` floor from `0.31 pH` to **`~0.20 pH`**. Updating the firmware `DrainValve` floor from `5.80` to `5.20` (paired with `CANDIDATE_REVIEW || COMPLETE_RECORDED` dwell stability) resolves the equilibrium deadlock while keeping `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` strictly locked until `HD01` (`ADS1115` + precision `2:1` divider eliminates `±0.31 pH` native ADC jitter once I2C pins/driver are added to `node1_pins.h` and `Node1_Controller`), `DS18B20` ATC, `OP-UI-01`, `OP-FW-01`, `OP-PW-01`, and empirical `EV04`/`EV07`/Objective 7 foliar phytotoxicity validation confirm safe finished broth pH and dilution bounds. Ready-to-use foliar dosing uses the conservative quantized floor formula (`dilution`) with a `15%` stock safety factor ($C_{\mathrm{stock,upper}} = 1.15\,\hat{C}_{\mathrm{Ca}}$):
+
+   $$V_{\mathrm{dose}} = \left\lfloor \frac{V_{\mathrm{final}}\,(C_{\mathrm{target}} - C_{\mathrm{water}})}{\Delta V_{\mathrm{res}}\,(C_{\mathrm{stock,upper}} - C_{\mathrm{water}})} \right\rfloor \Delta V_{\mathrm{res}}, \qquad V_{\mathrm{water}} = V_{\mathrm{final}} - V_{\mathrm{dose}} \qquad (8)$$
+
+   where $V_{\mathrm{dose}}$ and $V_{\mathrm{water}}$ ($\mathrm{mL}$, matching $V_{\mathrm{final}}$) are the quantized WCA stock and diluent water volumes, $V_{\mathrm{final}}$ ($\mathrm{mL}$, `final_ml` in `EggsFertCalculations.h:127`) is the target ready-to-use spray volume, $\Delta V_{\mathrm{res}}$ ($\mathrm{mL}$, `resolution_ml`) is the volumetric dispenser step resolution, $C_{\mathrm{stock,upper}} = 1.15\,\hat{C}_{\mathrm{Ca}}$ ($\mathrm{g\;Ca/L}$) is the conservative upper-bound stock concentration, $C_{\mathrm{target}}$ ($\mathrm{g\;Ca/L}$, `ceiling`) is the target crop foliar concentration ceiling, and $C_{\mathrm{water}}$ ($\mathrm{g\;Ca/L}$, `water_upper`, $0 \le C_{\mathrm{water}} < C_{\mathrm{target}} < C_{\mathrm{stock,upper}}$) is the background diluent water calcium concentration. Explicit statistical caveat: under Gaussian concentration errors at the upper `MAPE <= 10%` ceiling ($\sigma \approx 12.53\%$, $95\%\;\mathrm{LoA} \approx \pm 24.6\%$), a static $1.15\,\hat{C}_{\mathrm{Ca}}$ safety factor leaves approximately `11.6%` one-sided probability that true $[\mathrm{Ca}]$ exceeds $C_{\mathrm{stock,upper}}$; accordingly, Objective 4 enforces a pre-specified 95% Bland-Altman LoA acceptability bound of `±15%` (`±1.91 g Ca/L` at `12.76 g Ca/L` nominal), and any exceedance—alongside empirical `EV01`/`EV04` titration bias and dispersion—triggers mandatory `EV06` variance retuning and foliar safety-factor widening (`> 1.15x` via a run-specific $k\sigma$ multiplier) prior to Objective 7.
+
+10. **Telemetry Uplink & Notification:** Synchronized `60 s` batch telemetry records are uploaded over verified-TLS HTTPS REST (`POST /api/v1/iot/telemetry`) to the FastAPI backend, committed transactionally to PostgreSQL (`device_telemetry_records`) before `"durable": true` acknowledgment (`MSG_LOG_ACK`), reviewed on the React web dashboard, and routed to community notifications / printed bottle labels.
 
 
-The system follows an Input-Process-Output (IPO) model integrated with an autonomous continuous feedback loop.
+**3.1.3 Conceptual Framework (Input-Process-Output Model)**
 
-**Table 3.1.1**. Conceptual Framework Element Breakdown
+
+The system follows an Input-Process-Output (IPO) model integrated with an autonomous continuous feedback loop, as summarized in Table 3.1.1 and governed by the formal hardware (`HD01–HD05`, with `HD06` legacy-SingleNode-only / N/A on DualNode), experimental evidence (`EV01–EV09`, plus archival `EV10`), and operational commissioning (`OP-UI-01`, `OP-FW-01`, `OP-PW-01`) release gates defined in Table 3.1.2.
+
+**Table 3.1.1.** Conceptual Framework Element Breakdown
 
 | **Framework Stage** | **Component** | **Description / Technical Details** |
 | --- | --- | --- |
-| **Input** | **Knowledge Requirements** | Embedded C++ systems programming, FreeRTOS task scheduling, reaction kinetics, Kalman filtering, REST/MQTT API architecture, relational database modeling, and mobile application development. |
-|  | **Software Requirements** | VS Code, ESP-IDF/Arduino IDE, Embedded GUI Library (LVGL), Python runtime, FastAPI framework, PostgreSQL with TimescaleDB, and React Native (Expo). |
-|  | **Hardware & Physical Inputs** | ESP32-S3-N16R8 controller, **Integrated TFT/LCD Display Screen (5.0-inch 800×480)**, 5 kg Load Cell with HX711 ADC, SEN0161 pH probe, DS18B20 temperature probe, MicroSD module, 12 V DC worm gear motor with L298N driver, 12 V peristaltic pump, 12 V solenoid valve, relay module, waste eggshells (CaCO₃), and acetic acid (CH₃COOH, 4.5% w/v). |
-| **Process** | **System Planning** | Hardware component selection, sensor bench testing, load cell gravimetric calibration, and feedstock material preparation. |
-|  | **Analysis & Design** | Formulation of Use Case, Activity, and Sequence diagrams, domain modeling, kinetic algorithm formulation, and UI/UX wireframing for the mobile app and on-device screen. |
-|  | **System Building** | Microcontroller C++ firmware programming, edge DSP/Kalman filter implementation, on-device display GUI driver integration, FastAPI backend services, database schema setup, and React Native mobile app development. |
-|  | **Testing & Validation** | Sensor calibration, 30-batch EDTA complexometric titration validation, batch-to-batch variance benchmarking, and replicated greenhouse pot trials. |
-| **Output** | **System Deliverables** | • Automated Tabletop Eggsfert Smart Reactor with **Integrated On-Device HMI Screen**. • Cross-Platform **React Native Mobile Application**. • Validated Open Reaction-Curve Dataset and Technical Documentation. |
-| **Feedback** | **System Refinement Loop** | Dynamic signal refinement via the edge Kalman filter, calibration curve adjustments against laboratory titration benchmarks, and mobile interface enhancements from community field testing. |
+| **Input** | **Knowledge Requirements** | Embedded C++17 systems programming, FreeRTOS task scheduling, reaction stoichiometry/kinetics, linear Kalman filtering (`LossFilter`), HTTPS REST / target MQTTS architecture, PostgreSQL schema modeling, React 19 web dashboards, and React Native mobile development. |
+|  | **Software Requirements** | VS Code, Arduino CLI/IDE + ESP32 core, LVGL 8.x, Python 3.12+, FastAPI, PostgreSQL 17 (with planned TimescaleDB extension), React 19 + Vite (implemented web dashboard), and React Native `0.88.1` / `Expo ^58.0.26` (`Eggs - App` `StyleSheet` scaffold awaiting Phase 2 REST sync). |
+|  | **Hardware & Physical Inputs** | ESP32-S3-N16R8 controller (`16 MB Flash / 8 MB PSRAM`), **governing DualNode build (`A1 = ₱12,246.00`)** (`Node 1` `PH-4502C` + `HD01` `ADS1115` with `2:1` divider [I2C `SDA/SCL` pins and driver pending in `node1_pins.h`], `DS18B20` ATC pending, `PwmAgitator`, synchronized `PwmCrusher`/`RelayCrusher`, `EstopInput` `GPIO 8`, `4096`-record FSPI MicroSD FIFO, manual bypass ball valve + `Node 2` `4.0-inch 480x320 ST7796S` + `NimBLE` GATT relay) alongside **legacy 5.0-inch 800x480 Sunton SingleNode reference (`A1 = ₱9,746.00`)** (`SEN0161` + planned `HD01` `ADS1115` + `HD06` `PCF8574` + `GPIO 18/38` trace cuts + `L298N`), 5 kg load cell + HX711, DS18B20, 12 V peristaltic pump (`15 s` manual bench-jog cap; `4.0 L` manual pour in v1), 12 V NC solenoid valve + 80-mesh filter, waste eggshells (CaCO₃), and cane vinegar (4.5% w/v CH₃COOH). |
+| **Process** | **System Planning** | Hardware topology reconciliation, sensor bench calibration (`EV03`/`EV04`), gravimetric baseline setup, and feedstock/vinegar lot assay (`EV01`/`EV02`). |
+|  | **Analysis & Design** | Formulation of DFD, Flowchart, ERD, Network, and Hierarchy diagrams, domain modeling, numbered soft-sensor equations (Eqs. 1–8), RCBD pot-trial protocol, and UI/UX wireframing. |
+|  | **System Building** | DualNode/SingleNode C++17 firmware, binary64 `EggsFertAlgorithm` port, Phase 2 `evap()`/`ScalarRLS` wiring, LVGL On-Device HMI, FastAPI + PostgreSQL backend, React 19 web commissioning dashboard, and `Eggs - App` React Native `StyleSheet` sync/alignment. |
+|  | **Testing & Validation** | Bench sensor calibration, 30-batch triplicate Patton-Reeder EDTA titration validation (`EV07`), `n = 5` split-lot manual-versus-automated comparison, 50-pot RCBD tomato trial (Obj 7), and ISO/IEC 25010 / UAT evaluation. |
+| **Output** | **System Deliverables** | Single-unit Eggsfert Smart Reactor (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` monitoring mode until `HD01-HD05`/active `EV01-EV09` [`EV10` archival-only]/`OP-UI-01`/`OP-FW-01`/`OP-PW-01` close), implemented FastAPI + React 19 web dashboard, `Eggs - App` React Native `StyleSheet` scaffold (awaiting Phase 2 REST sync) + printed bottle-label dosing cards, and CC BY 4.0 Open Reaction-Curve & Titration Dataset. |
+| **Feedback** | **System Refinement Loop** | Kalman noise/covariance tuning (`R`, `q`, and `rate_limit_g_h < 2 g/h`) from commissioning runs, blank evaporation calibration updates, and client usability refinements from field UAT. |
+
+**Table 3.1.2.** Hardware, Experimental Evidence, and Operational Commissioning Release Gates (`HD01–HD06`, Active `EV01–EV09` [`EV10` Archival-Only], and `OP-UI-01` / `OP-FW-01` / `OP-PW-01`)
+
+| **Gate ID** | **Engineering / Evidence Scope & Disposition** |
+| --- | --- |
+| **`HD01`** | Integrated pin conflicts, PCB/BOM sign-off, and precision `2:1` resistor voltage divider (`0–2.50 V <= 3.6 V`) + `ADS1115` 16-bit I2C pH acquisition (`node1_pins.h:15-41` currently declares zero I2C `SDA/SCL` pins and `Node1_Controller` lacks an `ADS1115` driver; active bench reads `PH-4502C` via native `GPIO 7` `10k/15k` divider, so wiring/driver implementation closes `HD01` prior to barangay deployment). |
+| **`HD02`** | Gross/dynamic load capacity and calibrated `0–5 kg` multi-point operating range (bench check verified only `300.8 g`; full `0–5 kg` span required before deployment). |
+| **`HD03`** | Gas/foam/venting, headspace freeboard (`5.0 L` vessel, `4.0 L` working charge, `20%` freeboard), and receiving-vessel containment procedure. |
+| **`HD04`** | Crusher motor-current stall protection, flow/drain valve position feedback, and independent hardware shutdown (no stall sensor installed in v1). |
+| **`HD05`** | Separately powered relay/expander fault behavior, power-sequencing, and physical latching NC `EstopInput` (`GPIO 8`, `NODE1_ESTOP_HARDWARE_INSTALLED = 0`). |
+| **`HD06`** | Concurrent wiring for pH/temp/mass with display/network; maps to the `PCF8574` I2C relay expander + mandatory PCB trace cuts (`GPIO 18`/`38`) on **legacy SingleNode only** (**N/A on governing DualNode**, where `node1_pins.h` and `node2_pins.h` have zero pin collisions). |
+| **`EV01`** | Reagent total acidity, composition, density, and lot characterization (`4.5% w/v` Philippine cane vinegar by NaOH titration). |
+| **`EV02`** | Feedstock dry carbonate fraction, membrane tare, and acid-consuming impurities (lot/species-specific assay vs. `95% CaCO3` chicken baseline). |
+| **`EV03`** | Load-cell gain, noise, thermal drift, `30 h` (`>90 h` duck) viscoelastic creep, `moving` flag wiring (`PwmAgitator`/quiescent SOP characterization), and `LossFilter` `q`/`rate_limit_g_h` commissioning into `< 2 g/h`. |
+| **`EV04`** | pH probe two-point buffer calibration, `ADS1115` + `2:1` divider front-end gain, `DS18B20` Automatic Temperature Compensation (`(T + 273.15) / 298.15` slope correction, currently unimplemented in `NonBlockingPH4502C.cpp:60-68`), fouling, and blank-run evaporation (`r_evap`) calibration (plus $k\sigma$ dilution safety check). |
+| **`EV05`** | Evaporation (`evap()`), aerosol loss, Henry's-law aqueous `CO2` retention, and final-volume nuisance bounds (gating `calcium_estimate_g` live availability). |
+| **`EV06`** | Reactor geometry, wetting, agitation, kinetic identification (`arrhenius()`, `ScalarRLS`, `eta_s` wiring), and `LossFilter` endpoint verification. |
+| **`EV07`** | Laboratory Patton-Reeder (`CAS 3737-95-9`, `pH >= 12`) EDTA titration matrix recovery, blanks/spikes, and `<= 10% MAPE` Bland-Altman validation across `30` paired batches. |
+| **`EV08`** | Crop formulation, application route, pH/EC/contaminant safety, and replicated Objective 7 agronomic tomato pot-trial validation testing `>= 60%` *ex-ante* VR against the **tiered Objective-7 deployment gate** (`>= 54.8%` realistic staffing + dehydrator; `>= 58.0%` [`57.95%` exact] Full Simultaneous Operational Stack; `48.6%` only if Objective 5 proves `<= 1.5 h/batch` dry-season labor). |
+| **`EV09`** | Supplementary clean quail (*Coturnix japonica*), clean unsalted duck (*Anas platyrhynchos* / *Cairina moschata*), or salted/*balut* feedstock exclusion/validation (excluded from enabled profiles until separately validated). |
+| **`EV10`** | Archival provenance gate in the server research roadmap for unverified upstream extracts and historical simulation claims (not listed in firmware `BlinkAlgorithmAdapter.h:9-10`, which gates physical actuation on `HD01–HD06` and `EV01–EV09`; pot-trial scope is governed by `EV08`). |
+| **`OP-UI-01`** | Pre-deployment HMI & IPC commissioning gate: wire runtime `4.01/7.00` pH calibration, load-cell span calibration, `85–105%` Nernst slope screen, and `BlinkAlgorithmAdapter::requestRecordComplete()` operator command (`EggsFertIpc.h:32-41`, `GatewayTasks.cpp:65-125`, `ui_manual.cpp`, `ui_diagnostics.cpp`) replacing Wave-1 `1.0F`/`0.0F` defaults. |
+| **`OP-FW-01`** | Pre-deployment non-volatile sequence & batch-ID persistence gate: eliminate BOTH `ControlTasks.cpp:469, 508, 541` volatile `sample_seq = 0UL` reboot resets AND `GatewayTasks.cpp:113-124` volatile `HMI_B_<millis/1000>_<ui_batch_nonce>` `batch_id` regeneration, preventing `uq_device_telemetry_seq` `HTTP 409` collisions that permanently stall `CloudSync.cpp:244-246` head-of-line SD acknowledgment. |
+| **`OP-PW-01`** | Pre-deployment power & clock recovery gate: persist active batch/UPS recovery state across `BOOT_SAFE -> IDLE_SAFE` (`batch_id = UNSET`) outages exceeding `~2–4 h` practical `500 VA` UPS hold-up and forward `SNTP` clock status (`CloudSync::isTimeSynced()`) / `bad clock` escalation between `Node 2` and `Node 1`. |
 
 
-### **3.1.4 Research Locale and Study Setting**
+**3.1.4 Research Locale and Study Setting**
 
 This study distinguishes between two settings that are frequently conflated in barangay-scale deployment research: the site at which the prototype is installed and validated, and the community for whose benefit the output is produced. The first is deliberately singular; the second is plural. Stating them separately is what allows the validation data to remain attributable to the measurement system rather than to the setting in which it happens to run.
 
-Deployment and validation site. Barangay 173 (Bagumbong area), Zone 15, District 1, Caloocan City was selected as the intended deployment and validation site for the Eggsfert prototype. The barangay has provided approval/support for the future installation and testing of the prototype after the proposal defense. The telemetry, thirty paired validation batches, and comparative manual-versus-automated runs will originate from this prototype once it is constructed and deployed at the approved site.
+Deployment and validation site. Barangay 173 (Bagumbong area), Zone 15, District 1, Caloocan City was selected as the intended deployment and validation site for the Eggsfert prototype. During exploratory stakeholder coordination, the barangay leadership extended verbal receptiveness and support for future prototype installation and testing after the proposal defense, conditional on formal written barangay council endorsement. The telemetry, thirty paired validation batches, and comparative manual-versus-automated runs will originate from this prototype once written endorsement, hardware commissioning (`HD01-HD05`, with `HD06` legacy-SingleNode-only / N/A on DualNode), operational gates (`OP-UI-01`, `OP-FW-01`, `OP-PW-01`, and `DS18B20` ATC), and safety sign-off are completed and the unit is deployed at the approved site.
 
-Basis of site selection. Barangay 173 was selected on three criteria. First, it hosts an operating community garden verified by site visit and interview with Kagawad, Hon. Vergilio L. Magno on September 15, 2026; this supplies the gardener user group on which Objectives 6 and 7 depend. Second, the barangay council has expressed institutional receptiveness to student-led instrumentation projects. Third, the barangay maintains its own digital administrative presence, indicating an operating environment already accustomed to networked administrative tools. Under Republic Act No. 9003, every barangay is additionally required to constitute a Barangay Ecological Solid Waste Management Committee under Section 11 and to be served by a materials recovery facility under Section 32; on-site verification of these facilities in Barangay 173 forms part of the data-collection activity described in Section 3.2.
+Basis of site selection. Barangay 173 was selected on three criteria. First, it hosts an operating community garden verified during pre-proposal site reconnaissance and stakeholder coordination with Kagawad Hon. Vergilio L. Magno (conducted on September 15, 2026); this supplies the gardener user group on which Objectives 6 and 7 depend. Second, the barangay council has expressed verbal institutional receptiveness to student-led instrumentation projects. Third, the barangay maintains its own digital administrative presence, indicating an operating environment already accustomed to networked administrative tools. Under Republic Act No. 9003 (2001), every barangay is additionally required to constitute a Barangay Ecological Solid Waste Management Committee under Section 11 and to be served by a materials recovery facility under Section 32; on-site verification of these facilities in Barangay 173 forms part of the post-endorsement data-collection activity described in Section 3.2.
 
-Beneficiary and replication scope. The beneficiaries are not confined to the deployment barangay. The mobile application, the dilution guidance and the published reaction-curve dataset are addressed to agricultural officers and community gardeners across North Caloocan. Barangay 176-A, Bagong Silang, is characterised in the accompanying Market Feasibility and Financial Feasibility studies as the replication site for any subsequent scale-up, on the strength of its documented solid-waste infrastructure: three materials recovery facilities and ninety-eight trained waste workers established across Barangays 176-A to 176-F under WWF Philippines Project COPE in January 2026. Barangay 176-A is a subject of economic analysis in those studies and is not a site of data collection in this one.
+Beneficiary and replication scope. The beneficiaries are not confined to the deployment barangay. The mobile application, the printed bottle-label dilution guidance, and the published reaction-curve dataset are addressed to agricultural officers and community gardeners across North Caloocan. Barangay 176-A, Bagong Silang, is characterized in the accompanying Market Feasibility and Financial Feasibility studies as the replication site for any subsequent scale-up, on the strength of its documented solid-waste infrastructure: three materials recovery facilities and ninety-eight trained waste workers established across Barangays 176-A to 176-F under WWF-Philippines Project COPE (WWF-Philippines, 2026). Barangay 176-A is a subject of economic analysis in those studies and is not a site of data collection in this one.
 
-Why the validation site is singular. Objectives 4 and 5 are instrument-characterisation objectives: the first establishes the agreement between the system's estimated calcium concentration and EDTA complexometric titration, and the second compares cycle time, calcium yield and batch-to-batch variance against the conventional manual method. Distributing these batches across two or more sites would vary the feedstock stream, the ambient conditions and the operator simultaneously, inflating residual variance without increasing the number of paired observations against the reference method. The thirty paired batches are therefore drawn from one unit in one setting by design, and the study makes no claim of between-site generalisability.
+Why the validation site is singular. Objectives 4 and 5 are instrument-characterization objectives: the first establishes the agreement between the system's estimated calcium concentration and EDTA complexometric titration, and the second compares cycle time, calcium yield and batch-to-batch variance against the conventional manual method. Distributing these batches across two or more sites would vary the feedstock stream, the ambient conditions and the operator simultaneously, inflating residual variance without increasing the number of paired observations against the reference method. The thirty paired batches are therefore drawn from one unit in one setting by design, and the study makes no claim of between-site generalizability.
 
-A note on the documentary record. A desk review of national and city-level urban-agriculture records, including Department of the Interior and Local Government assessments for the National Capital Region, identified no documented ongoing community garden in any North Caloocan barangay. The garden in Barangay 173 was established by direct site visit rather than from secondary sources. The reasonable inference is that barangay-level gardening activity in this district is under-recorded rather than absent, and primary documentation is retained accordingly: dated photographs, garden land area, active gardener count, crops currently grown, and the fertilizer products and prices the gardeners currently purchase.
+A note on the documentary record. A desk review of national and city-level urban-agriculture records, including Department of the Interior and Local Government assessments for the National Capital Region, identified no documented ongoing community garden in any North Caloocan barangay. The garden in Barangay 173 was confirmed qualitatively by exploratory site reconnaissance on September 15, 2026 (retaining dated site photographs and exploratory coordination observations) rather than from secondary sources. The reasonable inference is that barangay-level gardening activity in this district is under-recorded rather than absent; however, formal quantitative baseline enumeration—measured garden land area, verified active gardener headcount/roster, crops currently grown, and fertilizer products and prices currently purchased—is scheduled as a post-endorsement Phase 2 field activity (pending written Barangay 173 council endorsement and signed Republic Act No. 10173 consent) rather than yet compiled.
 
-Permissions. Data collection is conditional on written endorsement by the barangay council of Barangay 173. As of this writing the endorsement request is Approved and supported by the Barangay but no data collection has commenced. A prior expression of institutional interest recorded in 2025 concerned a different instrumentation project and is not treated as consent for the present study.
-
-
-**3.2 Requirements Documentation** 
+Permissions. Formal field data collection, prototype installation, and any post-thesis asset transfer remain strictly conditional on formal written endorsement (and future Memorandum of Agreement) from the barangay council of Barangay 173 and signed informed consent under Republic Act No. 10173 (2012). As of this writing (November 2026), only verbal support from the September 15, 2026 stakeholder coordination is in place; written council endorsement, physical prototype deployment, and formal human-subjects or field data collection have not yet commenced. A prior expression of institutional interest recorded in 2025 concerned a different instrumentation project and is not treated as consent for the present study.
 
 
-This section documents how the requirements presented in Section 3.1 were obtained. Because Eggsfert spans embedded hardware, a chemical process, an on-device HMI, and a mobile application, no single instrument was sufficient on its own. Six data gathering procedures were therefore applied, each addressing a different class of requirement, and their combined output defined the sensor boundaries, the interface behaviour, and the accuracy target that the system must satisfy.
+**3.2 Requirements Documentation**
 
-•  **Data Collection.** A structured data collection strategy was adopted to ensure that the system corresponds to the actual conditions of barangay-level fertilizer production rather than to assumed ones. Technical requirements were drawn from published reaction chemistry and instrumentation practice; operational requirements were drawn from the people who would run and use the system; and accuracy requirements were drawn from the laboratory reference method against which the system will ultimately be judged. Each requirement recorded during collection was traced to the specific objective in Section 1.3.2 that it supports, so that no requirement entered the design without a stated purpose.
 
-•  **Internet and Literature Research.** Peer-reviewed literature published from 2021 onward (within the five-year literature window) was reviewed to establish the boundaries of the reaction and, critically, to confirm that the problem the study addresses is still unresolved. Strelec et al. (2023) supplied the stoichiometric yield of calcium acetate from eggshell and acetic acid, while Silva et al. (2026) confirmed that ordinary commercial vinegar at four to five percent acetic acid drives the same conversion and reported the reaction times obtained under different processing routes. Both studies determined the completion of the reaction by visual inspection and neither reported the calcium concentration of the finished product, which established the measurement gap that Eggsfert addresses. This research also fixed the operating ranges that the sensors must cover and identified EDTA complexometric titration as the accepted reference method for calcium determination.
+This section documents how the requirements presented in Section 3.1 are gathered and verified. Because Eggsfert spans embedded hardware, a chemical process, an on-device HMI, a web commissioning dashboard, and a target mobile application, no single instrument is sufficient on its own. Six data gathering procedures are applied, each addressing a different class of requirement, and their combined output defines the sensor boundaries, interface behavior, and accuracy targets that the system must satisfy.
 
-•  **Expert and Stakeholder Interviews.** Structured interviews were conducted with the parties whose requirements the system must satisfy. Barangay agricultural officers were consulted on the reporting they need in order to account for material consumption and output, which defined the content of the On-Device HMI and the officer analytics view within the mobile application. Community gardeners participating in Gulayan sa Barangay were consulted on how they currently learn that an input is available and how they decide on dilution, which defined the notification workflow and the dosage guidance presented in the mobile application. Faculty from the chemistry laboratory were consulted on the titration procedure, reagent availability, and laboratory scheduling, which defined the validation protocol and confirmed its feasibility. Representatives of bakeries and institutional canteens were consulted on their present disposal arrangements, which established the feedstock supply chain.
+- **Data Collection.** A structured data collection strategy ensures that the system corresponds to the actual conditions of barangay-level fertilizer production rather than to assumed ones. Technical requirements are drawn from published reaction chemistry and instrumentation practice; operational requirements are gathered from the personnel who will operate and use the system; and accuracy requirements are anchored to the laboratory reference method. Each recorded requirement is traced to the specific objective in Section 1.3.2 that it supports.
 
-•  **Direct Observation.** The conventional manual preparation of water-soluble calcium was observed and replicated under controlled conditions. Observation served two purposes. First, it recorded how the endpoint is judged in practice, how long the preparer waits between inspections, and what variability arises between operators, which supplied the behavioural requirements the automated system must improve upon. Second, the observed batches constitute the baseline arm of the comparative evaluation described in Section 3.2.1, so the same procedure that documents the problem also produces the control data against which the prototype will be measured.
+- **Internet and Literature Research.** Peer-reviewed literature published from 2021 onward (within the five-year literature window) was reviewed to establish the boundaries of the reaction and confirm that the problem remains unresolved. Strelec et al. (2023) supplied the stoichiometric yield of calcium acetate from eggshell and acetic acid, while Silva et al. (2026) confirmed that ordinary commercial vinegar at four to five percent acetic acid drives the same conversion and reported the reaction times obtained under different processing routes. Both studies determined reaction completion by visual inspection and neither reported the calcium concentration of the finished product, establishing the measurement gap that Eggsfert addresses. This research also fixed the operating ranges that the sensors must cover and identified Patton-Reeder (`CAS 3737-95-9`) EDTA complexometric titration as the selective reference method for calcium determination.
 
-•  **Survey Questionnaire.** A researcher-made questionnaire was developed for community gardeners and barangay agricultural personnel. The instrument is organised into four parts: respondent profile and current gardening practice; present use of calcium inputs, including whether any is applied at all and at what cost; knowledge of dilution, in which respondents are asked what ratio they would use and how they arrived at it; and willingness to participate in a barangay-operated collection and distribution scheme. The third part is the most important, because the dispersion of the answers it collects is itself evidence for the problem stated in Section 1.2.2. Responses are captured on a four-point Likert scale where an opinion is sought, and on nominal or ratio scales where a fact is sought.
+- **Expert and Stakeholder Interviews.** Structured interview protocols are scheduled following written Barangay 173 council endorsement with four stakeholder groups: (a) barangay agricultural officers (`n = 3`–`5`) regarding diversion and output reporting needs for the On-Device HMI and analytics views; (b) community gardeners participating in *Gulayan sa Barangay* (`n = 10`–`15`) regarding notification workflows and printed bottle-label dosing clarity; (c) university chemistry laboratory faculty (`n = 2`) regarding Patton-Reeder EDTA titration protocols, reagent availability, and laboratory scheduling; and (d) local bakery and institutional canteen representatives (`n = 3`–`5`) regarding raw shell supply logistics.
 
-•  **Prototyping.** Prototyping is used as an elicitation instrument rather than only as a construction activity. An instrumented bench setup consisting of the load cell, the HX711 amplifier, the pH probe, and the ESP32-S3-N16R8 controller is scheduled for iterative bench characterization so that actual sensor noise characteristics can be measured during commissioning runs. Requirements that cannot be fixed purely on paper, including the sampling interval, the width of the median pre-filter, and the magnitude of the evaporation baseline, are finalized empirically during commissioning. Successive prototypes are reviewed with the intended users at the end of each sprint, and the resulting feedback re-enters the product backlog described in Section 3.3.1.
+- **Direct Observation.** Following endorsement and bench commissioning, the conventional manual preparation of water-soluble calcium will be observed and replicated under controlled conditions (`n = 5` split-lot manual batches). Observation serves two purposes: first, recording how visual endpoints are judged, inspection intervals, active operator labor time-motion (`h/batch`), and operator-to-operator variability; second, generating the baseline control data for the comparative evaluation in Section 3.2.1.
 
-**3.2.1	Evaluation Instrument**
+- **Survey Questionnaire.** A researcher-made questionnaire will be administered post-endorsement to purposively sampled community gardeners and barangay agricultural personnel across Barangay 173 and neighboring North Caloocan urban-agriculture clusters (`N = 30`–`50` target respondents, subject to the post-endorsement active gardener roster and written Republic Act No. 10173 consent; if the verified consenting Barangay 173 active roster is below 30, census sampling of all consenting active gardeners will be reported transparently alongside neighboring North Caloocan respondents, distinct from the `n = 10`–`15` interview subgroup and `n = 15` UAT panel). The instrument is organized into four parts: respondent profile and current gardening practice; present use and cost of calcium inputs; knowledge of dilution ratios (whose dispersion directly tests the problem in Section 1.2.2); and willingness to participate in a barangay-operated collection and distribution scheme, including smartphone vs. printed bottle-label access. Responses are captured on a four-point Likert scale where an opinion is sought, and on nominal or ratio scales where a fact is sought.
 
-The study employs two distinct evaluation instruments, because Eggsfert makes two distinct claims. The first claim is that the software is of acceptable quality, which is assessed by a standards-based questionnaire. The second claim is that the concentration the system reports is correct, which cannot be settled by opinion and is therefore assessed against a laboratory reference method.
+- **Prototyping.** Prototyping is used as an iterative elicitation instrument alongside construction. While the `Eggs - Server` backend/web dashboard and `Eggs - IoT` DualNode/SingleNode firmware baselines have undergone Wave-1 software/compile verification (through November 2026), Phase 2 software integration (`evap()`, `ScalarRLS`, `arrhenius()`, `calcium_estimate_g`, `eta_s`, `msg.moving` gating, `OP-FW-01` persistent `sample_seq` and collision-free `batch_id`, `OP-PW-01` power/clock recovery, `DS18B20` ATC, and `OP-UI-01` HMI runtime calibration / `requestRecordComplete()` UI) plus physical bench sensor characterization (`EV03`, `EV04`) with the load cell, HX711, pH probe, and DS18B20 remain scheduled for commissioning runs so actual sensor noise covariances (`R`, `q`), `rate_limit_g_h < 2 g/h`, settling delay (`settling_s` target reduction from `60 s` to `5 s`), and evaporation baselines are empirically established.
 
-•  **Software Quality Instrument.** The software evaluation instrument is based on the ISO/IEC 25010 Product Quality Model (International Organization for Standardization, 2023), the same standard adopted in comparable community-scale IoT studies. The instrument is administered to two respondent groups, namely information technology experts who assess the system technically and end users comprising barangay agricultural officers and community gardeners who assess it operationally. The evaluation covers functional suitability, meaning the degree to which the system performs the functions stated in Section 1.3.2; performance efficiency, covering response time and resource behaviour under normal load; usability, covering learnability and the clarity of the dosage guidance in particular; reliability, covering behaviour during network interruption and recovery; security, covering authentication and role separation; and maintainability and portability, covering the modularity of the calibration profile and the operation of the mobile application across platforms. Items are rated on a four-point Likert scale, and the weighted mean of each characteristic is interpreted against a fixed descriptive range.
+**3.2.1 Evaluation Instrument**
 
-•  **Analytical Validation Instrument.** The accuracy of the soft sensor is evaluated against EDTA complexometric titration performed in the chemistry laboratory (complementing recent automated analytical titration literature such as Yang et al., 2025), which serves as the reference method. Thirty independent batches are prepared so as to span the operating concentration range, and each is titrated in triplicate, giving ninety titrations in total. Agreement between the value reported by the system and the titrated value is assessed by Bland-Altman analysis (Bland & Altman, 1986; foundational method-comparison sizing also discussed by Linnet, 1999), from which the bias and the ninety-five percent limits of agreement are obtained, and is reported together with the mean absolute percentage error and the root mean squared error. The acceptable margin is specified before data collection rather than selected afterwards. Correlation coefficients are reported for completeness but are not treated as evidence of agreement, since a sensor that reads consistently high can still correlate perfectly with the reference.
+The study employs three complementary evaluation instruments corresponding to software quality, analytical measurement agreement, and comparative process efficiency.
 
-Justification of the sample size. The choice of thirty validation batches is defended on the precision of the agreement estimate rather than on convention. For a Bland-Altman analysis the standard error of each limit of agreement is the square root of three times the variance of the paired differences divided by the sample size, so at thirty batches the standard error is 0.316 times the standard deviation of the differences and the ninety-five per cent confidence interval about each limit is approximately plus or minus 0.65 standard deviations, using the t value of 2.045 at twenty-nine degrees of freedom. The comparison is stated openly: Bland’s own guidance, as restated by Cesana and Antonelli (2024), gives approximately plus or minus 0.34 standard deviations at one hundred paired observations and plus or minus 0.24 at two hundred. Thirty batches therefore yield limits of agreement roughly twice as wide as a hundred would, which is accepted here as the appropriate precision for a first accuracy statement at prototype scale and within the analytical budget, and is reported as a limitation rather than presented as optimal. Cesana and Antonelli (2024) further argue that precision-based sizing should give way to a formal individual-equivalence test, which would imply a larger sample; that is identified as future work rather than claimed for this study.
+- **Software Quality and User Acceptance Instrument.** The software evaluation instrument adapts the ISO/IEC 25010 Product Quality Model (International Organization for Standardization, 2023) for two purposively selected respondent panels: `n = 5` information technology experts (evaluating functional suitability, performance efficiency, reliability, security, and maintainability/portability) and `n = 15` target end users comprising barangay agricultural officers and community gardeners (evaluating functional suitability, usability of the On-Device HMI, web/mobile views, and printed dosing labels). Items are rated on a four-point Likert scale (`4 = Strongly Agree / Highly Acceptable` to `1 = Strongly Disagree / Unacceptable`), and weighted means are interpreted against fixed four-point descriptive bands.
 
-Two further points are stated deliberately. First, the ninety-five per cent limits of agreement are a descriptive interval expected to contain most individual differences; they are not confidence intervals for the mean difference, and are not interpreted as such (Silveira et al., 2024). Second, the margin of acceptability is declared before data collection, in accordance with the requirement that Bland-Altman limits be compared against a pre-specified tolerance rather than against a threshold selected after the limits are seen (Indrayan, 2023). Reliance on the central limit theorem is limited to the observation that differences between two measurement methods are expected to be approximately symmetric, the case in which convergence at thirty is most defensible; the thirty rule is otherwise treated as a rule of thumb rather than a guarantee, since it has been shown to be conservative for some distributions and insufficient for others (Randahl, 2024).
+- **Analytical Validation Instrument.** The accuracy of the soft sensor is evaluated against Patton-Reeder (`CAS 3737-95-9`) EDTA complexometric titration at `pH >= 12` performed in the chemistry laboratory (complementing automated analytical titration literature such as Yang et al., 2025, alongside reagent blanks and matrix-spike recovery checks under `EV07`). Thirty independent automated batches (`N = 30`, drawn from 35 total research runs including 5 commissioning/blank runs) are prepared to span the operating concentration range, and each is titrated in triplicate (`90` titrations total). Agreement between the soft-sensor estimate and titrated reference value is assessed by Bland-Altman analysis (Bland & Altman, 1986; foundational method-comparison sizing also discussed by Linnet, 1999), reporting bias, 95% limits of agreement (LoA), MAPE, and RMSE. Two explicit acceptability bounds are specified before data collection: (1) `<= 10%` MAPE, and (2) 95% Bland-Altman LoA within `±15%` (`±1.91 g Ca/L` at the `12.76 g Ca/L` nominal baseline); if observed 95% LoA exceed `±15%` (`±1.91 g Ca/L` nominal), mandatory `EV06` variance retuning and foliar safety-factor widening (`> 1.15x` via empirical $k\sigma$ sizing in Equation [8]) are triggered prior to Objective 7 (`~11.6%` one-sided tail exceedance risk remains under Gaussian error at the `10%` MAPE ceiling if a static `1.15x` factor were retained). Correlation coefficients are reported for completeness only and are not treated as evidence of agreement.
 
-The target of no more than ten per cent mean absolute percentage error is likewise placed in context. Ten per cent is the boundary of the highly accurate band in the conventional interpretation scale for this metric (Mahsup et al., 2024), a convention drawn from forecasting practice rather than from a metrological standard, and that provenance is acknowledged. The target is nonetheless comparable to published performance for the same class of task: Gang et al. (2023), estimating calcium concentration in recirculated nutrient solution from an ion-selective electrode array against a laboratory reference, report a root mean squared error of 6.1 milligrams per litre and an average relative error of 10.6 plus or minus 8.0 per cent for calcium. Reference-method precision is characterised rather than assumed, each batch being titrated in triplicate; Wilson (2023) shows triplicate measurement achieving 5.3 per cent precision against 5.7 per cent for duplicate in an analogous validation, and the achievable precision floor for complexometric calcium titration under controlled conditions is a standard deviation as low as 0.1 micromole (Shyichuk et al., 2025).
+  *Justification of sample size:* For Bland-Altman analysis, the standard error of each limit of agreement is $\sqrt{3 s_d^2 / n}$, so at `n = 30` the standard error is `0.316 s_d` and the 95% confidence interval about each limit is `±0.65 s_d` (`t = 2.045`, `df = 29`). As restated by Cesana and Antonelli (2024), `n = 100` yields `±0.34 s_d` and `n = 200` yields `±0.24 s_d`. Thus `n = 30` yields LoA confidence bands roughly twice as wide as `n = 100`, which is accepted openly as a prototype-scale budget constraint and noted as a limitation rather than claimed optimal (formal equivalence testing is future work). Following Silveira et al. (2024) and Indrayan (2023), LoA are descriptive intervals compared against the pre-declared `±15%` (`±1.91 g Ca/L` nominal) acceptability bound, and reliance on the central limit theorem is bounded to symmetric difference distributions (Randahl, 2026).
 
-•  **Comparative Evaluation Instrument.** A matched comparison is conducted between batches prepared by the conventional manual protocol and batches prepared by Eggsfert from the same feedstock. Both arms are measured using the same titration procedure and the same timing method. The comparison reports cycle time, calcium yield, and, most importantly, the batch-to-batch variance in final concentration, since the reduction of that variance is the practical benefit the system claims to deliver.
+  *Accuracy benchmark context:* The `<= 10%` MAPE target corresponds to the highly accurate forecasting band (Mahsup et al., 2024) and aligns with Cho et al. (2023), who reported `10.6 ± 8.0%` average relative error estimating calcium via an ion-selective electrode array. Triplicate complexometric titration precision achieves a standard deviation as low as `0.1 µmol` under instrumented endpoint detection (Shyichuk et al., 2025).
+
+- **Comparative Evaluation Instrument.** A matched split-lot comparison is conducted between `n = 5` batches prepared by the conventional manual protocol (Chang et al., 2013) and `n = 5` split-lot automated Eggsfert batches drawn from identical homogenized eggshell and vinegar stock. Both arms use identical triplicate Patton-Reeder EDTA titration, synchronized total cycle timing, and structured active operator labor time-motion logging (`h/batch`, disaggregating shell sanitization/prep, active reactor/stirring attendance, and filtration/cleaning-in-place) to compare cycle duration, active operator labor (`h/batch`), calcium yield (`g Ca/L`), and batch-to-batch variance / coefficient of variation (`CV%`). Specifically, Objective 5 active labor logs adjudicate the Financial Feasibility and Cost-Benefit Analysis tiered Objective-7 deployment gates (`<= 1.5 h/batch` dry-season labor unlocking the `48.6%` VR gate versus `2.0–2.75 h/batch` realistic staffing requiring the `54.8–58.0%` [`57.95%` exact] VR gates). Because `n = 5` batches per arm (`df1 = 4, df2 = 4`) gives `F_crit(0.05) = 6.388` (one-sided) and `9.605` (two-sided), parametric `F`-testing has statistical power only for large variance reductions (`>2.5–3.1x` standard-deviation ratio); Objective 5 therefore pairs `F`-testing with Brown-Forsythe median-centered robustness testing (`alpha = 0.05`) and descriptive `CV%` and interquartile range (`IQR`) reporting rather than claiming sensitivity to modest dispersion differences.
+
+**3.2.2 Agronomic Pot-Trial Protocol and Open-Dataset Publication Plan (Objective 7)**
+
+To satisfy Specific Objective 7 without overclaiming unperformed field yields, a controlled single-crop greenhouse/screenhouse pot trial will be executed at Barangay 173 (or designated campus nursery space) using determinate tomato (*Solanum lycopersicum* cv. Super Pope, 50 planting bags, 30 L potting mix, basal `14-14-14` NPK fertilization per Table 3.4.1):
+
+- **Experimental Design:** Randomized Complete Block Design (RCBD) with `5` treatments × `10` biological replicates (`50` single-plant pots total, arranged across 10 spatial blocks to control sunlight and microclimate gradients):
+  - `T1` (Negative Control): Basal `14-14-14` + deionized/tap water foliar spray only.
+  - `T2` (Commercial Positive Control): Basal `14-14-14` + `NutriHydro CalBor Supreme` foliar spray applied at its manufacturer-labeled rate. Because `NutriHydro CalBor Supreme` (`3.0%` chelated Ca) also supplies boron and organic chelation that Eggsfert WCA lacks, exact elemental `mg Ca/L` delivered under `T2` is assayed/computed from the label specification alongside `T3` (`1:500`, `~25.5 mg Ca/L` [`D = 501`]) and `T4` (`1:300`, `42.39 mg Ca/L` [`~42.4 mg Ca/L`, `D = 301`]), and any boron co-nutrient effect is explicitly disclosed as a formulation-level comparator boundary rather than attributed solely to calcium.
+  - `T3` (Eggsfert Recommended Safe Dilution): Basal `14-14-14` + Eggsfert WCA diluted using the Equation (8) safety-margin calculator (`~1:500` field target dilution, `~25.5 mg Ca/L` on the `12.76 g Ca/L` baseline).
+  - `T4` (Eggsfert High-Strength Foliar Phytotoxicity / Operational Overdosing Check): Basal `14-14-14` + Eggsfert WCA at `1:300` dilution (`42.39 mg Ca/L`, `~42.4 mg Ca/L` at `D = 301` on the `12.76 g Ca/L` baseline) to test operational overdosing safety and verify absence of foliar phytotoxicity/leaf burn (`EV08`, aligned with Technical Feasibility `T4` `1:300` high-strength foliar phytotoxicity check).
+  - `T5` (Manual DIY WCA Comparator): Basal `14-14-14` + manually prepared WCA diluted by standard visual-practice midpoint (`1:500` nominal).
+- **Application Schedule, Measured Endpoints & Economic Decision Gate:** Foliar sprays are applied weekly at early morning (`06:00–08:00`) from 14 days after transplanting through fruit set (`8` applications). Quantitative response variables recorded per pot are: plant height (`cm`), stem diameter (`mm`), functional leaf count, days to 50% flowering, blossom-end rot (BER) fruit incidence (`%`), marketable fruit count and fresh mass (`g/plant`), and leaf/fruit tipburn phytotoxicity score (`0–4` ordinal scale). Results test the economic appraisal's **unverified *ex-ante* `60%` value retention (VR) threshold hypothesis** against the Cost-Benefit Analysis and Financial Feasibility **tiered Objective-7 deployment gate**: **`VR >= 54.8%`** under realistic barangay staffing (`2.5–2.75 h/batch`) plus monsoon electric dehydrator backup, **`VR >= 58.0%`** (`57.95%` exact) under the **Full Simultaneous Operational Stack** (`CAPEX ₱19,330.50`, `OPEX ₱16,133.88/yr`), and **`48.6%`** applicable **only** if Objective 5 empirically proves `<= 1.5 h/batch` dry-season labor and solar drying avoids electric dehydration (deployment held or pivoted if empirical VR falls below the applicable switching gate).
+- **Statistical Analysis:** Continuous parametric traits will be tested for normality (Shapiro-Wilk) and homoscedasticity (Levene) and analyzed via one-way/RCBD ANOVA (`alpha = 0.05`) followed by Tukey's Honestly Significant Difference (HSD) post-hoc comparisons; BER incidence and phytotoxicity scores will be analyzed via Kruskal-Wallis with Dunn-Bonferroni post-hoc tests.
+- **Open-Dataset Publication Specification:** Upon thesis completion, all paired `30`-batch sensor time series (`timestamp_s`, `mass_g`, `ph`, `temperature_c`, `fsm_state`, `moving` flags), blank evaporation curves, and `90` triplicate EDTA titration records will be de-identified of personal operator names, documented with a JSON/CSV schema data dictionary and accompanying plain-text documentation, and published openly under a Creative Commons Attribution 4.0 International (`CC BY 4.0`) license via a permanent public repository (GitHub release archived to Zenodo DOI).
+
+**3.2.3 Research Ethics, Data Privacy (RA 10173), and Chemical/Biosafety Protocol**
+
+- **Human-Subjects Ethics & Data Privacy Act Compliance (Republic Act No. 10173, 2012):** Participation in all barangay officer interviews, community gardener surveys, and ISO/IEC 25010 / UAT evaluations is strictly voluntary and conditional on written Barangay 173 council endorsement and signed written informed consent (available in English and Tagalog). In compliance with Republic Act No. 10173 (Data Privacy Act of 2012), respondent names are replaced with alphanumeric participant codes (`BRG-G01`..`BRG-G50`), contact details collected solely for consent verification are stored encrypted separately from analytical responses, raw survey records are retained strictly for thesis defense/verification and purged or anonymized upon graduation, and participants may withdraw at any stage without penalty.
+- **Biological & Chemical Laboratory Safety Protocol:** Because raw commercial chicken eggshells carry *Salmonella* and organic residue hazards (Kulshreshtha et al., 2021), all collected shells undergo source rinsing followed strictly by a **boiling-water sanitization and clean air-dry primary protocol**, membrane stripping/assay, and oven drying (`<= 80 °C`) using chemical splash goggles, N95/particulate dust masks, nitrile gloves, and lab coats prior to reactor loading. **Sodium hypochlorite (`NaOCl`) bleach is strictly prohibited inside or adjacent to the reactor and vinegar workspace** because contact between hypochlorite and acetic acid (`CH3COOH`) evolves toxic chlorine gas (`Cl2`). During Objective 4 EDTA titrations using reagent-grade sodium hydroxide (`NaOH`, `pH >= 12`), analysts wear chemical splash goggles, nitrile gloves, and lab coats inside a ventilated university chemistry laboratory; spent alkaline titrant and residual acidic solutions are neutralized (`pH 6–8`) and disposed of according to university hazardous/chemical waste protocols rather than municipal drains. Reactor hardware runs strictly with `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` during software QA, and automated actuator testing occurs only under supervised bench commissioning after `HD01-HD05` (`HD06` legacy-SingleNode-only / N/A on DualNode) closure.
 
 
 
@@ -463,45 +594,72 @@ The target of no more than ten per cent mean absolute percentage error is likewi
 
 This section presents the design of the software, the system, and the processes that constitute Eggsfert. It begins with the development methodology and its relationship to the Input-Process-Output framework given in Section 3.1.3, proceeds to the visual identity of the system, and then presents the process, data, and network designs through the corresponding diagrams. 
 
-**3.3.1	Project Methodology**
+**3.3.1 Project Methodology**
 
-This project uses the Agile (Scrum) method to smoothly combine hardware and software development. By using weekly sprints and daily check-ins, the team can continuously build, test, and adapt all parts of the IoT-based smart calcium extraction reactor and reaction-kinetic soft-sensing platform to ensure everything works together reliably.
+This project uses the Agile (Scrum) method to smoothly combine hardware and software development. By using weekly sprints and daily check-ins, the team can continuously build, test, and adapt all parts of the IoT-based smart calcium extraction reactor and reaction-kinetic soft-sensing platform to ensure everything works together reliably, as illustrated in Figure 3.3.1.
+
+```mermaid
+flowchart LR
+    PB["Product Backlog (Hardware, Soft Sensor, API, UI)"] --> SP["Sprint Planning & Sprint Backlog"]
+    SP --> SE["Weekly Sprint Execution & Daily Scrum"]
+    SE --> PI["Testable Product Increment (Bench + Software QA)"]
+    PI --> SR["Sprint Review (Adviser & Barangay Feedback)"]
+    SR --> RET["Sprint Retrospective & Backlog Refinement"]
+    RET --> PB
+```
 
 **Figure 3.3.1.** Project Methodology: Agile (Scrum) Framework
 
 **Project Phases:**
 
-●     **Requirements and Planning:** The team establishes the foundation for Eggsfert by building the Product Backlog and prioritizing tasks based on technical risk. Critical dependencies—such as the reliable acquisition of the mass signal—are scheduled before deferrable features like historical analytics. Aligning with the System Planning stage, the team focuses on hardware selection, sensor benchmarking, material sourcing, and defining clear Sprint goals. To ensure the system serves its intended users, the team gathers foundational requirements and feedback from key stakeholders, including barangay agricultural officers and community gardeners. This phase also involves compiling baseline laboratory data that will inform the chemical monitoring logic, such as the reaction soft-sensing model.
+- **Requirements and Planning:** The team establishes the foundation for Eggsfert by building the Product Backlog and prioritizing tasks based on technical risk. Critical dependencies—such as the reliable acquisition of the mass signal—are scheduled before deferrable features like historical analytics. Aligning with the System Planning stage, the team focuses on hardware selection, sensor benchmarking, material sourcing, and defining clear Sprint goals. To ensure the system serves its intended users, the team gathers foundational requirements and feedback from key stakeholders, including barangay agricultural officers and community gardeners. This phase also involves compiling baseline laboratory data that will inform the chemical monitoring logic, such as the reaction soft-sensing model.
 
-●     **Design:** The physical and digital blueprints are created, translating the Sprint Backlog into concrete hardware, software, and laboratory tasks with strict definitions of "done." This corresponds to the Analysis and Design stage, where the team formulates structural diagrams, maps out the software domain model, and designs the mathematics for the reaction soft-sensing model.
+- **Design:** The physical and digital blueprints are created, translating the Sprint Backlog into concrete hardware, software, and laboratory tasks with strict definitions of "done." This corresponds to the Analysis and Design stage, where the team formulates structural diagrams, maps out the software domain model, and designs the mathematics for the reaction soft-sensing model.
 
-●     **Development (Scheduled Construction Phase):** Following proposal approval, the team builds the microcontroller firmware, the edge algorithms, the backend, the On-Device HMI, and the mobile application. Because changes to the firmware, soft-sensor model, or dashboard can easily invalidate one another, the team relies on Daily Scrums to keep hardware and software synchronized and resolve integration conflicts immediately.
+- **Development (Scheduled Construction Phase):** Following proposal approval, the team integrates the microcontroller firmware, the edge algorithms, the backend, the On-Device HMI, and the client applications. Because changes to the firmware, soft-sensor model, or dashboard can easily invalidate one another, the team relies on Daily Scrums to keep hardware and software synchronized and resolve integration conflicts immediately.
 
-●     **Testing:** Every Sprint concludes with a testable Product Increment. For Eggsfert, an increment is only considered complete when its behavior is successfully demonstrated on the bench—not just when the code compiles. This rigorous testing includes running the titration programme, conducting comparative batch testing, and executing the crop trial.
+- **Testing:** Every Sprint concludes with a testable Product Increment. For Eggsfert, an increment is only considered complete when its behavior is successfully demonstrated on the bench—not just when the code compiles. This rigorous testing includes running the titration program, conducting comparative batch testing, and executing the crop trial.
 
-●     **Deployment:** The current system increment is presented in a Sprint Review. The team demonstrates the working hardware and software to the project adviser, barangay agricultural officers, and community gardeners. Observations from these real-world demonstrations are recorded as new or revised items in the product backlog.
+- **Deployment:** The current system increment is presented in a Sprint Review. The team demonstrates the working hardware and software to the project adviser, barangay agricultural officers, and community gardeners. Observations from these real-world demonstrations are recorded as new or revised items in the product backlog.
 
-●     **Review/Maintenance:** The team continually improves both the system's accuracy and their own development process. Real-world usage data drives crucial backend updates, including Kalman filter tuning, calibration curve refinement based on titration logs, and ongoing usability corrections to the client applications.
+- **Review/Maintenance:** The team continually improves both the system's accuracy and their own development process. Real-world usage data drives crucial backend updates, including Kalman filter tuning, calibration curve refinement based on titration logs, and ongoing usability corrections to the client applications. Table 3.3.1 maps these Scrum phases onto the Input-Process-Output framework.
 
 **Table 3.3.1.** Mapping of Scrum Phases to the Input-Process-Output Framework
 
 | **IPO Framework Stage (3.1.3)** | **Corresponding Scrum Phase** | **Work Performed** |
 | --- | --- | --- |
-| **System Planning** | Product Backlog, Sprint Planning | Hardware selection, sensor benchmarking, gravimetric setup, material sourcing |
-| **Analysis and Design** | Sprint Backlog | Structural diagrams, domain model, reaction soft-sensing model |
-| **System Building** | Sprint Execution, Daily Scrum | Firmware, edge algorithm, REST backend, On-Device HMI and mobile application |
-| **Testing and Validation** | Product Increment | EDTA titration over thirty batches, comparative variance testing, crop trial |
-| **Feedback: System Refinement Loop** | Sprint Review, Sprint Retrospective | Kalman tuning, calibration refinement from titration logs, usability updates |
+| **System Planning** | Product Backlog, Sprint Planning | Hardware topology reconciliation, sensor benchmarking, gravimetric setup, material sourcing |
+| **Analysis & Design** | Sprint Backlog | Structural diagrams, domain model, numbered soft-sensor equations, RCBD pot-trial design |
+| **System Building** | Sprint Execution, Daily Scrum | Firmware, binary64 edge algorithm, FastAPI backend, React 19 web dashboard, On-Device HMI, target mobile app |
+| **Testing and Validation** | Product Increment | Patton-Reeder EDTA titration over 30 batches, `n = 5` manual variance check, 50-pot crop trial |
+| **Feedback: System Refinement Loop** | Sprint Review, Sprint Retrospective | Kalman tuning (`R`, `q`), evaporation baseline refinement, usability updates |
 
 
-Agile was chosen over the alternatives for reasons specific to this study. The Waterfall model was rejected because it requires requirements to be fixed before construction begins, whereas several requirements in this project, including the sampling interval, the filter width, and the magnitude of the evaporation baseline, can only be determined by running the reaction and observing the sensors. The Spiral model was considered because it is explicitly risk-driven and this project carries real measurement risk, but its emphasis on extended risk analysis at each cycle suits large projects with long planning horizons rather than a single academic term with a fixed submission date. The Prototyping model was considered and is in fact used within the Agile process as an elicitation instrument, as described in Section 3.2, but on its own it provides no mechanism for scheduling, prioritising, or closing out work. Scrum retains the iterative refinement that this project requires while imposing the time-boxed structure and the regular demonstrable increment that an undergraduate thesis timetable demands.
+Agile was chosen over the alternatives for reasons specific to this study. The Waterfall model was rejected because it requires requirements to be fixed before construction begins, whereas several requirements in this project, including the sampling interval, the filter width, and the magnitude of the evaporation baseline, can only be determined by running the reaction and observing the sensors. The Spiral model was considered because it is explicitly risk-driven and this project carries real measurement risk, but its emphasis on extended risk analysis at each cycle suits large projects with long planning horizons rather than a single academic term with a fixed submission date. The Prototyping model was considered and is in fact used within the Agile process as an elicitation instrument, as described in Section 3.2, but on its own it provides no mechanism for scheduling, prioritizing, or closing out work. Scrum retains the iterative refinement that this project requires while imposing the time-boxed structure and the regular demonstrable increment that an undergraduate thesis timetable demands.
 
-**3.3.2	Logo Design**
+**3.3.2 Logo Design**
 
+The visual identity of the platform is presented in Figure 3.3.2, matching the implemented `BrandLogo` asset composition (`eggsfert-symbol` at `384 x 533` px paired with `eggsfert-wordmark` at `960 x 326` px).
 
-**Figure 3.3.2.** Eggsfert Logo Design
+```mermaid
+flowchart TB
+    ROOT["Eggsfert BrandLogo Component (React 19 BrandLogo & Asset Suite)"] --> SYM["eggsfert-symbol (384 x 533 px Visual Mark)"]
+    ROOT --> WMK["eggsfert-wordmark (960 x 326 px Logotype)"]
+    ROOT --> SURFACES["Implemented & Target Brand Surfaces"]
 
-The Eggsfert logo is presented in Figure 3.3.2. It is composed of an illustrative mark and a stylized logotype, each representing core components of the study.
+    SYM --> SHELL["Cracked Brown Eggshell & Fragments (Waste CaCO3 Input)"]
+    SYM --> SPROUT["Three-Leaf Green Sprout (Bioconversion & Plant Growth)"]
+    WMK --> TYPE["Flowing Green 'eggsfert' Script + Floating Leaves (Liquid WCA Foliar Spray)"]
+    WMK --> STROKE["Earthy Brown & Vibrant Green Palette + Crisp White/Dark-Green Stroke"]
+
+    SURFACES --> WEB["Implemented React 19 Web Commissioning Dashboard (Header & Login)"]
+    SURFACES --> HMI["On-Device LVGL HMI (Node 2 480x320 / SingleNode 800x480)"]
+    SURFACES --> MOB["Target React Native Client & Printed Bottle-Label Dosing Cards"]
+```
+
+**Figure 3.3.2.** Eggsfert Logo Design and Implemented Brand Component Architecture (`BrandLogo` Asset Composition Across Web, HMI, and Printed Label Surfaces)
+
+As illustrated in Figure 3.3.2, the Eggsfert logo is composed of an illustrative mark and a stylized logotype, each representing core components of the study.
 
 The visual mark features a brown, cracked eggshell from which a vibrant green plant sprouts. The eggshell represents the input of the system—the waste eggshell that is presently discarded as residual waste. The crack at the top, accompanied by small breakaway fragments, signifies that the shell's nutritional value is actively released through processing to cultivate new life. The three-leaf sprout emerging directly from the shell represents the agricultural benefit and the robust growth the fertilizer is intended to support.
 
@@ -509,792 +667,692 @@ Adjacent to the mark, the logotype presents the name "eggsfert" in a bold, flowi
 
 The color palette pairs the earthy, natural browns of the raw eggshell with the rich greens of healthy vegetation. The entire composition is unified by a crisp white and dark green outer stroke, chosen so that the logo remains legible and prominent across various backgrounds.
 
-**3.3.3	System Process Design**
+**3.3.3 System Process Design**
 
-The system process design is presented using two notations, as the guide directs. Because Eggsfert includes a mobile application and an embedded controller, the data flow of the software system is modelled using Data Flow Diagrams at the context, zero, and child levels. Because the system also includes an embedded controller and mobile application, the behaviour of these components is modelled using system flowcharts.
+The system process design is presented using two notations, as the guide directs. Because Eggsfert includes a web/mobile application suite and an embedded controller, the data flow of the software system is modeled using Data Flow Diagrams at the context, zero, and child levels. Because the system also includes an embedded controller and client interfaces, the behavior of these components is modeled using system flowcharts.
 
-**3.3.3.1   	Data Flow Diagram: Context Diagram**
+**3.3.3.1 Data Flow Diagram: Context Diagram**
 
+Figure 3.3.3.1 presents the context diagram, modeling the entire system as a single process numbered zero and identifying the five external entities that exchange data with it.
+
+```mermaid
+flowchart LR
+    BAO["Barangay Agricultural Officer"] -->|"Batch config & credentials"| SYS(("0.0 Eggsfert System"))
+    SYS -->|"Live telemetry, yield & consumption reports"| BAO
+    CG["Community Gardener"] -->|"Registration & collection confirmation (Phase 2)"| SYS
+    SYS -->|"Alerts, g Ca/L label & dilution ratio"| CG
+    RX["Eggsfert Reactor Unit (External Hardware)"] -->|"Mass, pH, temperature telemetry"| SYS
+    SYS -->|"BatchRecipe & operator-authorized commands (actuation locked)"| RX
+    LAB["Laboratory Analyst"] -->|"Triplicate EDTA titration values"| SYS
+    SYS -->|"Bland-Altman bias, LoA & MAPE report"| LAB
+    ADM["System Administrator"] -->|"User approvals, device tokens & roles"| SYS
+    SYS -->|"Audit logs & replay diagnostics"| ADM
+```
 
 **Figure 3.3.3.1.** Data Flow Diagram: Context Diagram
 
 
-Figure 3.3.3.1 presents the context diagram, which models the entire system as a single process numbered zero and identifies the external entities that exchange data with it. Five external entities are recognised. The Barangay Agricultural Officer supplies batch parameters and credentials and receives live telemetry together with yield and consumption reports. The Community Gardener submits a registration request and confirms collection, and receives the batch-ready alert, the concentration label, and the computed dilution ratio. The Eggsfert Reactor Unit, which is treated as an external entity because it is a physical device outside the software boundary, supplies mass, pH, and temperature telemetry and receives its calibration profile and operator-authorized control commands (with autonomous drain actuation compile-time disabled pending safety release gates). The Laboratory Analyst supplies EDTA titration reference values and receives the validation report containing the bias, the limits of agreement, and the mean absolute percentage error. The System Administrator supplies user approvals and role assignments and receives the audit log.
+In Figure 3.3.3.1, five external entities are recognized. The Barangay Agricultural Officer supplies batch parameters and credentials and receives live telemetry together with yield and consumption reports. The Community Gardener submits a registration request (and, under Phase 2 target pre-field mobile extensions, collection confirmation via `shell_contributions`), and receives the batch-ready alert, the concentration label, and the computed dilution ratio. The Eggsfert Reactor Unit, which is treated as an external entity because it is a physical device outside the software boundary, supplies mass, pH, and temperature telemetry and receives its calibration profile and operator-authorized control commands (with autonomous drain actuation compile-time disabled pending safety release gates). The Laboratory Analyst supplies EDTA titration reference values and receives the validation report containing the bias, the limits of agreement, and the mean absolute percentage error. The System Administrator supplies user approvals and role assignments and receives the audit log.
 
 
 
-**3.3.3.2   	Data Flow Diagram: Level 0 Diagram**
+**3.3.3.2 Data Flow Diagram: Level 0 Diagram**
+
+Figure 3.3.3.2 presents the Level 0 Data Flow Diagram, exploding the single process of the context diagram into the seven major processes of the system and the five logical data stores that serve them.
+
+```mermaid
+flowchart TD
+    BAO["Barangay Agricultural Officer"] --> P1["1.0 Manage User Access & Roles"]
+    ADM["System Administrator"] --> P1
+    P1 <--> D1[("D1 Users")]
+    RX["Reactor Unit"] -->|"TLS HTTPS POST /api/v1/iot/telemetry (Target: MQTTS)"| P2["2.0 Ingest & Buffer Telemetry"]
+    P2 --> D2[("D2 Telemetry / Measurements")]
+    D2 --> P3["3.0 Estimate Calcium Concentration"]
+    P3 --> P4["4.0 Evaluate Candidate Endpoint & FSM"]
+    P4 --> D3[("D3 Batches")]
+    P4 --> P5["5.0 Record Batch & Generate Label"]
+    LAB["Laboratory Analyst"] -->|"EDTA references"| D4[("D4 Titration References")]
+    D4 --> P5
+    P5 --> D3
+    P5 --> P6["6.0 Notify Community Users"]
+    D1 --> P6
+    P6 --> D5[("D5 Notifications")]
+    P6 --> CG["Community Gardener"]
+    D3 --> P7["7.0 Generate Analytics & Reports"]
+    D4 --> P7
+    P7 --> BAO
+    P7 --> LAB
+```
+
+**Figure 3.3.3.2.** Data Flow Diagram: Level 0 Diagram
 
 
-**Figure 3.3.3.2.** Data Flow Diagram
+As detailed in Figure 3.3.3.2, the seven major processes interact with the five logical data stores as follows.
 
+Process 1.0, Manage User Access and Roles, authenticates users and applies the role separation between administrators, agricultural officers, and community gardeners, writing to the Users store. Process 2.0, Ingest and Buffer Reactor Telemetry, receives the persistent `60 s` device telemetry stream over verified-TLS HTTPS REST (`POST /api/v1/iot/telemetry`, persisting transactionally into `device_telemetry_records` before returning `"durable": true` to trigger `MSG_LOG_ACK`; while `POST /api/v1/iot/algorithm/replay` remains strictly stateless replay, legacy simulator `/telemetry` returns `HTTP 409` for physical devices, and MQTTS remains a planned transport upgrade), reconciles buffered readings, and writes the series to the Telemetry/Measurements store. Process 3.0, Estimate Calcium Concentration, represents the analytical pipeline (Wave-1 `LossFilter` and 5-point median active today; Phase 2 `evap()`, `calcium_estimate_g`, and `ScalarRLS`/`eta_s` target wiring under `EV03–EV07`) and is exploded further in Figure 3.3.3.3. Process 4.0, Evaluate Candidate Endpoint and Monitoring State Machine, evaluates the estimated reaction rate and safety gates (`T < 45.0 °C` `OverTemp` ceiling and `pH >= 5.20` drain floor) through the seven-state monitoring FSM and signals candidate completion for operator review (with physical drain actuation compile-time disabled via `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` pending `HD01-HD05` [`HD06` legacy-SingleNode-only / N/A on DualNode], active `EV01-EV09` [`EV10` archival-only], `OP-UI-01`, `OP-FW-01`, `OP-PW-01`, and `DS18B20` ATC in Table 3.1.2).
 
-Figure 3.3.3.2 explodes the single process of the context diagram into the seven major processes of the system and the five data stores that serve them.
+Process 5.0, Record Batch and Generate Label, closes the batch record, receives the titration reference values supplied by the analyst, and issues the concentration label (digital and printed bottle card) and dilution ratio. Process 6.0, Notify Community Users, draws the recipient list from the Users store and dispatches the batch-ready alert, recording each dispatch in the Notifications store. Process 7.0, Generate Analytics and Reports, reads the accumulated batch records and titration references to produce the web/mobile dashboards and the validation report presented to the agricultural officer and laboratory analyst.
 
-Process 1.0, Manage User Access and Roles, authenticates users and applies the role separation between administrators, agricultural officers, and community gardeners, writing to the Users store. Process 2.0, Ingest and Buffer Reactor Telemetry, receives the raw sensor stream, reconciles any readings buffered on the device during a network interruption, and writes the series to the Telemetry store. Process 3.0, Estimate Calcium Concentration, converts that series into a running estimate of calcium concentration and is exploded further in Figure 3.3.3.3. Process 4.0, Evaluate Candidate Endpoint and Monitoring State Machine, evaluates the estimated reaction rate and candidate safety gates (pH and temperature) through the seven-state monitoring FSM and signals candidate completion for operator review (with physical drain actuation compile-time disabled via `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` pending `HD01-HD06`/`EV01-EV10`).
-
-Process 5.0, Record Batch and Generate Label, closes the batch record, receives the titration reference values supplied by the analyst, and issues the concentration label and dilution ratio. Process 6.0, Notify Community Users, draws the recipient list from the Users store and dispatches the batch-ready alert, recording each dispatch in the Notifications store. Process 7.0, Generate Analytics and Reports, reads the accumulated batch records and titration references to produce the dashboards and the validation report presented to the agricultural officer.
-
-The five data stores are D1 Users, holding accounts, roles, and approval status; D2 Telemetry, holding the timestamped sensor series for every batch; D3 Batches, holding batch parameters, durations, yields, and estimated concentrations; D4 Titration References, holding the laboratory values used for validation; and D5 Notifications, holding the dispatch record for every alert.
+The five logical data stores are D1 Users, holding accounts, roles, and approval status; D2 Telemetry/Measurements, holding the timestamped sensor series for every batch; D3 Batches, holding batch parameters, durations, yields, and estimated concentrations; D4 Titration References, holding the laboratory values used for validation; and D5 Notifications, holding the dispatch record for every alert. (Section 3.3.4 distinguishes which of these tables are currently implemented in `Eggs - Server` versus planned pre-field extensions.)
 
 
 
-**3.3.3.3   	Data Flow Diagram: Child Diagram**
+**3.3.3.3 Data Flow Diagram: Child Diagram**
 
+Figure 3.3.3.3 presents the child diagram that explodes Process 3.0, separating Wave-1 implemented stages from Phase 2 software integration targets (`EV03–EV07`).
+
+```mermaid
+flowchart LR
+    RAW["Raw Load-Cell, pH & Temp Stream"] --> P31["3.1 Gate Motion/Settling & 5-Pt Median (Wave-1; moving=false)"]
+    P31 --> P32["3.2 Compute Apparent Loss L(t) (Wave-1)"]
+    CAL[("Calibration & Blank Store")] --> P33
+    P32 --> P33["3.3 Subtract Evap E(t) (Phase 2: EV03-EV07)"]
+    P33 --> P34["3.4 Convert CO2 G(t) to X (Phase 2: EV05)"]
+    P34 --> P35["3.5 Estimate Ca & [Ca] (Phase 2: calcium_estimate_g)"]
+    P32 --> P36["3.6 Linear Kalman LossFilter Rate & SD (Wave-1)"]
+    P34 --> P37["3.7 ScalarRLS & Arrhenius ETA (Phase 2: eta_s)"]
+    P36 --> OUT4["To Process 4.0 Monitoring FSM"]
+    P37 --> OUT4
+```
 
 **Figure 3.3.3.3.** Data Flow Diagram: Child Diagram of Process 3.0
 
 
-Figure 3.3.3.3 presents the child diagram that explodes Process 3.0, which carries the analytical contribution of the study and is therefore decomposed in full.
+Within the Process 3.0 decomposition shown in Figure 3.3.3.3, the individual estimation stages are divided as follows:
 
-Process 3.1 applies a median pre-filter to the incoming series, removing the isolated spikes produced by vibration and by foam contact. Process 3.2 converts the filtered mass series into cumulative mass loss, which by conservation of mass corresponds to the carbon dioxide evolved by the reaction. Process 3.3 subtracts the evaporation baseline established by the blank run held in the Calibration store, since mass is also lost through evaporation of water and acetic acid and that component must not be attributed to the reaction. Process 3.4 converts the corrected carbon dioxide mass into fractional conversion, and Process 3.5 converts fractional conversion into calcium concentration expressed in grams per litre.
+Process 3.1 gates samples by `moving` and `settling_s` and applies a five-point median pre-filter (Wave-1 implemented in `EggsFertReplay`, while `ControlTasks.cpp` leaves `msg.moving = false` until Phase 2 motor-activity wiring). Process 3.2 converts the filtered mass series into cumulative apparent mass loss (`net_loss_g`, Wave-1 implemented). Process 3.3 (`evap()`), Process 3.4, and Process 3.5 (`calcium_estimate_g` from Eq. 4) are **Phase 2 (`EV03–EV07`) integration targets**: in Wave-1 `ReplayEngine::ingest()`, `evap()` exists only as a standalone helper, `calcium_estimate_g` remains `None` / unavailable, and backend readiness (`overview.py:113`) reports `"scientific_algorithm": "not_implemented"`.
 
-Process 3.6 applies a Kalman filter to obtain the rate of change of mass together with its uncertainty, which is the quantity Process 4.0 requires in order to declare the endpoint on a statistical rather than an arbitrary threshold. Process 3.7 fits the kinetic model to the portion of the curve observed so far and issues a predicted completion time, allowing the operator to be told when the batch will be ready rather than only being informed after the fact that it is.
-
-
-
-**3.3.3.4   	System Flowchart: Mobile Application**
-
-**Figure 3.3.3.4.** System Flowchart: Mobile Application
-
-Figure 3.3.3.4 presents the system flowchart of the mobile application, which serves the community gardener. On launch the application determines whether the user holds a registered account. An unregistered user submits a registration request to the barangay and waits for administrator approval before proceeding. A registered user supplies credentials, and an invalid attempt returns an error and repeats the prompt rather than terminating the session.
-
-Once authenticated the user reaches the home dashboard, from which five functions are available: viewing the live status of a batch together with its predicted completion time; opening the batch label, which presents the measured calcium concentration and the computed dilution ratio; locating the nearest collection point; receiving the push notification issued when a batch is ready; and reviewing the user profile and contribution history. All paths converge on logout, which terminates the session.
+Process 3.6 applies the Wave-1 linear Kalman filter (`LossFilter`) to obtain the apparent mass-loss rate (`rate_g_h`) together with its uncertainty (`rate_sd_g_h`) directly from apparent loss for Process 4.0, subject to commissioning retuning of `q` and `rate_limit_g_h < 2 g/h` (`EV03`/`EV06`). Process 3.7 fits the conditional kinetic primitives (`ScalarRLS` and parameterized `arrhenius()`, both standalone in Wave-1 and not yet wired into `ReplayEngine::ingest()`, leaving `eta_s = None` until Phase 2 `EV06`/`EV08` identification).
 
 
 
+**3.3.3.4 System Flowchart: Mobile and Client Application**
 
-**3.3.3.5   	System Flowchart: IoT Reactor Control Process**
+Figure 3.3.3.4 presents the system flowchart of the target community-gardener mobile and client application workflow, covering account registration, authentication, and role-scoped dashboard actions.
 
+```mermaid
+flowchart TD
+    START(["Launch Client App"]) --> REG{"Registered Account?"}
+    REG -- "No" --> SUBMIT["Submit Registration Request"]
+    SUBMIT --> WAIT["Await Admin Approval & MFA Policy"]
+    WAIT --> LOGIN
+    REG -- "Yes" --> LOGIN["Enter Credentials / MFA"]
+    LOGIN --> AUTH{"Valid Credentials?"}
+    AUTH -- "No" --> ERR["Display Error & Retry"]
+    ERR --> LOGIN
+    AUTH -- "Yes" --> HOME["Role-Scoped Home Dashboard"]
+    HOME --> F1["View Live Batch Status & Telemetry"]
+    HOME --> F2["View Concentration Label & Dilution Ratio (15% Margin)"]
+    HOME --> F3["View Nearest Barangay Collection Point (Phase 2 Target)"]
+    HOME --> F4["View Batch-Ready Alerts (or Printed Dosing Card)"]
+    HOME --> F5["View Profile & Contribution History (Phase 2 Target)"]
+    F1 --> OUT["Logout / End Session"]
+    F2 --> OUT
+    F3 --> OUT
+    F4 --> OUT
+    F5 --> OUT
+```
 
-**Figure 3.3.3.5.** System Flowchart: IoT Reactor Control Process
+**Figure 3.3.3.4.** System Flowchart: Client Application Workflow
 
-Figure 3.3.3.5 presents the control flowchart executed by the ESP32-S3-N16R8 controller within the reactor unit. The operator loads the prepared eggshell and sets the batch parameters, after which the controller tares the load cell and references the blank evaporation baseline. Under commissioned bench operation, the crusher and peristaltic pump charge the vessel (while physical actuation remains compile-time disabled via `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` in software monitoring mode), and sampling of mass, pH, and temperature begins at the configured interval.
+Consistent with Figure 3.3.3.4, on the server side, the implemented Wave-1 read-only native mobile API (`mobile.py`) currently exposes authentication and MFA policy (`/auth/mobile/*`), organization listing (`/mobile/organizations`), and per-organization batch record counts (`/mobile/organizations/{organization_id}/batches`). On launch the application determines whether the user holds a registered account. An unregistered user submits a registration request to the barangay and waits for administrator approval before proceeding. A registered user supplies credentials, and an invalid attempt returns an error and repeats the prompt rather than terminating the session.
 
-Each sample passes through the median pre-filter and then into the Kalman filter, which maintains an estimate of the reaction rate and of the uncertainty attached to it. Candidate endpoint readiness is evaluated on every cycle under the deterministic seven-state monitoring FSM (`BOOT_SAFE`, `IDLE_SAFE`, `MONITORING`, `CANDIDATE_REVIEW`, `HOLD_REVIEW`, `FAULT_LATCHED`, `COMPLETE_RECORDED`), requiring the estimated rate to stabilize within a commissioned dwell window alongside valid candidate pH and temperature safety gates (specific rate-floor and dwell values are unvalidated targets to be calibrated under `EV03`/`EV08` rather than fixed arbitrary cutoffs). Requiring both rate stability and valid safety gates prevents a momentary lull in bubbling or residual excess acid from being mistaken for completion.
-
-While candidate readiness is not satisfied, the reading is written to the on-board microSD card. If the network is available, the buffered telemetry is uploaded to the backend; if it is not, the reading remains buffered and sampling continues regardless. This is the reason endpoint evaluation executes on the device rather than in the cloud: batch monitoring completes reliably even when connectivity is lost, and telemetry is reconciled once the link returns. When candidate criteria are satisfied, the controller computes the advisory calcium concentration, transitions to `CANDIDATE_REVIEW` for operator/laboratory verification (keeping the solenoid drain valve closed while `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` pending `HD01-HD06`/`EV01-EV10` sign-off), logs the batch, issues the label upon administrative `COMPLETE_RECORDED` disposition, and triggers the push notification.
-
-
-**3.3.4	Database Design**
-
-
-**Figure 3.3.4.** Database Design: Entity Relationship Diagram
-
-
-Figure 3.3.4 presents the entity relationship diagram of the Eggsfert database, which is implemented in PostgreSQL. Eight entities are defined.
-
-The users entity holds every account together with its role, barangay, and approval status, and is the parent of both the batches an operator runs and the notifications a gardener receives. The devices entity registers each deployed reactor with its location, firmware version, and last contact time, which allows more than one unit to report into the same installation.
-
-The batches entity is the centre of the schema. Each row records one extraction run, carrying foreign keys to the device that performed it and the operator who initiated it, together with the shell mass, the acid volume, the acid concentration, the start and end times, and the batch status. Four entities depend on it. The telemetry entity holds the timestamped mass, pH, and temperature readings, and is the highest-volume table in the schema because it accumulates one row per sensor sample per second. The concentration\_estimates entity holds the successive soft-sensor outputs with their associated uncertainty. The titration\_references entity holds the laboratory values, carrying both the batch it validates and the analyst who performed it, with one row per replicate so that the triplicate structure of the validation programme is preserved. The batch\_labels entity holds the single issued label for a completed batch, recording the final concentration, the computed dilution ratio, and the code printed on the container, and therefore stands in a one-to-one relationship with batches.
-
-The notifications entity records each alert dispatched, referencing both the batch that triggered it and the user who received it, and retains the channel and delivery status so that failed deliveries can be identified.
-
-**3.3.5	Network Design**
-
-
-**Figure 3.3.5.** Network Design
-
-
-Figure 3.3.5 presents the network design, which is organised into a deployment tier at the barangay and an application tier in the cloud.
-
-At the deployment site the Eggsfert reactor unit carries the ESP32-S3-N16R8 controller, the load cell with its HX711 amplifier, the pH probe conditioned through the ADS1115 ADC, the temperature sensor, the PCF8574 actuator expander, and the on-board microSD buffer. The controller connects over Wi-Fi to the wireless access point at the barangay facility, and from there over HTTPS to the public internet. No inbound connection to the reactor is required, since the device initiates all communication; this avoids the need for port forwarding and keeps the device unreachable from outside the local network.
-
-In the application tier the FastAPI application server exposes the REST interface and hosts the soft-sensor service, and communicates over SQL with the PostgreSQL database server. Push notifications are dispatched through a third-party notification service rather than being delivered by the application server directly, so that alerts continue to reach community gardeners whose devices are not actively connected.
-
-One remote client type consumes the service. The React Native mobile application serves both user groups over HTTPS under role-based access: barangay agricultural officers, who operate the reactor through the On-Device HMI at the unit itself and consult historical analytics remotely through the application, and community gardeners, who receive their batch data over HTTPS and their batch-ready alerts through the notification service. Because the endpoint decision executes at the edge, an interruption anywhere along this path suspends reporting but does not suspend production.
+Once authenticated the user reaches the home dashboard, from which five target client functions are planned: viewing the live status of a batch together with its predicted completion time (once `EV06` calibrated); opening the batch label, which presents the measured/estimated calcium concentration and the computed dilution ratio; and receiving the push notification issued when a batch is ready (with printed bottle-label dosing cards available on-site for non-smartphone users). **Phase 2 target pre-field extensions** beyond Wave-1 `mobile.py` explicitly add `F3` (*View Nearest Barangay Collection Point*), `F5` (*View Profile & Contribution History*), and collection confirmation (`Figure 3.3.3.1`), backed by the planned `collection_points` and `shell_contributions` tables and target endpoints `/mobile/collection-points` and `/mobile/contributions` defined in Section 3.3.4. All paths converge on logout, which terminates the session.
 
 
-**3.4   	Development and Testing**
 
-●     **Development Phase Requirements**
 
-1\.    Hardware Requirements:
+**3.3.3.5 System Flowchart: IoT Reactor Control Process**
 
-| **Hardware** **Image** | **Name/** **Description/** **Model** | **Purpose in the Project** | **Price** **(original price and discounted price)** | **Availability in the Phil.** |
-| :---: | :---: | :---: | :---: | :---: |
-|  | **Microcontroller (ESP32-S3-N16R8)** | Main controller of Eggsfert. Reads sensor data and controls the motor, pump, and valve, and communicates with the backend via Wi-Fi/MQTT. The board integrates its own 5.0-inch 800×480 touchscreen display, so the On-Device HMI runs directly on this controller without a separate display module. | ₱2,500.00 | Shopee / Lazada PH import, verified August 2026 |
-|  | **Load Cell (5 kg Single-Point Load Cell)** | Measures the weight of eggshells placed into the system for input-weight measurement and yield tracking. | ₱99-₱150 | Makerlab PH |
-|  | **ADC (HX711 24-bit ADC Breakout)** | Converts the load cell's analog signal into digital weight data that can be processed by the ESP32. | ₱55-₱80 | Circuitrocks |
-|  | **pH Sensor (Analog pH Sensor Kit + BNC Probe / SEN0161)** | Measures the pH of the reaction mixture to monitor reaction conditions and help determine the appropriate reaction state. | ₱1,256–₱2,900 | PowerMav / Erovoutika (DFRobot) |
-|  | **16-Bit ADC Module (ADS1115, I2C — Planned Upgrade `HD01`)** | Conditions the analog pH sensor output at 16-bit resolution to improve SNR over native ESP32 ADC (`HD01` upgrade; active `Eggs - IoT` DualNode bench prototype currently reads `PH-4502C` via native ADC pending integration). Included in reconciled Ledger 1 A1 (`₱9,746.00`). | Included in A1 (`₱9,746.00`) | Makerlab PH / Circuitrocks |
-|  | **Temperature Probe (DS18B20 Waterproof Temperature Probe)** | Monitors the temperature of the reaction mixture as an additional parameter for analyzing reaction behavior. | ₱105-₱200 | Erovoutika |
-|  | **Non-Volatile Data Storage (MicroSD Module + 8GB Card)** | Stores sensor readings and system logs locally for data backup and store-and-forward telemetry. | ₱230-₱300 | Shopee / Circuitrocks |
-|  | **Electromechanical Actuator (DC Worm Gear Motor, 12V 40RPM, 8 kg-cm)** | Provides high-torque rotational movement for the eggshell-crushing mechanism. This is the recommended crusher motor for the prototype. | ₱405-₱505 | Erovoutika |
-|  | **Motor Driver (L298N)** | Controls the direction and operation of the DC worm gear motor used for crushing the eggshells. | ₱79 | Erovoutika |
-|  | **Peristaltic Pump (12V, INTLLAB, 19–100 mL/min)** | Automatically transfers and doses liquid into the reaction vessel while keeping the liquid isolated from the pump mechanism. | ₱370-₱500 | Makerlab PH |
-|  | **Solenoid Valve (12V Normally-Closed)** | Controls the drainage of the processed solution from the reaction vessel. | ₱350-₱427 | Createk / Lazada FUXING |
-|  | **Inline Sediment Filter (80-Mesh / 177 µm Food-Grade Stainless Steel)** | Installed upstream of the solenoid drain valve below the 15-degree conical sump to trap unreacted shell fragments and membrane residue. Included in reconciled Ledger 1 A1 (`₱9,746.00`). | Included in A1 (`₱9,746.00`) | Shopee / Hardware stores |
-|  | **4-Channel Relay Module + I2C Expander (PCF8574 — Planned Upgrade `HD06`)** | Optocoupler-isolated relay bank safely switching higher-current 12 V actuators; `PCF8574` I2C GPIO expander (`HD06`) frees controller pins on the SingleNode branch (while `Eggs - IoT` also maintains a split DualNode ESP32-S3-N16R8 bench topology). Included in reconciled Ledger 1 A1 (`₱9,746.00`). | ₱65-₱150 *(relay; expander in A1)* | Circuitrocks |
-|  | **Power Supply (12V 15A SMPS + LM2596 Buck Regulator)** | Provides stable 12 V power for actuators and regulated decoupled 5 V logic/analog rails via LM2596 step-down converter (included in reconciled Ledger 1 A1 `₱9,746.00`). | ₱450-₱600 *(SMPS; LM2596 in A1)* | Shopee / Plusivo |
-|  | **Containment Container (5L Food-Grade PP Reaction Vessel)** | Holds the eggshell material and liquid during the extraction/reaction process. | ₱100-₱200 | ACE / True Value / Wilcon |
-|  | **Tubing (Chemical-Resistant Silicone Tubing + Fittings)** | Transfers liquid between the pump, reaction vessel, valve, and collection container while providing resistance to the acidic solution. | ₱150-₱400 | Shopee |
-|  | **Frame / Enclosure (Plywood or Acrylic)** | Supports and protects the mechanical and electronic components of the prototype. | ₱300-₱800 | Hardware store / Divisoria acrylic shops |
-|  | **Wiring, Perfboard, Connectors, Terminal Blocks** | Provides organized and secure electrical connections between the ESP32, sensors, motor driver, relay, power supply, and actuators. | ₱400-₱800 | Circuitrocks |
-|  | **Fasteners and Mounting Hardware** | Secures the motor, sensors, pump, tubing, frame, and other components during prototype assembly. | ₱200-₱400 | Hardware stores |
-|  | **Chemical Reagent and Chelating Agent (Disodium EDTA Dihydrate, 50g, Reagent Grade)** | Used in the laboratory titration procedure to determine the calcium concentration of the produced WCA fertilizer. | ₱400-₱1,400 | Chemline Scientific / University stockroom |
-|  | **Caustic Soda (Sodium Hydroxide USP Grade, 500g)** | Used to adjust the sample pH as required during the calcium analysis procedure. | ₱530 | Dalkem Corp. |
-|  | **Complexometric Chemical Indicator (Patton-Reeder / Calconcarboxylic Acid, CAS 3737-95-9, 25g; supersedes Eriochrome Black T)** | Used at pH >= 12 for calcium-selective EDTA complexometric titration (EBT at pH 10 measures total Ca + Mg hardness and is unsuitable for selective Ca assay in mixed-carbonate chicken, quail, or duck shells; distinct from Calcon CAS 2538-85-4). Run with blanks and matrix-spike recovery checks. | ₱600-₱1,200 | Chemline Scientific |
-|  | **Calcium Carbonate USP, 250g (EDTA Standard)** | Used as a reference/standard material for the calcium analysis procedure. | ₱300-₱1,500 | Dalkem Corp. |
-|  | **Distilled Water (\~15L)** | Used for laboratory preparation, cleaning, dilution, and analytical procedures. | ₱150-₱450 | Refilling station / iMed Pharmacy |
-|  | **Filter Paper and Funnel** | Separates solid eggshell residue from the liquid WCA solution during laboratory processing. | ₱400-₱800 | Chemline / Shopee |
-|  | **Burette, Pipettes, Volumetric and Erlenmeyer Flasks** | Used for titration, sample preparation, measurement, and preparation of laboratory solutions. | ₱0 *(Borrowed; valued at ₱2,500.00 in-kind in Ledger 1 / Financial Feasibility Table 2.7; ₱6,000 if purchased new)* | University Chemistry Laboratory |
-|  | **Optional Calcium by AAS, up to 3 samples** | Provides an independent cross-check of calcium concentration if additional laboratory verification is required. EDTA complexometric titration remains the primary/reference method for Objective 4. AAS is not included in the base-case validation budget; if invoked, the verified UPLB CAFS-IPB per-sample rate is ₱1,950 for 3 samples (the ₱4,750 figure below reflects the earlier bundled proposal quote). | ₱1,950 *(per-sample UPLB rate)* / ₱4,750 *(earlier bundled quote)* | UPLB CAFS-IPB Analytical Services Lab |
-|  | **Tomato Seeds (Super Pope Determinate, 200 pcs)** | Used in the plant-growth experiment to evaluate the effectiveness of the WCA fertilizer. | ₱69-₱200 | Lazada PH |
-|  | **Planting Bags, 50 pcs** | Used as containers for growing tomato plants during the fertilizer effectiveness experiment. | ₱105-₱200 | Anilapack |
-|  | **Potting Mix, 30L** | Provides the growing medium for tomato plants used in the experimental evaluation. | ₱450 | Greengarden.ph / Campus soil |
-|  | **NutriHydro CalBor Supreme, 1L (Commercial Positive Control)** | Serves as the commercial calcium fertilizer control for comparison with the WCA fertilizer produced by Eggsfert. Replaces the originally specified Yara Caltrac, which was confirmed unavailable at Philippine retail. *The ₱1,080.00 price represents the current procurement price adopted for the agronomic positive-control product. For financial comparison, the analysis uses the verified low-end retail price of ₱960/L for NutriHydro NH Bio CalBor Supreme.* | ₱1,080.00 | Own store, Lazada PH / Shopee PH |
-|  | **Complete Fertilizer 14-14-14, 500g** | Provides standard basal nutrients for the plant-growth experiment so that calcium can be evaluated as the main treatment variable. | ₱200-₱350 | Agricultural supply store |
-|  | **Hand Sprayer and Pest Control** | Used to maintain the experimental plants and apply pest-control treatments when necessary. | ₱230-₱500 | Shopee / Agricultural supply store |
-|  |  |  | **₱16,917 (Original Unreconciled Proposal Subtotal — see Ledger 1 total ₱28,641.50 gross / ₱26,141.50 net cash below)** |  |
+Figure 3.3.3.5 presents the deterministic seven-state monitoring finite state machine executed by the ESP32-S3-N16R8 controller (`EggsFertAlgorithm`) with physical drain actuation compile-time locked (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`).
+
+```mermaid
+stateDiagram-v2
+    [*] --> BOOT_SAFE
+    BOOT_SAFE --> IDLE_SAFE : "Startup configure() valid & safe sensors"
+    BOOT_SAFE --> HOLD_REVIEW : "Missing/invalid config or gap"
+    BOOT_SAFE --> FAULT_LATCHED : "Hard fault or invalid/non-monotonic time_s"
+    IDLE_SAFE --> MONITORING : "New batch_id & baseline_id"
+    MONITORING --> CANDIDATE_REVIEW : "Rate & pH slope dwell satisfied (T < 45.0 C; actuation = 0)"
+    MONITORING --> HOLD_REVIEW : "Gap, motion, transfer, OverTemp (T >= 45.0 C), or invalid"
+    MONITORING --> FAULT_LATCHED : "Hard fault, duplicate seq, or numerical fault"
+    CANDIDATE_REVIEW --> COMPLETE_RECORDED : "Operator record_complete (drain floor pH >= 5.20; locked = 0)"
+    CANDIDATE_REVIEW --> MONITORING : "Criterion lost before completion"
+    CANDIDATE_REVIEW --> HOLD_REVIEW : "Gap, motion, OverTemp (T >= 45.0 C), or invalid"
+    CANDIDATE_REVIEW --> FAULT_LATCHED : "Hard fault, duplicate seq, or numerical fault"
+    HOLD_REVIEW --> IDLE_SAFE : "Explicit acknowledge & T < 45.0 C"
+    FAULT_LATCHED --> IDLE_SAFE : "Acknowledge + E-stop clear + valid sensors"
+    COMPLETE_RECORDED --> IDLE_SAFE : "Explicit operator acknowledge"
+```
+
+**Figure 3.3.3.5.** System Flowchart / State Machine: IoT Reactor Monitoring FSM (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`)
+
+In Figure 3.3.3.5, `EggsFertAlgorithm` is initialized at startup via `configure(defaultLiveConfig(), defaultModeARecipe())` with `134.2 g`, `0.95`, `45.0 g/L`, `4.0 L`, `streaming_mode = true`, and `max_temperature_c = 45.0 °C` in both DualNode `Node 1` and legacy `SingleNode` firmware. **Repository parity qualification:** `LossFilter`, the seven-state `Monitor` FSM, and the `21` `calculate()` primitives are parity-matched across `Eggs - Server` (`algorithm.py` / `algorithm_math.py`) and `Eggs - IoT`, whereas **`OverTemp` (`max_temperature_c = 45.0 °C`, `Reason::OverTemp = 1024`) and `streaming_mode = true` (`PhWindowCapacity = 512`) are currently `Eggs - IoT` firmware extensions pending backend `algorithm.py` parity sync** (where `Eggs - Server`'s `AlgorithmConfig`, `replay()`, and `DeviceReplay` omit `max_temperature_c`/`OverTemp`/`streaming_mode` and cap `samples` at `max_length = 500`). Two clock and calibration behaviors verified in firmware are explicitly distinguished: (1) `CloudSync::isTimeSynced()` (`std::time(nullptr) > 1700000000`) gates `Node 2` HTTPS TLS upload only—`Node 1` timestamps samples monotonically from `esp_timer_get_time()` (`ControlTasks.cpp:384`), never enters `FAULT_LATCHED` from SNTP loss, and cold-reboots into `BOOT_SAFE -> IDLE_SAFE` (`batch_id = UNSET`) during outages exceeding `500 VA` UPS hold-up unless power-recovery resumption (`OP-PW-01`) is added; and (2) Wave-1 `ControlTasks.cpp:36-40` ships with uncalibrated `LoadCellCalibrationFactor = 1.0F` and `PhNeutralVoltageMv = PhAcidVoltageMv = 0.0F` defaults (`isCalibrated() == false` forcing `HOLD_REVIEW`), `msg.moving` stays `false`, `DS18B20` ATC (`NonBlockingPH4502C.cpp:60-68`) and `HD01` I2C/`ADS1115` (`node1_pins.h:15-41`) remain pending, `Node 2` HMI runtime calibration and `requestRecordComplete()` operator UI are unimplemented (`OP-UI-01`), and BOTH `ControlTasks.cpp:469, 508, 541` `sample_seq = 0UL` and `GatewayTasks.cpp:113-124` `HMI_B_<millis/1000>_<ui_batch_nonce>` reset/collide on reboot (`OP-FW-01`) until Phase 2 software integration (`EV03–EV07`).
+
+The operator loads prepared eggshells and manually pours the `4.0 L` vinegar charge with manual initial mixing at `t = 0` (`Sample_0` baseline capture, after which active gravimetric logging proceeds quiescently until `EV03` wires `PwmAgitator`/`moving` gating, since unflagged stirring with `moving = false` passes through the 5-point median filter while bypassing `HOLD_REVIEW` motion gating and `settling_s` reset), while the peristaltic pump stays governed by `MaxAcidPumpContinuousUs = 15 s` as a manual bench-jog safety pulse cap and `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` locks autonomous actuation, after which the controller tares the load cell and references the blank evaporation baseline. Sampling of mass, pH, and temperature executes at `100 Hz` (`10 ms`) MCU polling (`10 Hz` HX711 DRDY) with `0.5 Hz` (`2 s`) HMI updates and decoupled `60 s` persistent batch logging on governing DualNode `Node 1`.
+
+Each sample passes through the motion/settling gate (`moving` and `settling_s`), the five-point median pre-filter, and then the linear Kalman filter (`LossFilter`), which maintains an estimate of the apparent mass-loss rate and its uncertainty, while `streaming_mode = true` (`Eggs - IoT` firmware extension) replaces the 500-sample total-run halt (`MaxSamples = 500`, retained in `Eggs - Server` `DeviceReplay` `max_length = 500` for stateless replay) with the `PhWindowCapacity = 512` circular sliding window for uninterrupted 24–29 hour batches. If measured liquid temperature reaches `T >= 45.0 °C`, `EggsFertReplay` immediately triggers `Reason::OverTemp = 1024`, marks the sample invalid, and latches `HOLD_REVIEW` across acknowledgments until temperature falls below `45.0 °C`. Candidate endpoint readiness is evaluated on every cycle, requiring the estimated rate and rolling OLS pH slope (`phSlopeRing`) plus their conservative uncertainty bounds to remain within commissioned dwell targets (`candidate_dwell_s = 300 s`, `min_candidate_samples = 6`) alongside the implemented `DrainValve` floor of `pH >= 5.20` paired with `CANDIDATE_REVIEW || COMPLETE_RECORDED` (preserving a `0.31 pH` ideal margin—or `~0.20 pH` under Davies ionic-strength `I ~ 0.955 M` activity shift—below the `pH_eq = 5.509` baseline equilibrium while keeping physical drain actuation locked pending `HD01` + `DS18B20` ATC, `OP-UI-01`, `OP-FW-01`, `OP-PW-01`, and `EV04`/`EV07`/Objective 7 validation). Importantly, shipped `defaultLiveConfig()` sets `rate_limit_g_h = 30.0 g/h` while steady-state `LossFilter` `rate_sd_g_h` is `17.19 g/h` (`dt = 2 s`) or `21.85 g/h` (`dt = 60 s`) against a `~1.93–2.34 g/h` average batch rate (`56.06 g / 24–29 h`), so `|rate| + rate_sd < 30.0` passes trivially from startup and requires retuning (`q` and `rate_limit_g_h < 2 g/h`) during `EV03`/`EV06` commissioning.
+
+Every `60 s` persistent batch snapshot (plus batch start and `COMPLETE_RECORDED` events) is written by `SdBatchLogger` on `Node 1` into the `/eggsfert_log_v1.bin` SD-primary bounded FIFO (`MaxSdPendingRecords = 4096U`, holding `~68.27 h` at `60 s` cadence, with crash-safe `.tmp` compaction at `200`-record threshold and a `50U` RAM fallback holding `50 min` at `60 s` if SD is unmounted). When Wi-Fi and TLS server readiness (`isApiReady()`) hold, `Node 2` (`CloudSync`) uploads `LogRecordPayload` frames via verified-TLS HTTPS REST (`POST /api/v1/iot/telemetry`), persisting into `device_telemetry_records` (`BigInteger` `record_crc32`, idempotent `(device_id, batch_id, sequence)`) and advancing `Node 1`'s SD checkpoint (`MSG_LOG_ACK`) **only** when HTTP 200 returns `"durable": true` with matching `batch_id`, `sequence`, and `record_crc32`; if offline, records remain buffered in the SD FIFO (or RAM fallback tracking `dropped_overflow_` beyond `50` slots). When candidate criteria are satisfied, the controller transitions to `CANDIDATE_REVIEW` for operator/laboratory verification (keeping the solenoid drain valve closed while `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` pending `HD01-HD05`/active `EV01-EV09` [`EV10` archival-only]/`OP-UI-01`/`OP-FW-01`/`OP-PW-01` sign-off), logs the batch, issues the label upon administrative `COMPLETE_RECORDED` disposition, and triggers notification dispatch.
+
+
+**3.3.4 Database Design**
+
+Figure 3.3.4 presents the entity relationship diagram of the Eggsfert database in PostgreSQL 17, separating implemented core ORM entities from planned pre-field analytical extensions.
+
+```mermaid
+erDiagram
+    ORGANIZATIONS ||--o{ MEMBERSHIPS : contains
+    USERS ||--o{ MEMBERSHIPS : holds
+    ORGANIZATIONS ||--o{ DEVICES : owns
+    ORGANIZATIONS ||--o{ COLLECTION_POINTS : "hosts (planned)"
+    DEVICES ||--o| DEVICE_ALGORITHM_CREDENTIALS : authenticates
+    DEVICES ||--o{ DEVICE_TELEMETRY_RECORDS : "persists (idempotent)"
+    DEVICES ||--o{ BATCHES : executes
+    USERS ||--o{ BATCHES : "initiates (planned)"
+    USERS ||--o{ SHELL_CONTRIBUTIONS : "logs (planned)"
+    COLLECTION_POINTS ||--o{ SHELL_CONTRIBUTIONS : "receives (planned)"
+    BATCHES ||--o{ MEASUREMENTS : records
+    BATCHES ||--o{ CONCENTRATION_ESTIMATES : "produces (planned)"
+    BATCHES ||--o{ TITRATION_REFERENCES : "validated_by (planned)"
+    BATCHES ||--o| BATCH_LABELS : "issues (planned)"
+    BATCHES ||--o{ NOTIFICATIONS : "triggers (planned)"
+    USERS ||--o{ NOTIFICATIONS : creates
+    NOTIFICATIONS ||--o{ NOTIFICATION_RECIPIENTS : targets
+    USERS ||--o{ NOTIFICATION_RECIPIENTS : receives
+```
+
+**Figure 3.3.4.** Database Design: Entity Relationship Diagram (Implemented Core, Durable Telemetry Table, and Planned Analytical Extensions)
+
+
+As modeled in Figure 3.3.4, the PostgreSQL 17 schema explicitly separates **implemented core entities** in the backend ORM model layer from **planned pre-field analytical extensions**:
+
+- **Implemented Core Tables:** `users`, `organizations`, `memberships`, `control_center`, `browser_sessions`, `mobile_sessions`, `mobile_access_policy`, `devices` (including `kind`, `hardware`, `firmware`, `desired_config`, `reported_config`, and `last_contact`), `device_algorithm_credentials` (hashed per-device bearer tokens), `device_telemetry_records` (added via Alembic migration `0016`, storing `device_id`, `batch_id`, `sequence`, `time_s`, `mass_g`, `ph`, `temperature_c`, `fsm_state`, `validity_flags`, unsigned 32-bit `record_crc32` in `BigInteger`, and `received_at` under `uq_device_telemetry_seq` idempotency for `POST /api/v1/iot/telemetry`), `batches` (`id`, `device_id`, `created_at`), `measurements` (`batch_id`, `sequence`, `measured_at`, `received_at`, `ph`, `ec_us_cm`, `temperature_c`), `device_logs`, `device_requests`, `notifications`, `notification_recipients` (linking each `notification_id` to targeted `user_id`), `releases`, `deployments`, `experiments`, and `audit`. Note that the legacy simulator `/telemetry` endpoint remains gated at `HTTP 409` for physical devices while `POST /api/v1/iot/algorithm/replay` performs strictly stateless algorithm replay verification.
+- **Planned Pre-Field Schema Extensions:** Prior to Barangay 173 field validation, an additive Alembic migration will add `mass_g` (and optional `TimescaleDB` hypertable partitioning for 1 Hz curves) to `measurements`, extend `batches` with `operator_id` (linking `USERS` to `BATCHES`), `shell_g`, `acid_volume_l`, `acid_g_l`, and `status`, link `notifications` directly to `batch_id`, and introduce five dedicated pre-field tables: `concentration_estimates` (soft-sensor series with uncertainty), `titration_references` (preserving replicate rows for triplicate Patton-Reeder EDTA validation by the analyst), `batch_labels` (1:1 issued label with verified `g Ca/L`, 15%-margin dilution ratio, and printed container code), `collection_points` (barangay eggshell drop-off locations and operating hours, exposed via planned `/mobile/collection-points`), and `shell_contributions` (gardener feedstock mass deposits, sanitization status, and collection confirmation, exposed via planned `/mobile/contributions`).
+
+
+**3.3.5 Network Design**
+
+Figure 3.3.5 presents the Eggsfert network design, organized into a deployment tier at the barangay and an application tier in the cloud.
+
+```mermaid
+flowchart LR
+    subgraph SITE["Barangay Deployment Tier"]
+        N1["Node 1 / Reactor Sensors, Relays & SD FIFO Buffer (Actuation = 0)"]
+        N2["Node 2 / On-Device LVGL HMI + TLS Gateway"]
+        AP["Barangay 2.4 GHz Wi-Fi AP"]
+        N1 <-->|"UART1 0xAA 0x55 SOF + CRC16-CCITT (460800 bps) + MSG_LOG_ACK"| N2
+        N2 -->|"Outbound TLS 1.2+ HTTPS POST /api/v1/iot/telemetry (Target: MQTTS)"| AP
+    end
+    subgraph CLOUD["Cloud Application Tier (Eggs - Server)"]
+        API["FastAPI Backend (REST API + Auth/RBAC)"]
+        DB[("PostgreSQL 17 + Redis/Celery")]
+        API <--> DB
+    end
+    AP -->|"Public Internet HTTPS"| API
+    API -->|"HTTPS"| WEB["React 19 + Vite Web Admin Dashboard (Implemented)"]
+    API -.->|"Bearer API + Simulated FCM"| MOB["React Native App (Eggs - App Scaffold; Phase 2 Sync)"]
+    N2 -.->|"NimBLE 5.0 BLE (GATT Telemetry & E_HOLD/ACK/START; Wi-Fi Provisioning Target)"| MOB
+    SITE -->|"Printed Bottle Labels & Dosing Cards"| GARD["Community Gardeners (Offline Fallback)"]
+```
+
+**Figure 3.3.5.** Network Design (Implemented Durable HTTPS Telemetry / Web Admin Baseline and Target Mobile/MQTTS Extensions)
+
+
+As structured in Figure 3.3.5, communication flows across the barangay deployment tier and the cloud application tier as follows.
+
+At the deployment site, the `Node 1` controller acquires load-cell (`HX711`), pH (`PH-4502C` via `10k/15k` bench divider on `GPIO 7` or `HD01` `ADS1115` behind a precision `2:1` divider once `node1_pins.h` declares I2C pins and the `ADS1115` driver is added; `SEN0161` on legacy SingleNode), and `DS18B20` temperature telemetry, logging persistent `60 s` snapshots directly on `Node 1`'s dedicated `FSPI` MicroSD FIFO (`SdBatchLogger`, `4096` records = `~68.27 h`, with `50`-record RAM fallback = `50 min` at `60 s` without SD) while streaming `2 s` (`0.5 Hz`) updates over `UART1` to `Node 2`'s On-Device HMI. The `Node 2` gateway connects over 2.4 GHz Wi-Fi using Wi-Fi/API credentials read-only from pre-flashed NVS (`"eggsfert_net"`, `CloudSync::init()`) to the facility access point and initiates all outbound traffic via verified-TLS HTTPS REST (`POST /api/v1/iot/telemetry`, issuing `MSG_LOG_ACK` back to `Node 1` only upon PostgreSQL `"durable": true` commit; authenticated MQTTS remains a target upgrade). Because the device initiates all connections, no inbound port forwarding is required and the reactor remains unreachable from outside the local network; `Node 2`'s `BleGateway` (`NimBLE 5.0`) implements authenticated local BLE GATT telemetry relay (`TelemetryCharUuid`) and `E_HOLD`/`ACK`/`START` remote commands, while field BLE Wi-Fi provisioning remains a Phase 2 target.
+
+In the application tier, the FastAPI server exposes the REST API, verifies device/user credentials, commits durable telemetry to `device_telemetry_records`, executes stateless algorithm replay checks (`/api/v1/iot/algorithm/replay` for commissioning diagnostics), and communicates with PostgreSQL 17 and Redis/Celery workers. Two client tiers consume the service: the **implemented React 19 and Vite web admin/commissioning dashboard** used by administrators and laboratory analysts, and the **cross-platform React Native (`0.88.1` / `Expo ^58.0.26`) mobile application (`Eggs - App`)**—currently an existing `StyleSheet`-styled UI/scaffold repository wired to the read-only native bearer API (`/auth/mobile/*`, `/mobile/organizations`) and seeded with legacy mock parameters (`21`-day / `360 g` / `450 mL` / `5.72 g/L` / `1:42`) awaiting Phase 2 REST sync, `134.2 g` / `4.0 L` alignment, and live FCM notifications for barangay officers and gardeners, supplemented by printed bottle-label dosing cards for smartphone-free access. Because endpoint evaluation executes at the edge, connectivity interruptions suspend cloud reporting without halting batch monitoring (up to the `~68.27 h` SD FIFO capacity on DualNode `Node 1`).
+
+
+**3.4 Development and Testing**
+
+**Development Phase Requirements**
+
+1. Hardware Requirements: Table 3.4.1 itemizes the prototype hardware, metrological calibration standards, analytical reagents, feedstock, and Objective 7 agronomic consumables reconciled into Ledger 1.
 
 **Table 3.4.1.** Hardware Costings
 
-*Table 3.4.1 itemizes prototype hardware and consumable components only. The reconciled, audited project cost—including metrological calibration, protective equipment, feedstock, and contingency—is presented in full in Financial Feasibility Table 2.7, which totals ₱28,641.50 gross (₱26,141.50 net cash requirement); figures in this table should be read alongside that reconciliation rather than summed on their own.*
+| **Name / Description / Model** | **Purpose in the Project** | **Price (Original / Reconciled Benchmark)** | **Availability in the Philippines** |
+| :--- | :--- | :--- | :--- |
+| **Microcontroller & HMI (`2x ESP32-S3-DevKitC-1 N16R8` + `4.0-in ST7796S/FT6336` DualNode; vs. `5.0-in Sunton` SingleNode)** | Governing v1 **DualNode** (`Node 1` controller + `Node 2` HMI/TLS gateway, `A1 = ₱12,246.00`, `+₱2,500.00` over `₱9,746.00` SingleNode reference; `+₱3,500.00` upper stress bound). Runs `EggsFertAlgorithm` (`streaming_mode = true` firmware extension), `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`, `POST /api/v1/iot/telemetry`, and LVGL HMI. | ₱3,140.00 *(DualNode `2x ₱595.00` + `₱1,950.00` 4.0-in HMI)* / ₱2,500.00 *(SingleNode ref)* | Shopee / Lazada PH import, verified August 2026 |
+| **Load Cell (5 kg Single-Point Load Cell)** | Measures input eggshell mass and reactor mass-loss telemetry for yield tracking (`100 Hz` MCU polling of `10 Hz` HX711 DRDY, `2 s` publish cadence to `taskAlgorithm`, tare-zeroed with eggshell membrane removed). | ₱99–₱150 *(₱135.00 in `A1`)* | Makerlab PH |
+| **ADC (HX711 24-Bit ADC Breakout)** | Converts the load cell differential analog bridge signal into digital mass readings for the ESP32-S3 controller. | ₱55–₱80 *(₱70.00 in `A1`)* | Circuitrocks |
+| **pH Sensor (`PH-4502C` + `E201-BNC` / `SEN0161`)** | Measures reaction mixture pH during extraction to track neutralization toward equilibrium (`pH_eq = 5.509` ideal / `~5.40` Davies ionic-strength corrected; implemented `DrainValve` floor `pH >= 5.20` paired with `CANDIDATE_REVIEW \|\| COMPLETE_RECORDED`). | ₱1,256–₱2,900 *(₱2,078.00 in `A1`)* | PowerMav / Erovoutika (DFRobot) |
+| **16-Bit ADC Module (`ADS1115`, I2C `HD01` + Precision `2:1` Divider)** | Conditions the analog pH sensor output (`0–5.0 V` scaled via `2 x 10 kOhm ±0.1%` divider to `0–2.50 V <= 3.6 V` `VDD + 0.3 V` max; `±4.096 V` FSR = `0.250 mV/LSB` sensor-referred). **Pending pre-deployment integration:** `node1_pins.h:15-41` currently declares zero I2C `SDA/SCL` pins and `Node1_Controller` lacks an `ADS1115` driver and `DS18B20` ATC (active bench reads `PH-4502C` via native `GPIO 7` `10k/15k` divider until `HD01` + `OP-UI-01` close). | ₱260.00 *(in DualNode `A1`; ₱195.00 SingleNode ref)* | Makerlab PH / Circuitrocks |
+| **Temperature Probe (DS18B20 Waterproof Temperature Probe)** | Monitors reaction mixture temperature (`°C`) for `T >= 45.0 °C` fail-closed `OverTemp` protection (`Eggs - IoT` extension pending `algorithm.py` sync), Arrhenius compensation (`T_ref = 25 °C`), and pending `DS18B20` ATC (`NonBlockingPH4502C.cpp:60-68`). | ₱105–₱200 *(₱155.00 in `A1`)* | Erovoutika |
+| **Non-Volatile Data Storage (MicroSD Module + 8 GB Card)** | Hosts the `/eggsfert_log_v1.bin` SD-primary bounded FIFO (`MaxSdPendingRecords = 4096U` = `~68.27 h` at `60 s` persistent log cadence; `50U` RAM fallback = `50 min` without SD; safe `.tmp` compaction) on DualNode `Node 1`. | ₱230–₱300 *(₱265.00 in `A1`)* | Shopee / Circuitrocks |
+| **Electromechanical Actuator (DC Worm Gear Motor, 12 V 40 RPM, `8–10 kg-cm`)** | Provides high-torque rotational drive for the mechanical eggshell-crushing stage (`5840-31ZY`, `8-10 kg-cm`). | ₱405–₱505 *(₱455.00 in `A1`)* | Erovoutika |
+| **Motor Driver (`L298N`) & Agitator Stage (`PwmAgitator`)** | `L298N` (`₱79.00`) drives the synchronized `PwmCrusher`/`RelayCrusher` stage; DualNode adds `PwmAgitator` (`GPIO 14`, `₱750.00`, absent in SingleNode; locked at `0%` duty under `ACTUATION = 0`). | ₱79.00 *(L298N)* + ₱750.00 *(DualNode agitator)* | Erovoutika / Makerlab PH |
+| **Peristaltic Pump (12 V, INTLLAB, 19–100 mL/min)** | Retained behind `MaxAcidPumpContinuousUs = 15 s` manual bench-jog safety pulse cap (`4.0 L` initial `4.5% w/v` cane vinegar charging is manual pour in v1). | ₱370–₱500 *(₱435.00 in `A1`)* | Makerlab PH |
+| **Solenoid Valve (12 V NC) + Manual Bypass Ball Valve** | Controls fail-closed drainage (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`, `pH >= 5.20` + dwell gate); DualNode adds parallel manual bypass ball valve (`₱240.00`) for v1 operation while solenoid stays locked off. | ₱350–₱427 *(₱390.00 solenoid + ₱240.00 bypass)* | Createk / Lazada FUXING |
+| **Inline Sediment Filter (80-Mesh / 177 µm Food-Grade Stainless Steel)** | Installed upstream of the solenoid/bypass drain path below the 15-degree conical sump to trap unreacted shell fragments and membrane residue. | ₱240.00 *(in `A1`)* | Shopee / Hardware stores |
+| **4-Channel Optocoupled Relay Module (+ Hardware NC E-Stop)** | Active-LOW optocoupled relay bank switching 12 V actuators (`NODE1_ESTOP_HARDWARE_INSTALLED = 0` `GPIO 8` NC mushroom switch budgeted at `₱220.00` in DualNode `A1`; DualNode omits SingleNode's `PCF8574` `HD06`, `₱115.00`, which is legacy-SingleNode-only / N/A on DualNode). | ₱65–₱150 *(₱110.00 relay + ₱220.00 E-stop in DualNode `A1`)* | Circuitrocks |
+| **Power Supply (12 V 15 A SMPS + `2x LM2596/MP1584` Buck Regulators)** | Provides 12 V actuator power and separate decoupled `Node 1`/`Node 2` 5 V logic/analog rails + flyback diodes (`₱239.00` DualNode vs. `₱139.00` SingleNode). | ₱450–₱600 *(₱525.00 SMPS + ₱239.00 DualNode reg.)* | Shopee / Plusivo |
+| **Containment Container (5 L Food-Grade PP Reaction Vessel)** | Holds crushed eggshell feedstock and vinegar solution during batch processing (`4.0 L` nominal acid charge). | ₱100–₱200 *(₱185.00 in `A1`)* | ACE / True Value / Wilcon |
+| **Tubing (Chemical-Resistant Silicone Tubing + Fittings)** | Connects pump, reaction vessel, filter, valve, and collection container while resisting weak acetic acid. | ₱150–₱400 *(₱275.00 in `A1`)* | Shopee |
+| **Frame / Dual-Node Enclosure (Plywood or Acrylic + Grommets)** | Supports and protects mechanical and electronic components with dedicated HMI bezel and vibration grommets (`₱920.00` DualNode vs. `₱550.00` SingleNode). | ₱300–₱920 *(₱920.00 in DualNode `A1`)* | Hardware store / Divisoria acrylic shops |
+| **Wiring, UART1 Harness, Connectors, Terminal Blocks** | Provides star-ground `AGND`/`PGND` terminations and cross-wired `UART1` (`460,800 bps` + `330–1,000 Ohm` series resistors; `₱780.00` DualNode vs. `₱550.00` SingleNode). | ₱400–₱800 *(₱780.00 in DualNode `A1`)* | Circuitrocks |
+| **Fasteners and Mounting Hardware** | Secures motor, sensors, pump, tubing, frame, and vessel during prototype assembly. | ₱200–₱400 *(₱300.00 in `A1`)* | Hardware stores |
+| **Subtotal `A1` Reactor Hardware (DualNode v1 vs. SingleNode Ref.)** | Itemized DualNode controller, sensors, actuators, enclosure, and harness subtotal (`+₱2,500.00` over SingleNode reference; `+₱3,500.00` upper stress bound). | **₱12,246.00** *(DualNode `A1`)* / **₱9,746.00** *(SingleNode ref)* | Reconciled across `A1.1–A1.25` |
+| **Metrological Calibration Standards (`A2`: Mass Set, Buffers/KCl, Ref. Thermometer)** | Certified calibration weights (`100 g`–`1 kg`, `₱1,450.00`), pH `4.01/7.00/10.00` buffers + `3 M KCl` (`₱592.00`), and reference thermometer check (`₱300.00`); carries into Ledger 2 CAPEX (`₱14,588.00 = A1 + A2`). | **₱2,342.00** *(Subtotal `A2`)* | DOST-ITDI / Chemline Scientific |
+| **Chemical Reagent and Chelating Agent (Disodium EDTA Dihydrate, 50 g, Reagent Grade)** | Primary titrant for laboratory complexometric EDTA assay (Objectives 4 & 5: `105` titrations + blanks) to quantify finished WCA calcium concentration (`g/L`). | ₱400–₱1,400 *(₱900.00 in `A3`)* | Chemline Scientific / University stockroom |
+| **Caustic Soda (Sodium Hydroxide USP Grade, 500 g)** | Adjusts sample pH >= 12 during calcium-selective EDTA titration. | ₱530.00 *(in `A3`)* | Dalkem Corp. |
+| **Complexometric Indicator (Patton-Reeder / Calconcarboxylic Acid, CAS 3737-95-9, 25 g; supersedes EBT)** | Calcium-selective endpoint indicator at pH >= 12 (superseding Eriochrome Black T, which co-titrates Mg2+ at pH 10; distinct from Calcon CAS 2538-85-4). Run with reagent blanks and matrix-spike recovery checks. | ₱600–₱1,200 *(₱900.00 in `A3`)* | Chemline Scientific |
+| **Calcium Carbonate USP, 250 g (EDTA Primary Standard)** | Standardizes EDTA titrant molarity prior to batch validation assays. | ₱300–₱1,500 *(₱900.00 in `A3`)* | Dalkem Corp. |
+| **Distilled Water (`20 L`)** | Used for standard preparation, glassware rinsing, dilution, and analytical blanks (`15 L` base + `5 L` Obj. 5). | ₱400.00 *(in `A3`)* | Refilling station / iMed Pharmacy |
+| **Filter Paper, Funnel, Sample Vials & Obj. 5 Consumables** | Separates residual solids from liquid WCA filtrate and covers blanks/spikes plus Objective 5 `n = 5` triplicate consumables (`₱620` + `₱500` + `₱200`). | ₱1,320.00 *(in `A3`)* | Chemline / Shopee |
+| **Burette, Pipettes, Volumetric and Erlenmeyer Flasks** | Used for titration, dilution, and analytical sample preparation (`₱4,950.00` cash + `₱2,500.00` in-kind = **`₱7,450.00` Subtotal `A3`**). | ₱0 cash *(Borrowed; ₱2,500.00 in-kind in `A3`; ₱6,000 if bought new)* | University Chemistry Laboratory |
+| **Optional Calcium by AAS, up to 3 samples (Excluded from Base Cash Budget)** | Optional external cross-check of calcium concentration. EDTA titration remains the primary/reference method for Objective 4; AAS is excluded from the base-case cash budget (`₱0.00` in Ledger 1 base; `₱1,950` verified UPLB CAFS-IPB rate vs. `₱4,750` earlier bundled quote). | ₱0.00 base *(Optional ₱1,950 / ₱4,750 external)* | UPLB CAFS-IPB Analytical Services Lab |
+| **Tomato Seeds (Super Pope Determinate, 200 pcs)** | Plant material for the Objective 7 50-pot RCBD agronomic trial. | ₱69–₱200 *(₱150.00 in `A4`)* | Lazada PH |
+| **Planting Bags, 50 pcs** | Containers for the 5-treatment × 10-replicate RCBD tomato trial (Objective 7). | ₱105–₱200 *(₱175.00 in `A4`)* | Anilapack |
+| **Potting Mix, 30 L** | Standardized growing medium for the tomato pot-trial evaluation. | ₱450.00 *(in `A4`)* | Greengarden.ph / Campus soil |
+| **NutriHydro CalBor Supreme, 1 L (Commercial Positive Control)** | Commercial calcium fertilizer control for Objective 7 RCBD comparison (replacing retail-unavailable Yara Caltrac). | ₱1,080.00 *(research procurement)* / ₱960.00/L *(CBA low-end commercial benchmark)* | Own store, Lazada PH / Shopee PH |
+| **Complete Fertilizer 14-14-14, 500 g** | Provides uniform basal NPK nutrition across all experimental treatments so calcium source/dose remains the primary treatment factor. | ₱200–₱350 *(₱265.00 in `A4`)* | Agricultural supply store |
+| **Hand Sprayer and Pest Control (`₱2,470.00` Subtotal `A4`)** | Uniform foliar dosing and routine crop protection during the tomato pot trial (`A4` total = `₱2,470.00`). | ₱230–₱500 *(₱350.00 in `A4`)* | Shopee / Agricultural supply store |
+| **Cane Vinegar Feedstock (`A5`: `9 x 19 L` Carboys, 40 Research Batches)** | Discrete `19 L` (`₱618.48`/carboy) `4.5% w/v` Philippine cane vinegar purchasing across `35` automated + `5` Objective 5 manual batches (`160 L` nominal; `171 L` purchased). | **₱5,566.32** *(Subtotal `A5`)* | Metro Manila food-service wholesale |
+| **Contingency (`A7`, 10% of Cash Subtotal `A1–A6`)** | Allocates `₱1,242.50` for the barangay shell collection/drying kit and leaves `₱1,514.93` in uncommitted contingency (`A6` software/cloud = `₱0.00` on free tiers). | **₱2,757.43** *(Subtotal `A7`)* | Research contingency reserve |
+| **Subtotal Summary (Historical Proposal vs. Reconciled Ledger 1)** | Reconciles `A1` (`₱12,246.00`) + `A2` (`₱2,342.00`) + `A3` (`₱7,450.00`) + `A4` (`₱2,470.00`) + `A5` (`₱5,566.32`) + `A6` (`₱0.00`) = `₱30,074.32` subtotal (`₱27,574.32` cash + `₱2,500.00` in-kind) plus `A7` (`₱2,757.43`) against `₱32,500.00` secured funding (incl. `₱4,500.00` student top-up). | **₱16,917.00** *(historical proposal)* / **₱32,831.75 gross (`₱30,331.75` net cash; `₱2,168.25` headroom)** *(reconciled Ledger 1)* | Reconciled across Chapter 3, CBA, and Financial Feasibility |
 
-2\.    Software Requirements:
+*Note: Table 3.4.1 reconciles the full audited Ledger 1 project budget (`A1`–`A7`, `₱30,074.32` subtotal and `₱32,831.75` gross / `₱30,331.75` net cash after `₱2,500.00` in-kind university glassware, leaving `₱2,168.25` cash headroom against `₱32,500.00` secured funding; `Optional Calcium by AAS` is excluded from base cash totals). Each `4.0 L` batch yields `51.06 g Ca` (`51.0552 g` on the 85%-acid-capacity basis vs. `51.0515 g` on the `40.078 / 100.086` shell-limited stoichiometric basis—a `0.0037 g Ca/batch` [`₱6.40` five-year NPV: `₱19,424.19` vs. `₱19,417.78`] basis difference) and `2,000 L` nominal / `2,004 L` exact (`D = 501`) ready-to-use `1:500` foliar spray. In Ledger 2 deployment economics (`24 batches/yr`, `10%` SDR, `₱1,080.00/L` research-pack control vs. `₱960.00/L` low-end commercial benchmark, `100%` of `₱755.00/day` statutory minimum wage [Regional Tripartite Wages and Productivity Board – National Capital Region [RTWPB-NCR], 2026a, 2026b; `Wage Order No. NCR-27` and `NCR-28`, effective September 26, 2026], and strictly `12-month` pH-probe replacement [`4` probes across Years 1–4 over `5 yr`]), Base `CAPEX = ₱14,588.00` assumes an existing municipal `500 VA` UPS (never a bare AVR, charging a `₱300.00/yr` reserve; greenfield Year-0 `500 VA` UPS capitalization raises `CAPEX` to `₱16,088.00`, `Cash MOOE` to `₱10,773.17/yr`, Economic `NPV` to `₱19,061.43`, and Fiscal `NPV` to `-₱57,242.32`, or `CAPEX = ₱17,330.50` / Economic `NPV = ₱17,818.93` / Fiscal `-₱58,484.82` with collection kit), yielding Base Economic `NPV = ₱19,424.19` and Barangay Fiscal `NPV = -₱56,879.56`. Sensitivity testing further verifies positive Economic NPV across realistic `2.0–2.75 h/batch` barangay volunteer labor (`₱15,131.12–₱8,691.52`), monsoon electric dehydrator backup (`<= 80 °C`, `₱16,254.13` standalone / `₱7,668.00` combined with `2.5 h/batch`), and the **Full Simultaneous Operational Stack** (`2.75 h/batch` + dehydrator + kit + upper DualNode + `4` discrete `12-month` probes: `CAPEX = ₱19,330.50`, `OPEX = ₱16,133.88/yr`, Economic `NPV = ₱3,048.27`, `PV_B / PV_C = 1.04`, `IRR = 15.8%`, switching `VR = 57.95%`), establishing the **tiered Objective-7 deployment gate** (`>= 54.8%` realistic staffing + dehydrator; `>= 58.0%` Full Simultaneous Operational Stack; `48.6%` only if Objective 5 proves `<= 1.5 h/batch` dry-season labor and solar drying avoids electric dehydration).*
 
-| **Software** **Image** | **Software Name** | **Purpose in the Project** | **Minimum version needed** |
-| :---: | :---: | :---: | :---: |
-|  | Visual Studio Code | Main development environment used for developing the Eggsfert backend, On-Device HMI firmware, mobile application, and other project source code. | 1.90+ |
-|  | PostgreSQL | Database management system used to store user accounts, batch information, sensor readings, fertilizer records, and system logs. | 14+ |
-|  | Arduino IDE | Used to program, compile, and upload the firmware to the ESP32 microcontroller. | 2.0+ |
-|  | TimescaleDB | PostgreSQL extension used to efficiently store and query time-series sensor data such as mass, pH, temperature, and timestamps. | 2.x |
-|  | Github | Used for source-code storage, version control, collaboration, and tracking changes made by the development team. | Web based |
-|  | Figma | Used to design and prototype the Eggsfert On-Device HMI and mobile application user interfaces before implementation. | Web based |
-|  | Node.js | JavaScript runtime required for installing and running the React frontend development environment and related packages. | 18+ LTS |
-|  | React | Used to develop the Eggsfert mobile application interface. | 18+ |
-|  | TypeScript | Used as the programming language for the React frontend to provide type safety and improve code maintainability. | 5+ |
-|  | NativeWind (Tailwind CSS for React Native) | Used to design and style the Eggsfert mobile application interface. | 3+ |
-|  | Python | Main programming language for the backend, data processing, sensor-data analysis, and reaction-kinetic calculations. | 3.10+ |
-|  | FastAPI | Asynchronous Python web framework providing the REST API, JWT authentication, telemetry sync endpoints, and analytics services. | 0.100+ |
-|  | MQTT Broker (Eclipse Mosquitto / EMQX) | Authenticated MQTTS message broker handling live telemetry pub/sub between the ESP32-S3 reactor node and the FastAPI backend. | 2.0+ (MQTT 3.1.1 / 5.0) |
-|  | LVGL (Light and Versatile Graphics Library) | Embedded C/C++ GUI library running on Core 1 of the ESP32-S3-N16R8 to render the local 5.0-inch On-Device HMI touchscreen interface. | 8.3+ / 9.x |
-|  | NumPy | Used for numerical calculations and processing of sensor data used by the reaction analysis. | 1.24+ |
-|  | Pandas | Used for organizing, processing, and analyzing recorded sensor and experimental data. | 2.0+ |
-|  | SciPy | Used for mathematical and scientific computations, including signal processing and derivative calculations for reaction analysis. | 1.10+ |
-|  | C++ | Programming language used for the ESP32 firmware to control sensors, motors, pumps, valves, and other hardware components. | C++17-compatible |
-|  | React Native | Used to develop the cross-platform mobile application, rendering native user interface components to deliver real-time batch notifications, live reaction progress, and automated calcium dilution calculators directly to community gardeners | 0.72+ |
-|  | Android SDK | Provides the essential compiler toolchains, platform libraries, and native APIs needed to compile and package the React Native JavaScript/TypeScript codebase into an installable Android app for gardeners' smartphones. | API Level 33+ (Android 13.0+) |
-|  | Expo (with Expo CLI) | Provides a specialized suite of developer tools and unified libraries built on top of React Native to streamline push notifications , simplify local physical device testing during Agile sprints and manage build configurations. | SDK 49+ (CLI 6.0+) |
+2. Software Requirements: Table 3.4.2 itemizes the implemented baseline software stack and target pre-field deliverables across firmware, backend services, client interfaces, and offline analysis.
+
+**Table 3.4.2.** Software Stack (Implemented Baseline and Target Deliverables)
+
+| **Software Name** | **Purpose in the Project** | **Minimum Version & Status** |
+| --- | --- | --- |
+| Visual Studio Code | Primary IDE for backend, web dashboard, firmware, and target mobile codebases. | 1.90+ (Active) |
+| Arduino CLI / Arduino IDE | Compiles and flashes ESP32-S3-N16R8 C++17 firmware (`esp32:esp32@3.3.0`). | CLI 1.5.1 / IDE 2.0+ (Active) |
+| C++17 / FreeRTOS | Dual-core task scheduling, `EggsFertAlgorithm`, `EggsFertIpc`, and sensor drivers. | C++17 (Active) |
+| LVGL | Embedded C/C++ GUI rendering the local On-Device HMI (`800x480` legacy SingleNode; `480x320` governing DualNode). | 8.3+ (Active) |
+| Python | Backend API runtime, numerical engine (`Eggs - Server` algorithm math module), and statistical validation. | 3.12+ (Active; Ch 3 min 3.10+) |
+| FastAPI | Asynchronous REST API, Argon2id/TOTP auth, CSRF, durable `POST /api/v1/iot/telemetry` ingestion, stateless `/api/v1/iot/algorithm/replay`, and mobile API candidate. | 0.115+ (Active; min 0.100+) |
+| PostgreSQL | Relational persistence (`device_telemetry_records`, `batches`, `measurements`, `notification_recipients`); `TimescaleDB` 2.x planned as pre-field time-series extension. | 17 (Active; min 14+; TimescaleDB Planned) |
+| Redis & Celery | Durable background worker queues and notification outbox processing (`Eggs - Server`). | Redis 7 / Celery 5.5 (Active) |
+| React + Vite + TypeScript | Implemented Web Admin & Commissioning Dashboard (`Eggs - Server` frontend) for device tokens and stateless replay checks. | React 19 / TS 5.9 / Vite 8 (Active) |
+| NumPy, Pandas, SciPy | Offline Bland-Altman, MAPE/RMSE, ANOVA/Tukey HSD, and calibration data analysis. | NumPy 1.24+, Pandas 2.0+, SciPy 1.10+ (Analysis) |
+| GitHub | Source control and future `CC BY 4.0` dataset publication archive. | Web-based (Active) |
+| Figma | UI/UX wireframing for On-Device HMI, web dashboard, and target mobile layouts. | Web-based (Active) |
+| React Native + Expo (`StyleSheet`) | Existing cross-platform community gardener mobile UI/scaffold repository (`Eggs - App`, styled with React Native `StyleSheet`; currently seeded with legacy mock parameters [`21`-day / `360 g` / `450 mL` / `5.72 g/L` / `1:42`]) awaiting Phase 2 live REST sync and `134.2 g` / `4.0 L` parameter alignment over the read-only native mobile API (with printed bottle-label fallback). | RN 0.88.1 / Expo ^58.0.26 / `StyleSheet` (Scaffold; Phase 2 Sync Target) |
+| Android SDK | Packages target React Native client for Android (`minSdkVersion 24 / targetSdkVersion 36`). | API Level 24 min / 36 target (Target) |
+| MQTT Broker (Mosquitto / EMQX) & FCM | **Target** pre-field MQTTS telemetry broker (`"mqtt": "not_integrated"`) and live FCM push (`"push": "simulation_only"`). | 2.0+ / FCM (Target) |
 
 
-●     **Testing Procedures**
+- **Testing Procedures**
 
-The developed Eggsfert system will undergo several testing procedures to verify that the hardware, software, communication modules, and automated reaction control operate correctly. The following testing methods will be employed:
+The Eggsfert system undergoes structured software, hardware-commissioning, analytical, and acceptance testing:
 
 
-**1.    Functional Testing**
+**1. Functional Testing**
 
-● 	**Unit Testing**
+- **Unit Testing**
 
-**Objective:**
-
-To verify that each hardware and software module functions correctly on its own before system integration.
+**Objective:** To verify that each hardware driver and numerical software module functions accurately in isolation prior to system integration.
 
 **Testing Procedure:**
 
-1\.	Connect each hardware component individually to the ESP32.
+1. Execute host C++17 (`Zig 0.17.1` binary64 parity) and Python `pytest` suites verifying all 21 operations and 6 replay scenarios across the `Eggs - Server` and `EggsFertAlgorithm` libraries (`TEST-20261112-ALGORITHM-001` baseline, 29-hour streaming `PhWindowCapacity = 512`, `T >= 45.0 °C` `OverTemp`, `pH >= 5.20` drain gate, and `SdBatchLogger` 4096-record SD FIFO / 50-record RAM fallback).
+2. Connect each hardware component individually to the ESP32-S3-N16R8 under isolated bench power.
+3. Upload a dedicated driver test sketch (HX711, DS18B20, pH ADC, MicroSD, UART1 0xAA 0x55 SOF + CRC16-CCITT) and compare outputs against reference meters/buffers across three trials.
 
-2\.	Upload a dedicated test program for the component.
+- **Integration Testing**
 
-3\.	Verify that the component performs its intended function.
-
-4\.	Record the output and compare it with the expected result.
-
-5\.    Repeat the test three times to ensure consistency.
-
-● 	**Integration Testing**
-
-                                	**Objective:**
-
-To verify that all hardware and software modules communicate correctly after integration.
+**Objective:** To verify end-to-end communication across DualNode/SingleNode firmware, HTTPS REST API, PostgreSQL persistence, On-Device HMI, and client dashboards.
 
 **Testing Procedure:**
 
-1\.	Assemble the complete Eggsfert prototype.
+1. Assemble the commissioned Eggsfert prototype (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` for software QA; isolated bench power for supervised `HD01-HD05` [`HD06` legacy-SingleNode-only / N/A on DualNode] actuator checks).
+2. Connect the ESP32-S3 gateway to Wi-Fi and authenticate against the FastAPI server (`POST /api/v1/iot/telemetry` for durable persistence and stateless `/api/v1/iot/algorithm/replay` for parity checks, with X.509 CA trust and device bearer token).
+3. Run a controlled test cycle and verify that:
+   - Sensor readings and FSM states update live (`2 s` cadence) on the On-Device HMI;
+   - Validated HTTPS REST `60 s` telemetry payloads commit transactionally into `device_telemetry_records` (`"durable": true` -> `MSG_LOG_ACK`) in PostgreSQL and appear on the React 19 web dashboard;
+   - Outage buffering retains records in `SdBatchLogger` (`/eggsfert_log_v1.bin`, `4096`-record SD FIFO) and synchronizes upon reconnection;
+   - Target mobile notifications/labels match recorded batch outputs.
 
-2\.	Connect the ESP32 to the backend through MQTT.
+- **Functional Feature Verification**
 
-3\.	Start the FastAPI server.
+Table 3.5.1 summarizes the ten-row functional feature verification procedures and expected pass criteria across hardware, sensing, telemetry, and security controls.
 
-4\.	Activate the extraction process.
-
-5\.	Observe whether:
-
-○ 	Sensor readings are transmitted successfully.
-
-○ 	The backend receives the data.
-
-○ 	Data is stored in PostgreSQL/TimescaleDB.
-
-○ The On-Device HMI updates in real time.	
-
-○ 	Mobile application receives notifications upon batch completion.
-
-6\.    Record any communication failures or delays.
-
-● 	**Functional Testing**
-
-**Objective:**
-
-To determine whether every feature of Eggsfert meets the system requirements.
-
+**Table 3.5.1.** Functional Feature Verification Matrix
 
 | Feature | Test Procedure | Expected Result |
-| :---: | :---: | :---: |
-| Automatic Crushing | Place the required amount of eggshells into the crushing chamber and start the extraction process. | The crusher motor operates and crushes the eggshells as programmed. |
-| Eggshell Weight Measurement | Place a known amount of eggshells on the load cell before crushing. | The system detects and displays a weight that corresponds to the loaded eggshells. |
-| pH Monitoring | Place the pH probe in the reaction mixture and start the extraction process. | The ESP32 receives the pH reading and the On-Device HMI displays the current pH value. |
-| Temperature Monitoring | Place the DS18B20 temperature probe in the reaction vessel during extraction. | The system records and displays the reaction temperature. |
-| Automatic Liquid Dosing | Start an extraction cycle requiring liquid addition. | The peristaltic pump activates and transfers the required liquid into the reaction vessel. |
-| Motor and Actuator Control | Start and stop the crusher, pump, and valve through the programmed system controls. | Each connected actuator responds to the corresponding command correctly. |
-| Reaction Monitoring | Run the extraction process until the collected reaction data meets the predefined equilibrium condition. | Sensor readings are continuously collected and associated with the current extraction batch. |
-| Sensor Data Transmission | Operate the system while the ESP32 is connected to the network. | Sensor data is transmitted from the ESP32 to the backend through MQTT. |
-| Data Storage | Run an extraction cycle and generate sensor readings. | Sensor readings, timestamps, and batch information are stored in the database. |
-| On-Device HMI Monitoring | Observe the Eggsfert On-Device HMI during an active extraction cycle. | The On-Device HMI displays the current batch status and available sensor readings. |
-| Batch Recording | Complete an extraction cycle and check the batch records. | The system saves the batch information, including relevant measurements and status. |
-| User Login | Enter valid and invalid login credentials. | Valid credentials provide access; invalid credentials are rejected. |
-| Role-Based Access | Log in using different authorized user roles. | Each user can access only the functions assigned to their role. |
-| Manual Control | Use the authorized manual-control function to operate an actuator. | The selected actuator responds to the command while unauthorized users cannot access the function. |
-| Local Data Backup | Disconnect network communication while the system is recording sensor data. | Sensor data is temporarily stored locally and can be retained for later synchronization. |
+| --- | --- | --- |
+| Automatic Crushing (`HD04` gated) | Load dry shells and run supervised commissioning test with synchronized `PwmCrusher`/`RelayCrusher` (`60 s` cutoff) and `moving` flag active. | Crusher PWM and relay toggle synchronously within current/timeout bounds while gravimetric updates hold during `moving + settling_s`. |
+| Eggshell Weight Measurement | Place traceable calibration weights (`EV03`) on the load cell before crushing. | HX711 resolves within `<= 0.5 g` static/settled specification without thermal drift exceedance. |
+| pH Monitoring | Immerse calibrated probe in pH 4.01, 7.00, and reaction broth (`EV04`, `HD01` + `DS18B20` ATC + `OP-UI-01`). | On-Device HMI displays calibrated pH within `±0.1 pH`; readings `< 5.20` (or outside `CANDIDATE_REVIEW \|\| COMPLETE_RECORDED`) block drain permission while keeping `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`. |
+| Temperature Monitoring | Place DS18B20 probe in vessel during reaction (`EV03`/`EV06`). | System logs fluid temperature and immediately triggers `Reason::OverTemp = 1024` fail-closed `HOLD_REVIEW` if `T >= 45.0 °C` (`Eggs - IoT` firmware extension). |
+| Vinegar Charging & Bench-Jog Pump Cap (`HD01-HD05` gated) | Charge `4.0 L` cane vinegar manually in v1 with `t = 0` initial mixing (`Sample_0`) followed by quiescent logging until `EV03`, and run supervised `<= 15 s` manual bench-jog pump pulse (`MaxAcidPumpContinuousUs`) under bench commissioning. | Manual `4.0 L` pour matches gravimetric tare; peristaltic bench-jog pulse cuts off cleanly at `15 s` and remains locked (`0`) during software QA. |
+| Solenoid & Actuator Safety Interlocks | Verify boot, E-stop (`NODE1_ESTOP_HARDWARE_INSTALLED = 0` compile gate until NC switch installed), and fault states under `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`. | All relays boot active-LOW fail-closed (de-energized); manual bypass ball valve handles v1 drainage; E-stop latches `FAULT_LATCHED` when installed. |
+| Reaction Monitoring & 7-State FSM | Run full 24–29 h extraction batch under `streaming_mode = true` (`PhWindowCapacity = 512` `Eggs - IoT` extension) through `MONITORING` to candidate rate/pH stability. | FSM executes startup `configure(defaultLiveConfig(), defaultModeARecipe())` and transitions `BOOT_SAFE -> IDLE_SAFE -> MONITORING -> CANDIDATE_REVIEW` without hitting the 500-sample replay cap or opening drain autonomously. |
+| HTTPS REST Telemetry & Sync | Operate controller online and through deliberate Wi-Fi disconnect (`OP-FW-01` & `OP-PW-01` gated). | `60 s` persistent records buffer in `SdBatchLogger` (`4096`-record SD FIFO / `50`-record RAM fallback) offline and commit to `POST /api/v1/iot/telemetry` (`"durable": true` -> `MSG_LOG_ACK`) on reconnection without `HTTP 409` sequence/batch-ID collision. |
+| Data Storage & Web/Mobile Views | Complete batch and inspect PostgreSQL records via React web dashboard and target mobile API. | Batch ID, telemetry series, estimated/titrated `[Ca]`, and 15%-margin dilution ratios match database state. |
+| User Login & RBAC | Test valid/invalid logins, MFA/CSRF, and role scopes (`admin`, `officer`, `gardener`). | Unauthorized mutations return HTTP 401/403; viewers cannot access admin or device-provisioning actions. |
 
-*Safety Gate Note: During software QA and monitoring-mode operation, physical actuator outputs (crusher motor, peristaltic pump, and solenoid drain valve) remain compile-time disabled (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`). Bench actuation tests (`Automatic Crushing`, `Automatic Liquid Dosing`, `Motor and Actuator Control`, and `Manual Control`) execute only under isolated, supervised hardware commissioning after electrical and safety gate verification (`HD01-HD06`, `EV01-EV10`).*
+*Safety Gate Note: During software QA and monitoring-mode operation, physical actuator outputs remain compile-time disabled (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`). Bench actuation tests execute only under isolated, supervised hardware commissioning after `HD01-HD05` (`HD06` legacy-SingleNode-only / N/A on DualNode), active `EV01-EV09` (`EV10` archival-only), `OP-UI-01`, `OP-FW-01`, `OP-PW-01`, and `DS18B20` ATC gate sign-off.*
 
 
-**2.    Non-Functional Testing**
+**2. Non-Functional Testing**
 
-● 	**Performance Testing**
+- **Performance Testing**
 
-**Objective:**
+**Objective:** To evaluate responsiveness and resource margins under normal operating load.
 
-To evaluate the responsiveness and efficiency of Eggsfert’s system.
+**Testing Procedure:** Measure sensor acquisition latency, UART1 IPC round-trip latency, HTTPS REST `POST /api/v1/iot/telemetry` and stateless `/api/v1/iot/algorithm/replay` API response times (and target MQTTS latency when added), LVGL On-Device HMI refresh rate (`0.5 Hz` / `2 s` publish), free heap/PSRAM high-water marks, and notification dispatch latency across complete cycles.
 
-**Testing Procedure:**
+- **Accuracy Testing**
 
-Start a complete extraction cycle.
-
-Measure:
-
-●  Sensor response time
-
-●  MQTT message transmission delay
-
-●   API response time
-
-●  On-Device HMI refresh rate
-
-●  Notification delivery time
-
-Record the response times.
-
-Repeat the test under normal operating conditions.
-
-●     **Accuracy Testing**
-
-**Objective:**
-
-To determine the accuracy of the sensors and the reaction-kinetic algorithm.
+**Objective:** To determine sensor calibration integrity and soft-sensor agreement against Patton-Reeder EDTA titration (`EV03`, `EV04`, `EV07`).
 
 **Testing Procedure:**
 
-●     Calibrate the pH sensor using standard two-point buffer solutions at pH 4.0 and 7.0 (with an optional pH 10.0 check; Beard et al., 2023; Fratz-Berilla et al., 2024).
+- Calibrate the pH probe using traceable two-point buffers at pH 4.01 and 7.00 (with pH 10.00 check; Beard et al., 2023; Fratz-Berilla et al., 2024) and verify slope/offset stability.
+- Calibrate the load cell + HX711 with traceable masses across 0–5 kg including a continuous 30-hour creep run (`EV03`).
+- Conduct the 30 paired validation batches (`90` triplicate Patton-Reeder EDTA titrations) and compute Bland-Altman bias, 95% LoA, RMSE, and MAPE (`<= 10%` MAPE target; pre-specified 95% Bland-Altman LoA within `±15%` [`±1.91 g Ca/L` at `12.76 g Ca/L` nominal], triggering mandatory `EV06` variance retuning and foliar safety-factor widening `> 1.15x` prior to Objective 7 if exceeded).
 
-●     Compare the sensor readings with the known buffer values.
+**3. User Acceptance Testing (UAT)**
 
-●     Verify the HX711 calibration sensor readings by observing physical mass-loss weight changes during the reaction.
-
-●     Conduct multiple extraction trials.
-
-●     Compare the algorithm's detected equilibrium point with the observed stabilization of pH and mass-loss rate
-
-● 	Record any measurement errors.
-
-**3.    User Acceptance Testing (UAT)**
-
-**Objective:**\
- To determine whether the developed prototype is acceptable and easy to use for its intended users.
+**Objective:** To determine whether the developed prototype, On-Device HMI, client views, and printed dosing labels are usable and acceptable for intended users.
 
 **Testing Procedure:**
 
-●     Invite selected evaluators (e.g., agricultural officers, faculty advisers, or target users).
-
-●     Demonstrate the operation of Eggsfert.
-
-●     Allow the evaluators to interact with:
-
-○     The On-Device HMI
-
-○     The mobile application
-
-●     Ask them to perform common tasks, such as monitoring sensor data, viewing batch status, and checking notifications.
-
-●     After testing, ask them to complete a questionnaire (a 4-point Likert scale consistent with Sections 3.2 and 3.2.1) evaluating:
-
-○     Ease of use
-
-○     Functionality
-
-○     Reliability
-
-○     User interface
-
-○ 	Overall satisfaction
+- Invite purposively selected evaluators (`n = 5` IT experts and `n = 15` barangay agricultural officers/community gardeners, subject to written consent under RA 10173).
+- Demonstrate Eggsfert operation and allow evaluators to interact with the On-Device HMI, web/mobile views, and printed bottle-label dosing cards to perform monitoring, batch-status review, and dilution lookup tasks.
+- Administer the four-point Likert ISO/IEC 25010 / UAT questionnaire evaluating functional suitability, ease of use, reliability, user interface clarity, security, and overall satisfaction.
 
 
-**3.5   	Description of the Prototype**
+**3.5 Description of the Prototype**
 
 
-Eggsfert is presented at prototype stage as a four-part system built around a single physical reactor: an ESP32-S3-N16R8-governed tabletop unit that performs the eggshell-acetic acid reaction and publishes its telemetry over MQTT, a FastAPI backend that subscribes to that telemetry and persists it to PostgreSQL/TimescaleDB, an On-Device HMI running on the controller’s own integrated display, and a React Native mobile application serving officers remotely and community gardeners. The system hierarchy below breaks each of these four parts down into the functions they are responsible for, consistent with the network design in Figure 3.3.5 and the entity relationships in Figure 3.3.4.
+Eggsfert is structured at prototype stage as a four-part system built around a single physical reactor: an ESP32-S3-N16R8-governed tabletop unit (governed by the collision-free DualNode `Node 1` + `Node 2` 4.0-inch build at `A1 = ₱12,246.00`, reconciled against the legacy SingleNode 5.0-inch reference at `A1 = ₱9,746.00` which requires `HD01` `ADS1115` behind a `2:1` resistor divider, `HD06` `PCF8574`, and physical PCB trace cuts on `GPIO 18` [`HX711_DOUT`/`Touch::INT`] and `GPIO 38` [`HX711_SCK`/`Touch::RST`/`RELAY_SOLENOID_DRAIN`]), a Python/FastAPI + PostgreSQL 17 backend (`Eggs - Server`), an implemented React 19 + Vite Web Admin & Commissioning Dashboard, and a React Native (`0.88.1` / `Expo ^58.0.26`) mobile application (`Eggs - App`, currently an existing `StyleSheet`-styled UI/scaffold seeded with legacy mock parameters awaiting Phase 2 REST sync and `134.2 g` / `4.0 L` alignment) backed by printed bottle-label dosing cards. Figure 3.5.1 presents the system hierarchy consistent with the network design (Figure 3.3.5) and ERD (Figure 3.3.4).
 
+```mermaid
+flowchart TD
+    ROOT["Eggsfert System Architecture"] --> RX["Reactor Unit (ESP32-S3-N16R8 DualNode)"]
+    ROOT --> BE["Backend Server (FastAPI + PostgreSQL 17)"]
+    ROOT --> WEB["Web Admin Dashboard (React 19 + Vite - Implemented)"]
+    ROOT --> MOB["Mobile Client & Physical Fallback"]
 
+    RX --> RX1["Node 1 Sensors: HX711, pH (PH-4502C / HD01 ADS1115 + 2:1 Div), DS18B20"]
+    RX --> RX2["Node 1 DSP & FSM: Median, LossFilter, PhWindow=512, OverTemp >=45C, pH >=5.20 (Actuation = 0)"]
+    RX --> RX3["Node 1 SdBatchLogger (4096-Rec SD FIFO / 50-Rec RAM) -> Node 2 LVGL HMI + TLS HTTPS"]
 
-**•   System Hierarchy Chart**
+    BE --> BE1["REST API: Auth (Argon2id/TOTP/CSRF) & RBAC"]
+    BE --> BE2["Durable Telemetry (/iot/telemetry) + Stateless Replay (/iot/algorithm/replay)"]
+    BE --> BE3["Redis/Celery Outbox & Titration/Dilution Services"]
 
+    WEB --> WEB1["Device Credential Provisioning & Replay Sandbox"]
+    WEB --> WEB2["Batch Audit & Release Management"]
+
+    MOB --> MOB1["Eggs - App React Native Scaffold (0.88.1 / Expo ^58.0.26 StyleSheet; Phase 2 Sync)"]
+    MOB --> MOB2["Printed Bottle Labels & Laminated Barangay Dosing Cards"]
+```
 
 **Figure 3.5.1.** System Hierarchy Chart
 
 
-The Reactor Unit branch covers everything that runs on the ESP32-S3-N16R8 itself: acquiring raw sensor data from the load cell/HX711, the analog pH probe conditioned through the ADS1115 ADC, and the DS18B20 temperature probe; cleaning and converting that telemetry into a live concentration estimate through the median pre-filter, the Kalman filter, and the shrinking-core kinetic model; evaluating candidate chemical equilibrium through the deterministic seven-state monitoring FSM (`BOOT_SAFE` through `COMPLETE_RECORDED`) and dual rate-and-pH/temperature candidate safety gates (with physical drain actuation compile-time disabled via `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` pending `HD01-HD06`/`EV01-EV10` sign-off); and publishing readings over MQTT while buffering them to the on-board microSD card whenever the network connection drops, so no data is lost while offline. The Backend Server branch groups the FastAPI services that ingest and reconcile that MQTT telemetry into PostgreSQL/TimescaleDB, compute the calcium concentration and its corresponding dilution ratio, log each batch's titration validation result, authenticate users and enforce role-based access through JWT, and dispatch notifications once a batch is ready. The Mobile Application branch carries two user-facing scopes on one codebase: its officer-facing analytics view covers what an agricultural officer needs day to day—a live view of the batch currently in progress, a searchable history of past production, and the accuracy and comparison analytics drawn from the titration trials. Its gardener-facing scope covers the other side of the same application: account registration and login, a push notification when fertilizer is ready, the computed dilution ratio for that batch, and a simple label view of the batch's verified concentration.
+The Reactor Unit branch executes Wave-1 sensor acquisition (`100 Hz` polling on `Node 1`), five-point median pre-filtering, `LossFilter` estimation, and the deterministic seven-state monitoring FSM (`BOOT_SAFE` through `COMPLETE_RECORDED` initialized via `configure(defaultLiveConfig(), defaultModeARecipe())`, with `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` pending `HD01-HD05` [`HD06` legacy-SingleNode-only / N/A on DualNode], active `EV01-EV09` [`EV10` archival-only], `OP-UI-01`, `OP-FW-01`, `OP-PW-01`, and `DS18B20` ATC in Table 3.1.2), buffering `60 s` persistent records on `Node 1`'s SD-primary FIFO (`SdBatchLogger`, `4096` records = `~68.27 h`, with `50`-record RAM fallback) while `Node 2` renders `2 s` live telemetry on the On-Device HMI and uploads records via verified-TLS HTTPS REST (`POST /api/v1/iot/telemetry`), with `evap()` / `ScalarRLS` / `arrhenius()` / `calcium_estimate_g` / `eta_s` / `msg.moving` / runtime calibration UI queued for Phase 2 software integration (`EV03–EV07`). The Backend Server branch groups FastAPI services for Argon2id/TOTP authentication, RBAC, device credential management, transactional `device_telemetry_records` persistence, stateless `algorithm_math` replay verification, PostgreSQL persistence, and Celery/Redis notification queuing. The Web Admin Dashboard supports administrator provisioning and commissioning diagnostics, while the Mobile Client branch (`Eggs - App` `StyleSheet` scaffold awaiting Phase 2 REST sync and parameter alignment, plus printed bottle-label dosing cards) delivers batch availability alerts, verified `g Ca/L` concentrations, and conservative crop dilution ratios to officers and community gardeners. Everything under the Reactor Unit firmware is bounded to validated chicken-eggshell/cane-vinegar chemistry (`EV09` gating quail/duck), whereas backend and client services remain source-agnostic.
 
-This hierarchy reflects the boundary drawn in the Scope and Limitations of Chapter 1: everything under the Reactor Unit is device-side firmware validated against the eggshell-and-acetic-acid reaction only, while everything under the Backend Server and Mobile Application branches, including its officer-facing analytics functions, is software that can, in later iterations, be pointed at other calcium sources without change.
+**3.6 Implementation Plan**
 
-**3.6   	Implementation Plan**
+- **Implementation Overview**
 
-●        **Implementation Overview**
+The implementation of Eggsfert integrates, commissions, and deploys the hardware and software components required for concentration-verified water-soluble calcium extraction at an indoor, ventilated workspace with mains power and Wi-Fi connectivity.
 
-The implementation of Eggsfert will involve installing, configuring, integrating, and deploying the hardware and software components required for the automated water-soluble calcium extraction process. The system will be installed in a suitable laboratory or designated workspace with sufficient electrical power, ventilation, internet connectivity, and workspace.
+Hardware integration mounts the 5.0 L PP vessel (15-degree conical sump and 80-mesh inline filter), load cell/HX711, pH probe (via `10k/15k` bench divider on `GPIO 7` or `HD01` `ADS1115` behind a precision `2:1` resistor divider scaling `0–5.0 V` to `0–2.50 V` once I2C pins and driver are added to `node1_pins.h` and `Node1_Controller`), DS18B20, synchronized `PwmCrusher`/`RelayCrusher` motor, `PwmAgitator`, peristaltic pump (`15 s` manual bench-jog cap; `4.0 L` manual pour in v1 with `t = 0` manual mixing then quiescent logging until `EV03`), solenoid valve with parallel manual bypass ball valve, and active-LOW optocoupled relays on the decoupled chassis according to the verified pinout (deploying the collision-free DualNode UART1 architecture, whereas legacy SingleNode requires `HD01`, `HD06`, and physical PCB trace cuts on `GPIO 18` [`HX711_DOUT`/`Touch::INT`] and `GPIO 38` [`HX711_SCK`/`Touch::RST`/`RELAY_SOLENOID_DRAIN`]).
 
-The implementation will begin with preparing the physical workspace and assembling the reactor prototype. The ESP32 microcontroller, sensors, DC worm gear motor, motor driver, peristaltic pump, and solenoid valve will then be installed and connected in accordance with the system design.
+Software deployment configures the ESP32-S3 firmware, FastAPI backend, PostgreSQL 17 database (plus planned TimescaleDB and analytical/mobile schema extensions including `collection_points` and `shell_contributions`), Redis/Celery worker, React 19 web dashboard, On-Device HMI, and `Eggs - App` mobile/bottle-label workflow. All physical valve and pump actuation remains compile-time locked (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`) until `HD01-HD05` (`HD06` legacy-SingleNode-only / N/A on DualNode), active `EV01-EV09` (`EV10` archival-only), `OP-UI-01`, `OP-FW-01`, `OP-PW-01`, and `DS18B20` ATC release gates are signed off, after which Phase 2 soft-sensor wiring (`EV03–EV07`), the 35 automated validation/commissioning batches, `n = 5` manual comparison runs, and the 50-pot RCBD trial proceed.
 
-After hardware installation, the ESP32 firmware, Python/FastAPI backend, PostgreSQL database with TimescaleDB, On-Device HMI, and mobile application will be configured. The ESP32 will be connected to the backend through MQTT to transmit sensor readings. The backend will process the sensor data and store the telemetry in the database, while the On-Device HMI will display the reaction status and sensor readings.
+- **Security**
 
-The reaction-kinetic algorithm will then be configured to analyze the collected pH and mass-loss data and evaluate candidate equilibrium readiness through the deterministic seven-state monitoring FSM. Physical valve or pump actuation remains gated behind hardware and evidence release sign-off (`HD01-HD06`, `EV01-EV10`) and compile-time actuation interlocks (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` in monitoring mode).
+Eggsfert enforces defense-in-depth controls grounded in `Eggs - Server` and `Eggs - IoT` security policies:
 
-Finally, the complete system will undergo testing and validation before being placed into operational use.
+- **User Authentication & MFA:** Users authenticate via Argon2id-hashed passwords (`argon2-cffi`), with TOTP multi-factor authentication (`pyotp`) enforced for administrative and native mobile policy flows.
+- **Role-Based Access Control:** Strict organization-scoped RBAC separates system administrators, barangay agricultural officers, and read-only community gardeners (`viewer`).
+- **Session, CSRF & Device Bearer Tokens:** Browser dashboards use HttpOnly, Secure, SameSite session cookies with explicit `X-CSRF-Token` and origin validation; native mobile and IoT devices use SHA-256-hashed, revocable, expiring opaque bearer tokens (`MobileSession`, `DeviceAlgorithmCredential`), never storing secrets in `localStorage` or firmware source.
+- **Request Limits & Rate Limiting:** `BodyLimitMiddleware` caps ordinary payloads, and Redis/DB rate limiters (`throttle()`) protect login, provisioning, and device ingestion routes.
+- **Encrypted Communication:** Verified TLS 1.2+ HTTPS (`EggsFertHttps` with X.509 root CA validation and SNTP wall-clock verification via `isTimeSynced()` on `Node 2`) is enforced outside isolated loopback development, with authenticated MQTTS planned if MQTT telemetry is enabled.
+- **Hardware Failsafe & Watchdogs:** Active-LOW relay pre-latching, hardware emergency stop (`EstopInput` `GPIO 8`, compile-gated via `NODE1_ESTOP_HARDWARE_INSTALLED = 0` until physical switch installation), `T >= 45.0 °C` `OverTemp` fail-closed `HOLD_REVIEW`, `esp_task_wdt` task watchdogs, and compile-time `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` protect physical hardware.
+- **Database Access Control & Environment Variables:** Backend database connections authenticate as the dedicated PostgreSQL application role (`eggsfert`) with all passwords, tokens, and signing keys supplied strictly via environment variables and NVS provisioning (with separate least-privilege migration and runtime roles specified as a production-hardening control prior to field deployment).
 
-●        **Security**
+- **Deployment Phase Requirements**
 
-Eggsfert will implement basic security measures to protect system data, user accounts, and communication between system components.
+1. Hardware Requirements: Deployment requires the unified hardware specification itemized in Table 3.4.1 (single commissioned reactor unit—governed by the `A1 = ₱12,246.00` DualNode `Node 1` + `Node 2` build, reconciled against the `₱9,746.00` SingleNode reference requiring `HD01` + `2:1` divider, `HD06`, and physical PCB trace cuts on `GPIO 18` [`HX711_DOUT`/`Touch::INT`] and `GPIO 38` [`HX711_SCK`/`Touch::RST`/`RELAY_SOLENOID_DRAIN`] alongside `GPIO 17` and `GPIO 43/44` pin-map awareness—plus the `12 V 15 A` SMPS, vessel/tubing/filter/bypass valve, analytical chemistry glassware/reagents, RCBD pot-trial materials, a host computer/laptop with >= 8 GB RAM for backend/database hosting, and a 2.4 GHz Wi-Fi router), together with support equipment (USB-C programming cables, hand tools, multimeter, soldering station, laboratory glassware, and PPE/spill neutralization kit).
 
-The following security measures will be implemented:
+2. Software Requirements: Deployment requires the verified software stack itemized in Table 3.4.2 (Arduino CLI 1.5.1 / IDE 2.0+, C++17 / FreeRTOS, LVGL 8.3+, Python 3.12+, FastAPI 0.115+, PostgreSQL 17 + planned TimescaleDB 2.x, Redis 7 / Celery 5.5, React 19 + Vite + TypeScript 5.9, NumPy/Pandas/SciPy, and the existing React Native `0.88.1` / `Expo ^58.0.26` `StyleSheet`-styled `Eggs - App` UI/scaffold [awaiting Phase 2 REST sync and parameter alignment] / Android SDK `minSdkVersion 24 / targetSdkVersion 36` alongside planned Mosquitto/EMQX MQTTS).
 
-●     **User Authentication** – Users will be required to log in before accessing protected system functions.
+3. Physical Facilities and Materials: The installation site requires continuous 220 V AC electrical power (paired with an external **`500 VA` uninterruptible power supply [UPS]** for brownout ride-through—never a bare AVR; Base `CAPEX ₱14,588.00` assumes an existing municipal UPS vs. `₱16,088.00` Year-0 capitalization—strictly isolated from any `<= 80 °C` electric dehydrator), adequate mechanical/natural ventilation for evolved $\mathrm{CO_2}$ and trace acetic acid vapor, a rigid vibration-isolated bench surface, stable 2.4 GHz Wi-Fi, sheltered indoor storage for sanitized dry shells and reagent vinegar, PPE and acid/alkali neutralization supplies, a clean water source for post-batch rinsing, and university/barangay waste disposal access.
 
-●     **Role-Based Access Control** – Different access permissions will be provided for administrators/agricultural officers and community users.
+- **Personnel / Target User**
 
-●     **JWT Authentication** – JSON Web Tokens will be used to maintain authenticated sessions between the client applications and backend.
+  - *Researchers:* Hardware assembly, sensor/EDTA calibration (`EV01-EV07`), firmware/backend deployment, 35-batch validation, 50-pot RCBD trial, UAT facilitation, and open-dataset curation.
+  - *Agricultural Officers / Site Operators:* Feedstock loading, On-Device HMI operation, two-point pH buffer calibration, inline filter cleaning, bottle labeling, and diversion reporting.
+  - *Community Gardeners:* Viewing batch readiness, `g Ca/L` concentration labels, and conservative crop dilution ratios via the target mobile app or printed barangay dosing cards.
 
-●     **Password Protection** – User passwords will be securely stored using maintained password hashing (Argon2id).
+- **User Training**
 
-●     **MQTT Authentication** – The ESP32 will use authenticated credentials when communicating with the MQTT broker.
+Before Barangay 173 deployment, researchers conduct hands-on operator and gardener training covering: (1) Account Login & RBAC; (2) On-Device HMI & Web Dashboard Monitoring; (3) Mobile App & Printed Bottle-Label Dosing Card Interpretation; (4) Safe Feedstock Sanitization, Loading & Two-Point pH Calibration; (5) Chemical/Biological Safety & E-Stop Shutdown; and (6) Basic Power, Wi-Fi, and Sensor Connection Troubleshooting.
 
-●     **Encrypted Communication** – TLS/HTTPS and authenticated MQTTS with certificate verification will be enforced outside isolated local development to protect data transmitted between devices and servers.
 
-●     **Database Access Control** – Database credentials will be restricted to authorized backend services.
+**3.7 Implementation Result**
 
-● 	**Environment Variables** – Sensitive credentials such as database passwords, API secrets, and MQTT credentials will not be directly stored in the source code.
+Implementation is currently in a split **Wave-1 software/firmware pre-commissioning stage** (Proposal Defense baseline as of November 2026): the `Eggs - Server` FastAPI backend, PostgreSQL 17 core schema (including Alembic migration `0016` `device_telemetry_records` and `POST /api/v1/iot/telemetry`), React 19 + Vite web commissioning dashboard, and `Eggs - IoT` binary64 `EggsFertAlgorithm` + DualNode (`Node 1`/`Node 2`) firmware (`BatchRecipe` stoichiometry, 5-point median pre-filter, Joseph-form `LossFilter`, 7-state `Monitor` FSM, and `21` `calculate()` primitives parity-matched with `Eggs - Server`, alongside `Eggs - IoT` firmware extensions `streaming_mode = true`, `PhWindowCapacity = 512` `phSlopeRing()`, and `OverTemp = 1024` at `T >= 45.0 °C` that remain pending backend `algorithm.py` parity sync; plus `DrainValve` `pH >= 5.20` interlock, `4096`-record `SdBatchLogger` FIFO, `BleGateway` GATT telemetry / `E_HOLD`/`ACK`/`START` relay, and verified-TLS `CloudSync`) have been implemented and compile/unit-tested in monitoring mode (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`).
 
-●     **Deployment Phase Requirements**
+At the same time, the following **Phase 2 software integration (`EV03–EV07`) and pre-deployment commissioning gates (`HD01–HD05`, `OP-UI-01`, `OP-FW-01`, `OP-PW-01`, `DS18B20` ATC)** remain open prior to physical batch runs: `evap()` ($E(t)$ subtraction), `ScalarRLS`, and parameterized `arrhenius()` exist as standalone primitives not yet wired into `ReplayEngine::ingest()`; `calcium_estimate_g` and `eta_s` remain `None` / unavailable (`overview.py:113` reports `"scientific_algorithm": "not_implemented"`); `HD01` I2C `SDA/SCL` pin declarations (`node1_pins.h:15-41`) and `ADS1115` driver integration plus `DS18B20` ATC (`NonBlockingPH4502C.cpp:60-68`) remain pending (`HD06` `PCF8574` is legacy-SingleNode-only / N/A on DualNode); `ControlTasks.cpp` leaves `msg.moving = false` (requiring `t = 0` manual mixing followed by quiescent logging until `EV03`) and ships uncalibrated `1.0F` / `0.0F` sensor defaults (`isCalibrated() == false` forcing `HOLD_REVIEW`); `Node 2` HMI runtime `4.01/7.00` pH / load-cell span calibration and `requestRecordComplete()` confirmation UI/IPC remain to be wired (`OP-UI-01`); BOTH volatile `ControlTasks.cpp:469, 508, 541` `sample_seq = 0UL` and volatile `GatewayTasks.cpp:113-124` `HMI_B_<millis/1000>_<ui_batch_nonce>` reset/collide on reboot (`OP-FW-01`), risking `HTTP 409` head-of-line SD stalls in `CloudSync.cpp:244-246`, alongside cold-reboot batch recovery (`OP-PW-01`); `mobile.py` target Phase 2 collection-point and shell-contribution tables/endpoints (`collection_points`, `shell_contributions`, `/mobile/collection-points`, `/mobile/contributions`) remain queued pre-field extensions while `Eggs - App` (`React Native 0.88.1` / `Expo ^58.0.26` `StyleSheet` UI/scaffold) awaits Phase 2 live REST sync to replace legacy `21`-day / `360 g` / `450 mL` / `5.72 g/L` / `1:42` mock seed data; and shipped `defaultLiveConfig()` `rate_limit_g_h = 30.0 g/h` requires retuning (`q` and `rate_limit_g_h < 2 g/h`) during `EV03`/`EV06` commissioning. Physical reactor assembly, written Barangay 173 council endorsement, field deployment, sensor calibration (`HD01-HD05`, `EV01-EV07`), the 30 paired EDTA validation batches, `n = 5` manual comparison runs, and the 50-pot RCBD tomato trial (testing the tiered Objective-7 deployment gate: `>= 54.8%` realistic staffing + dehydrator; `>= 58.0%` Full Simultaneous Operational Stack; `48.6%` only if Objective 5 proves `<= 1.5 h/batch` dry-season labor) have **not yet commenced** and are scheduled across the remaining Agile sprints through the Final Defense in March 2027. This section will be populated after execution with the realized reactor build, calibrated soft-sensor accuracy metrics, comparative variance results, RCBD pot-trial statistics, and ISO/IEC 25010 UAT outcomes.
 
-1\.    Hardware Requirements:
 
-                    	The following hardware will be required to deploy the Eggsfert prototype:
 
 
-| Hardware | Minimum Specification | Purpose |
-| :---: | :---: | :---: |
-| ESP32-S3-N16R8 | Dual-core Xtensa LX7, Wi-Fi 2.4 GHz, 16 MB Flash / 8 MB PSRAM (minimum 4 MB Flash) | Main microcontroller responsible for reading sensors and controlling the motor, pump, valve, and relay. |
-| 5 kg Load Cell + HX711 | 5 kg single-point load cell; 24-bit HX711 ADC | Measures the weight of eggshells loaded into the system. |
-| Analog pH Sensor Kit + BNC Probe | SEN0161-compatible analog pH sensor | Measures the pH of the reaction mixture during the extraction process. |
-| 16-Bit ADC Module (ADS1115) | I2C 16-bit sigma-delta ADC (`HD01` upgrade; active `Eggs - IoT` DualNode bench build uses native ADC with `PH-4502C` pending integration) | Conditions the analog pH channel with higher resolution and noise rejection. |
-| DS18B20 Temperature Probe | Waterproof stainless-steel probe, 1-Wire | Monitors the temperature of the reaction mixture. |
-| DC Worm Gear Motor | 12 V, 40 RPM, approximately 8 kg-cm torque | Drives the eggshell-crushing mechanism. |
-| L298N Motor Driver | Dual H-bridge, suitable for 12 V DC motor | Controls the operation and direction of the crusher motor. |
-| 12 V Peristaltic Pump | 12 V DC, approximately 19–100 mL/min | Automatically transfers and doses liquid into the reaction vessel. |
-| 12 V Normally-Closed Solenoid Valve | 12 V DC, normally closed | Controls the drainage of the processed WCA solution. |
-| 80-Mesh Inline Sediment Filter | 177 µm food-grade stainless-steel mesh, inline housing | Protects the solenoid valve seat against unreacted shell fragments and membrane debris. |
-| 4-Channel Optocoupled Relay Module + PCF8574 Expander | 5 V optocoupler-isolated relay bank; I2C GPIO expander (`HD06` SingleNode upgrade; split DualNode topology also maintained in `Eggs - IoT`) | Electrically isolates and expands actuator control outputs for the pump, valve, and crusher. |
-| 12 V 15 A SMPS + LM2596 Buck Regulator | 12 V DC, 15 A main supply; LM2596 5 V step-down with decoupling capacitors | Powers 12 V actuators and supplies decoupled 5 V logic/sensor rails. |
-| 5 L Food-Grade PP Reaction Vessel | Approximately 5 L capacity; PP material | Contains the eggshell and liquid during the extraction process. |
-| Chemical-Resistant Silicone Tubing + Fittings | Approximately 4–6 mm tubing compatible with the pump | Transfers liquids between the reaction vessel, pump, valve, and collection container. |
-| MicroSD Module + 8 GB Card | SPI-compatible MicroSD module | Provides local storage for sensor readings and system logs. |
-| Frame / Enclosure | Plywood or acrylic structure | Supports and protects the hardware components. |
-| Wiring, Connectors, Terminal Blocks and Mounting Hardware | Suitable for low-voltage electronics and 12 V loads | Provides electrical connections and secures the components of the prototype. |
-| Computer/Laptop | Minimum 8 GB RAM, dual-core processor, Wi-Fi/Ethernet | Used to deploy the backend and database and perform system administration. |
-| Wi-Fi Router | 2.4 GHz Wi-Fi with stable local network | Provides network connectivity between the ESP32 and the backend system. |
 
-        	    **Support Equipment**
 
-●     USB cable for ESP32 programming
 
-●     Basic hand tools
+**REFERENCES (PRIMARY SUPPORTING STUDIES, 2021–2026)**
 
-●     Multimeter
+Abaa, E. E., Vidal, A. M. K. P., & Valiente, L. D. (2022). AgriSmart: IoT system-based weather monitoring system for smart agriculture in Puerto Princesa, Palawan. In *2022 IEEE 14th International Conference on Humanoid, Nanotechnology, Information Technology, Communication and Control, Environment, and Management (HNICEM)* (pp. 1–6). IEEE. https://doi.org/10.1109/HNICEM57413.2022.10109581
 
-●     Soldering equipment
+Abu Sneineh, A., & Shabaneh, A. A. A. (2023). Design of a smart hydroponics monitoring system using an ESP32 microcontroller and the Internet of Things. *MethodsX*, *11*, Article 102401. https://doi.org/10.1016/j.mex.2023.102401
 
-●     Laboratory glassware
+Argonza, A. C. L., De Chavez, A. R. D., Supan, R. B., & Cabral, K. P. (2023). A comparative study on the effects of varying concentrations of eggshell tea fertilizer on *Capsicum annum* (bell pepper). *Sinaya: A Philippine Journal for Senior High School Teachers and Students*, *2*(1), 173–199. https://doi.org/10.59588/3027-9283.1058
 
-●     PPE and laboratory safety equipment
+Bartels, M. F., Miller, Q. R. S., Cao, R., Lahiri, N., Holliman, J. E., Stanfield, C. H., & Schaef, H. T. (2024). Parts-per-million carbonate mineral quantification with thermogravimetric analysis–mass spectrometry. *Analytical Chemistry*, *96*(11), 4385–4393. https://doi.org/10.1021/acs.analchem.3c03936
 
+Beard, A., Joseph, D., Schmidt, S., & Galster, H. (2023). pH measurement and control. In *Ullmann’s Encyclopedia of Industrial Chemistry* (pp. 1–39). Wiley-VCH. https://doi.org/10.1002/14356007.e19_e01.pub2
 
-2\.    Software Requirements:
+Bhargaw, A., Dasgupta, R., Pooja, D. V., Hadimani, A., Shetty, M. G., & Ghosh, S. K. (2024). PRANAM-Ca: An eggshell derived calcium fertilizer and its impact on blossom end rot in tomato cultivation. *Journal of Experimental Agriculture International*, *46*(2), 78–85. https://doi.org/10.9734/jeai/2024/v46i22310
 
+Bogdan, R., Paliuc, C., Crişan-Vida, M., Nimară, S., & Barmayoun, D. (2023). Low-cost internet-of-things water-quality monitoring system for rural areas. *Sensors*, *23*(8), Article 3919. https://doi.org/10.3390/s23083919
 
-| Software | Minimum Version | Purpose |
-| :---: | :---: | :---: |
-| Arduino IDE | 2.0+ | Used to upload and maintain the ESP32 firmware. |
-| C++ / Arduino Framework | C++17-compatible | Programming language/framework used for the ESP32 firmware. |
-| LVGL (Light and Versatile Graphics Library) | 8.3+ / 9.x | Renders the On-Device HMI touchscreen gauges, status, and diagnostic controls on the ESP32-S3-N16R8. |
-| MQTT Broker (Eclipse Mosquitto / EMQX) | 2.0+ (MQTT 3.1.1 / 5.0) | Provides authenticated MQTTS telemetry transport between the reactor controller and backend. |
-| Python | 3.10+ | Used for the Eggsfert backend and data-processing components. |
-| FastAPI | 0.100+ | Provides the backend API for handling system requests and sensor data. |
-| PostgreSQL | 14+ | Stores user accounts, batch records, system data, and other persistent information. |
-| TimescaleDB | 2.x | Extends PostgreSQL for storing and managing time-series sensor telemetry. |
-| React | 18+ | Used to develop the React Native mobile application for monitoring the Eggsfert system. |
-| TypeScript | 5+ | Provides typed programming for the React Native mobile application. |
-| Node.js | 18+ LTS | Runtime and package management environment required for the React Native mobile application. |
-| NativeWind (Tailwind CSS for React Native) | 3+ | Used for styling the mobile application interface. |
-| NumPy | 1.24+ | Performs numerical calculations and processing of sensor data. |
-| Pandas | 2.0+ | Organizes and analyzes sensor and batch data. |
-| SciPy | 1.10+ | Performs mathematical and signal-processing operations for reaction analysis. |
-| GitHub | Web-based | Stores and manages the project's source code repository. |
-| React Native | v0.72+ | It provides the primary interface for community gardeners. |
-| Expo | SDK 49+ | It handles complex, platform-specific configurations like push notifications and build settings out of the box. |
-| Android SDK | API Level 33+ | Once the React Native/Expo codebase is complete, the Android SDK compiles and packages it into an installable Android application file. |
+Boppana, N. P. D., Snow, R. A., Simone, P. S., Emmert, G. L., & Brown, M. A. (2023). Automated system for performing pH-based titrations. *Instrumentation Science & Technology*, *51*(5), 574–590. https://doi.org/10.1080/10739149.2023.2180031
 
+Briones, R. M., Pastolero, H. L. C., & Galang, I. M. R. (2024). *Prospects for widespread adoption of organic-based fertilizers in the Philippines: A rapid appraisal* (PIDS Discussion Paper Series No. 2024-30). Philippine Institute for Development Studies. https://www.pids.gov.ph/publication/discussion-papers/prospects-for-widespread-adoption-of-organic-based-fertilizers-in-the-philippines-a-rapid-appraisal
 
-3\.    Physical Facilities and Materials
+British Pharmacopoeia Commission. (2025). Calcium acetate (Ph. Eur. monograph 2128). In *British Pharmacopoeia 2025*. Medicines and Healthcare products Regulatory Agency.
 
-The Eggsfert prototype will require a suitable workspace for assembling, operating, and monitoring the reactor.
+Cesana, B. M., & Antonelli, P. (2024). Sample size for agreement studies on quantitative variables. *Epidemiology Biostatistics and Public Health*, *19*(1). https://doi.org/10.54103/2282-0930/23479
 
-The implementation site should have:
+Chaibi, R., El Hammoumi, A., & Motahhir, S. (2026). An examination of IIoT and fog computing architectures, applications and challenges from IoT to Industry 4.0. *Discover Computing*, *29*, Article 264. https://doi.org/10.1007/s10791-026-10161-6
 
-●     **Stable electrical power** for the prototype and computer equipment.
+Cho, W.-J., Gang, M.-S., Kim, D.-W., Kim, J., Jung, D.-H., & Kim, H.-J. (2023). Decision-tree-based ion-specific dosing algorithm for enhancing closed hydroponic efficiency and reducing carbon emissions. *Frontiers in Plant Science*, *14*, Article 1301490. https://doi.org/10.3389/fpls.2023.1301490
 
-●     **Adequate ventilation** because the eggshell-acetic acid reaction produces gas.
+De Lannoye, K., Belt, A., Reinecke, E.-A., & Arnold, L. (2024). The tube furnace with online mass loss measurement as a new bench scale test for pyrolysis. *Fire Technology*, *60*(5), 3689–3707. https://doi.org/10.1007/s10694-024-01590-0
 
-●     **Sufficient workspace** for the reactor, computer, and supporting equipment.
+Demiroglou, V., Manzoni, P., & Tsaoussidis, V. (2023). A combined MQTT 5.0 and DTN architecture for mobile edge IoT nodes. In *2023 IEEE 9th World Forum on Internet of Things (WF-IoT)* (pp. 1–6). IEEE. https://doi.org/10.1109/wf-iot58464.2023.10539391
 
-●     **Stable work surface** for the reactor assembly.
+Dizdar, H., Aydemir, B., & Vatan, C. (2022). Investigation of the effect of load rate on creep and hysteresis errors in strain gauge and piezoelectric force transducer. *Measurement: Sensors*, *22*, Article 100374. https://doi.org/10.1016/j.measen.2022.100374
 
-●     **Internet/Wi-Fi connection** for MQTT communication and online system functions.
+Ďud’ák, J., Gašpar, G., Budjač, R., Sládek, I., & Husár, P. (2023). A low-power data logger with simple file system for long-term environmental monitoring in remote areas. *IEEE Sensors Journal*, *23*(24), 31178–31195. https://doi.org/10.1109/jsen.2023.3328357
 
-●     **Proper storage area** for eggshells, vinegar/acetic acid, and produced solution.
+Fishta, M., & Fiori, F. (2024). On the robustness of discrete-time and continuous-time sigma-delta modulators to conducted RFI. *IEEE Transactions on Electromagnetic Compatibility*, *66*(5), 1515–1524. https://doi.org/10.1109/temc.2024.3414594
 
-●     **Appropriate laboratory safety equipment** for handling the materials used in the experiment.
+Fratz-Berilla, E. J., Kohnhorst, C., Trunfio, N., Bush, X., Gyorgypal, A., & Agarabi, C. (2024). Evaluation of single-use optical and electrochemical pH sensors in upstream bioprocessing. *Heliyon*, *10*(3), Article e25512. https://doi.org/10.1016/j.heliyon.2024.e25512
 
-●     **Water source** for cleaning the equipment after operation.
+Fu, K., Zheng, D., Xiao, Z., Chen, Y., Wang, L., Lian, S., Li, A., & Wu, X. (2023). Correlations between organic matrix and eggshell properties of 3 kinds of eggshells in Muscovy duck (*Cairina moschata*). *Poultry Science*, *102*(9), Article 102836. https://doi.org/10.1016/j.psj.2023.102836
 
-●     **Waste disposal area** for the appropriate processing and disposal of experimental waste.
+Gautron, J., Stapane, L., Le Roy, N., Nys, Y., Rodriguez-Navarro, A. B., & Hincke, M. T. (2021). Avian eggshell biomineralization: An update on its structure, mineralogy and protein tool kit. *BMC Molecular and Cell Biology*, *22*(1), Article 11. https://doi.org/10.1186/s12860-021-00350-0
 
-●        **Personnel/Target User**
+González-Herbón, R., González-Mateos, G., Rodríguez-Ossorio, J. R., Prada, M. A., Morán, A., Alonso, S., Fuertes, J. J., & Domínguez, M. (2025). Assessment and deployment of a LSTM-based virtual sensor in an industrial process control loop. *Neural Computing and Applications*, *37*(17), 10507–10519. https://doi.org/10.1007/s00521-024-10560-0
 
-The implementation of Eggsfert will involve the researchers, agricultural officers, and community users.
+Guo, C., Yang, S., & Thiede, S. (2024). An autonomous edge box system architecture for industrial IoT applications. In *2024 IEEE 22nd International Conference on Industrial Informatics (INDIN)* (pp. 1–6). IEEE. https://doi.org/10.1109/indin58382.2024.10774355
 
-### **Researchers**
+Haleema, B., Shah, S. T., Basit, A., Hikal, W. M., Arif, M., & Khan, W. (2024). Comparative effects of calcium, boron, and zinc inhibiting physiological disorders, improving yield and quality of *Solanum lycopersicum*. *Biology*, *13*(10), Article 766. https://doi.org/10.3390/biology13100766
 
-The researchers will be responsible for:
+Hsieh, C.-J., Hamid, U., Wu, H., Valentino, L., Urgun-Demirtas, M., & Chen, C.-C. (2026). Thermodynamic modeling of aqueous acetic acid, butyric acid, and lactic acid solutions. *Fluid Phase Equilibria*, *600*, Article 114546. https://doi.org/10.1016/j.fluid.2025.114546
 
-● 	Installing the hardware.
+İkiz, B., Daşgan, H. Y., & Öz, B. C. (2024). Mitigating tipburn through foliar calcium application in indoor hydroponically grown mini Cos lettuce. *BIO Web of Conferences*, *85*, Article 01003. https://doi.org/10.1051/bioconf/20248501003
 
-● 	Configuring the ESP32.
+Indrayan, A. (2023). Direct use of clinical tolerance limits for assessing the degree of agreement between two methods of measuring blood pressure. *Southern Medical Journal*, *116*(5), 394–399. https://doi.org/10.14423/smj.0000000000001551
 
-● 	Installing and configuring the software.
+International Organization for Standardization. (2023). *ISO/IEC 25010: Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model*.
 
-● 	Setting up the database.
+Jing, T., Li, J., He, Y., Shankar, A., Saxena, A., Tiwari, A., Maturi, K. C., Solanki, M. K., Singh, V., Eissa, M. A., Ding, Z., Xie, J., & Awasthi, M. K. (2024). Role of calcium nutrition in plant physiology: Advances in research and insights into acidic soil conditions — A comprehensive review. *Plant Physiology and Biochemistry*, *210*, Article 108602. https://doi.org/10.1016/j.plaphy.2024.108602
 
-● 	Deploying the backend.
+Kalamaras, S. D., Tsitsimpikou, M.-A., Tzenos, C. A., Lithourgidis, A. A., Pitsikoglou, D. S., & Kotsopoulos, T. A. (2024). A low-cost IoT system based on the ESP32 microcontroller for efficient monitoring of a pilot anaerobic biogas reactor. *Applied Sciences*, *15*(1), Article 34. https://doi.org/10.3390/app15010034
 
-● Configuring the On-Device HMI and mobile application.	
+Kalaycı, T., Türköz Altuğ, D., Kaya Kınaytürk, N., & Tunalı, B. (2025). Characterization and potential usage of selected eggshell species. *Scientific Reports*, *15*(1), Article 6241. https://doi.org/10.1038/s41598-025-87786-y
 
-●     Performing system testing and maintenance
+Kalbarczyk, M., Szcześ, A., Kantor, I., May, Z., & Sternik, D. (2022). Synthesis and characterization of calcium phosphate materials derived from eggshells from different poultry with and without the eggshell membrane. *Materials*, *15*(3), Article 934. https://doi.org/10.3390/ma15030934
 
-**Agricultural Officers / Administrators**
+Karlsons, A., Osvalde, A., Čekstere, G., & Āboliņa, L. (2023). Effects of Ca sprays on fruit Ca content and yield of tomato variety susceptible to blossom-end rot. *Plants*, *12*(8), Article 1640. https://doi.org/10.3390/plants12081640
 
-Agricultural officers or authorized administrators will be responsible for:
+Kemp, S. (2025). *Digital 2026: The Philippines*. DataReportal. https://datareportal.com/reports/digital-2026-philippines
 
-● 	Monitoring the extraction process.
+Kok, C. L., Ho, C. K., Dai, Y., Lee, T. K., Koh, Y. Y., & Chai, J. P. (2024). A novel and self-calibrating weighing sensor with intelligent peristaltic pump control for real-time closed-loop infusion monitoring in IoT-enabled sustainable medical devices. *Electronics*, *13*(9), Article 1724. https://doi.org/10.3390/electronics13091724
 
-● 	Viewing sensor readings and reaction status.
+Kulshreshtha, G., Benavides-Reyes, C., Rodriguez-Navarro, A. B., Diep, T., & Hincke, M. T. (2021). Impact of different layer housing systems on eggshell cuticle quality and *Salmonella* adherence in table eggs. *Foods*, *10*(11), Article 2559. https://doi.org/10.3390/foods10112559
 
-● 	Monitoring raw material consumption.
+Laborte, A. C., & Hitalia, M. C. (2025). Effects of various calcium sources and application methods on the growth, yield, and fruit quality of tomato (*Solanum lycopersicum* L.). *International Journal of Biosciences*, *27*(6), 251–272. https://doi.org/10.12692/ijb/27.6.251-272
 
-● 	Reviewing batch records.
+Li, X., Chen, S., Yao, Y., Wu, N., Xu, M., Zhao, Y., & Tu, Y. (2022). The quality characteristics formation and control of salted eggs: A review. *Foods*, *11*(19), Article 2949. https://doi.org/10.3390/foods11192949
 
-● 	Monitoring fertilizer output.
+Liu, D., Liao, X., Ouyang, S., & Li, C. (2022). Combined EEMD with a novel flexible wavelet threshold function for weighing signal denoising approach. *Journal of Sensors*, *2022*, Article 5314532. https://doi.org/10.1155/2022/5314532
 
-●     Performing authorized manual controls when necessary. 
+Liu, K., He, C., Zhao, X., Di, R., Li, X., & Sun, M. (2024). Study of load cell calibration based on adaptive Kalman filter algorithm. *Journal of Physics: Conference Series*, *2849*(1), Article 012132. https://doi.org/10.1088/1742-6596/2849/1/012132
 
-**Community Users**
+Liu, Q. A., & McAuley, K. B. (2025). Simultaneous state-estimator tuning and parameter estimation for systems with nonstationary disturbances, multi-rate data, and measurement delays. *The Canadian Journal of Chemical Engineering*, *103*(1), 323–338. https://doi.org/10.1002/cjce.25386
 
-Community users will primarily use the mobile application to:
+Mahato, P. L., Weatherby, T., Ewell, K., Jha, R., & Mishra, B. (2024). Scanning electron microscope-based evaluation of eggshell quality. *Poultry Science*, *103*(3), Article 103428. https://doi.org/10.1016/j.psj.2024.103428
 
-●     View fertilizer availability.
+Mahsup, M., Febriani, P. A., Syaharuddin, S., Mandailina, V., Abdillah, A., & Ibrahim, I. (2024). Accuracy rate of least square support vector machine method and its various modifications: A forecasting evaluation on multi-type data. *Ingénierie des Systèmes d’Information*, *29*(3), 927–936. https://doi.org/10.18280/isi.290337
 
-●     Receive batch-ready notifications.
+Mansoor, S., Iqbal, S., Popescu, S. M., Kim, S. L., Chung, Y. S., & Baek, J.-H. (2025). Integration of smart sensors and IoT in precision agriculture: Trends, challenges and future prospectives. *Frontiers in Plant Science*, *16*, Article 1587869. https://doi.org/10.3389/fpls.2025.1587869
 
-●     Check information regarding available fertilizer output.
+Mastul, A.-R. H., Awae, A., Bara, Z. J., & Yaro, Y. (2023). The use of IoT on smart agriculture in the Philippines: A narrative review. *Bincang Sains dan Teknologi*, *2*(3), 98–107. https://doi.org/10.56741/bst.v2i03.416
 
-**User Training**
+Memar, K. F., & Manteghian, M. (2024). Synthesis of calcium acetate nanoparticles in the reaction of acetic acid with calcite. *Chemical Process Design*, *3*(2), 7–33. https://cpd.usb.ac.ir/article_8752.html
 
-Before deployment, the researchers will provide basic training to the intended users.
+Menglieva, S., Khozhiev, S., Usmanova, Z., & Tukhtaev, K. (2024). The technology of green synthesis of calcium acetate from quail egg shells. *BIO Web of Conferences*, *82*, Article 04001. https://doi.org/10.1051/bioconf/20248204001
 
-The training will cover:
+Miller, T., Mikiciuk, G., Durlik, I., Mikiciuk, M., Łobodzińska, A., & Śnieg, M. (2025). The IoT and AI in agriculture: The time is now — A systematic review of smart sensing technologies. *Sensors*, *25*(12), Article 3583. https://doi.org/10.3390/s25123583
 
-1\.    **System Login**
+Mopera, L. E., Saludo, P. M., Flores, F. P., Sumague, M. J. V., Oliveros, B. R. R., & Tan, W. T. (2021). Physicochemical, nutritional and sensory qualities of salted Philippine mallard duck (*Anas platyrhynchos* L.) eggs. *Food Research*, *5*(4), 279–287. https://doi.org/10.26656/fr.2017.5(4).025
 
-○     How to log into the mobile application.
+Muche, G., Tagele, A., Belay Abera, B., & Mulugeta, A. (2025). Influence of foliar-applied calcium concentrations on growth, yield, and quality of tomato (*Solanum lycopersicum* L.) varieties in Fogera District, Northwest Ethiopia. *International Journal of Agronomy*, *2025*, Article 6407796. https://doi.org/10.1155/ioa/6407796
 
-2\.    **On-Device HMI Operation**
+Nowaczewski, S., Grzegrzółka, B., Gruszczyńska, J., Szablewski, T., Stuper-Szablewska, K., Cegielska-Radziejewska, R., Tomczyk, Ł., Biadała, A., Lewko, L., Szulc, K., Kaczmarek, S., Racewicz, P., Jarosz, Ł., & Hejdysz, M. (2025). Physical and biochemical characteristics of Japanese quail (*Coturnix japonica*) eggs based on shell color. *Animal Science Papers and Reports*, *43*(2), 203–214. https://doi.org/10.2478/aspr-2025-0014
 
-○     How to view pH levels.
+Nur’Aden, S., Fauzan Adziimaa, A., & Aisyah, P. Y. (2025). Smart processing of organic waste into liquid fertilizer: Automation, sensor validation and system performance assessment. In *2025 Eight International Conference on Vocational Education and Electrical Engineering (ICVEE)* (pp. 120–126). IEEE. https://doi.org/10.1109/ICVEE66651.2025.11281403
 
-○     How to view mass-loss rates and estimated calcium concentration.
+Palileng, R. E., Ridon, M. V. K. A., & Domingo-Palaoag, T. (2024). Design and architecture of BenguetFresh: An IoT-enabled data-driven system for sustainable agriculture. *Journal of Electrical Systems*, *20*(4s), 736–742. https://doi.org/10.52783/jes.2095
 
-○     How to monitor reaction status.
+Pawłowski, E., Szlachta, A., & Otomański, P. (2023). The influence of noise level on the value of uncertainty in a measurement system containing an analog-to-digital converter. *Energies*, *16*(3), Article 1060. https://doi.org/10.3390/en16031060
 
-○     How to view batch information.
+Philippine Statistics Authority. (2025). *Duck situation report, January–March 2025*. https://www.psa.gov.ph
 
-3\.    **Mobile Application**
+Philippine Statistics Authority. (2026). *Chicken situation report: Full-year 2025 Philippine chicken egg production*. https://psa.gov.ph/statistics/livestock-poultry
 
-○     How to view fertilizer availability.
+Putri, N. K., Winarno, B., Setiawan, F. P. D., Hidayatullah, F. S., Dananjaya, M. K., Azqiyah, N., Rafii’, N. ‘A., Syahidah, S. N., Kinasih, S. A., Sari, Z. A., & Hapsari, Z. A. (2025). Optimizing the utilization of egg shell waste for the production of liquid organic fertilizer in Trangsan Village, Gatak, Sukoharjo: Improving welfare and environmental sustainability. *Media Ilmiah Teknik Lingkungan*, *10*(1), 46–51. https://doi.org/10.33084/mitl.v10i1.9941
 
-○     How to receive and interpret notifications.
+Rahman, S., Han, J.-C., Ahmad, M., Ashraf, M. N., Khaliq, M. A., Yousaf, M., Wang, Y., Yousaf, S., Danish, M. S. S., Munir, M. A. M., & Kamran, M. (2024). Aluminum phytotoxicity in acidic environments: A comprehensive review of plant tolerance and adaptation strategies. *Ecotoxicology and Environmental Safety*, *269*, Article 115791. https://doi.org/10.1016/j.ecoenv.2023.115791
 
-4\.    **Basic Hardware Operation**
+Rahouma, K. (2025). Estimating the weight percentage of acetic acid in samples of commercial vinegar from local markets in Tripoli. *AlQalam Journal of Medical and Applied Sciences*, *8*(2), 576–580. https://doi.org/10.54361/ajmas.258207
 
-○     How to start and stop an extraction batch.
+Raiymbekov, Y., Abdurazova, P., & Nazarbek, U. (2024). Dissolution kinetics of carbonates in low-grade microgranular phosphate ore using organic acids as leaching agents. *Mining*, *4*(4), 766–776. https://doi.org/10.3390/mining4040043
 
-○     How to load the required raw materials.
+Randahl, D. (2026). This is not normal! (Re-) Evaluating the lower n guidelines for regression analysis. *Teaching Statistics*, *48*(2), 130–137. https://doi.org/10.1111/test.70012
 
-○     How to monitor the physical reactor.
+Regional Tripartite Wages and Productivity Board – National Capital Region. (2026a). *Wage Order No. NCR-27: Providing for a minimum wage increase in the National Capital Region* (effective July 25, 2026). Department of Labor and Employment.
 
-5\.    **Safety Procedures**
+Regional Tripartite Wages and Productivity Board – National Capital Region. (2026b). *Wage Order No. NCR-28: Providing for a minimum wage increase in the National Capital Region* (effective September 26, 2026). Department of Labor and Employment.
 
-○     Proper handling of the reactor and materials.
+Sainz-Hernández, J. C., Renganathan, P., & Rueda Puente, E. O. (2026). Eggshell waste valorization for sustainable agriculture: Applications, nanotechnology advances, and circular bioeconomy perspectives. *Clean Technologies*, *8*(3), Article 69. https://doi.org/10.3390/cleantechnol8030069
 
-○     What to do in case of abnormal system behavior.
+Santiago, Y. C., Forbes, E., Sial, I. M., Santonil, H. S. P., Canela, D. N. B., & Maaño, R. C. (2025). IoT-based monitoring and automatic fertilizer for Olmetie lettuce growth in greenhouse environments. *IOP Conference Series: Earth and Environmental Science*, *1572*(1), Article 012020. https://doi.org/10.1088/1755-1315/1572/1/012020
 
-○     Proper shutdown procedures.
+Saraliev, P., Kolev, N., Vlahova-Vangelova, D., Dragoev, S., & Balev, D. (2025). Egg by-products: Composition, bioactive potential, and utilization in the circular economy. *Biomass*, *5*(4), Article 80. https://doi.org/10.3390/biomass5040080
 
-6\.    **Basic Troubleshooting**
+Schiemer, R., Weggen, J. T., Schmitt, K. M., & Hubbuch, J. (2023). An adaptive soft-sensor for advanced real-time monitoring of an antibody-drug conjugation reaction. *Biotechnology and Bioengineering*, *120*(7), 1914–1928. https://doi.org/10.1002/bit.28428
 
-○     Checking power connections.
+Shyichuk, A., Ziółkowska, D., Lamkiewicz, J., & Kowalska, M. (2025). Calcium determination by complexometric titration with calcein indicator using webcam for endpoint detection. *Water*, *17*(12), Article 1757. https://doi.org/10.3390/w17121757
 
-○     Checking network connectivity.
+Silva, J. K. de O., Bittencourt, C., Simões, A. Z., & Alves, A. P. R. (2026). Determination of the processing route for obtaining calcium acetate from eggshell waste. *Sustainability*, *18*(3), Article 1448. https://doi.org/10.3390/su18031448
 
-○     Checking sensor connections.
+Silveira, P. S. P., Vieira, J. E., & Siqueira, J. de O. (2024). Is the Bland-Altman plot method useful without inferences for accuracy, precision, and agreement? *Revista de Saúde Pública*, *58*, Article 19. https://doi.org/10.11606/s1518-8787.2024058005430
 
-○     Reporting hardware or software errors to the system administrators.
+Song, W., Wang, X., Wang, T., Li, Z., Zhang, Z., & Yang, L. (2023). Design of factory environmental monitoring system based on ESP32. In *2023 5th International Conference on Frontiers Technology of Information and Computer (ICFTIC)* (pp. 311–314). IEEE. https://doi.org/10.1109/icftic59930.2023.10456317
 
+Strelec, I., Tomičić, K., Zajec, M., Ostojčić, M., & Budžaki, S. (2023). Eggshell-waste-derived calcium acetate, calcium hydrogen phosphate and corresponding eggshell membranes. *Applied Sciences*, *13*(13), Article 7372. https://doi.org/10.3390/app13137372
 
-**3.7   	Implementation Result**
+Tolentino, L. K. S., De Pedro, C. P., Icamina, J. D., Navarro, J. B. E., Salvacion, L. J. D., Sobrevilla, G. C. D., Villanueva, A. A., Amado, T. M., Padilla, M. V. C., Madrigal, G. A. M., & Enriquez, L. A. C. (2021). Development of an IoT-based intensive aquaculture monitoring system with automatic water correction. *International Journal of Computing and Digital Systems*, *10*(1), 1355–1366. https://doi.org/10.12785/ijcds/1001120
 
-●        **Implementation Result**
+Tomažič, S. (2023). Intelligent soft sensors [Editorial]. *Sensors*, *23*(15), Article 6895. https://doi.org/10.3390/s23156895
 
-The Implementation of the Eggsfert prototype has not yet commenced as of this writing. The hardware assembly, firmware development, soft-sensor implementation, backend and client development, and the validation programme described in Sections 3.4 through 3.6 are scheduled to be carried out over the sprints planned under the Agile (Scrum) methodology set out in Section 3.3.1. The governing schedule for those sprints is the milestone and sprint-tracking table in the project's Software Development Plan, which runs from the commencement of Sprint 1 in July 2026 through the Final Defense in March 2027 across five phases: Research and Design; Development and Iteration; Testing and Quality Assurance; Validation and Refinement; and the Final Defense. That table is the single authoritative timeline for this project, and any date referred to in this chapter is drawn from it rather than maintained separately. This section will report the realized system once development is complete, following the structure of the planned work: the reactor hardware and firmware; the soft-sensor and endpoint detection logic; telemetry, store-and-forward buffering, and data reconciliation; the backend, database, and security implementation; the On-Device HMI and mobile application; and the outcomes of the testing and validation procedures.
+Tran, K. T. M., Pham, A. X., Nguyen, N. P., & Dang, P. T. (2024). Analysis and performance comparison of IoT message transfer protocols applying in real photovoltaic system. *International Journal of Networked and Distributed Computing*, *12*(1), 131–143. https://doi.org/10.1007/s44227-024-00021-4
 
+Varma N, M. K., Muppalla, K., Kim, J., Reddy Muli, V. K., & Reddy Pathakunta, L. (2025). Vibration suppression of load cell signal using digital filters. In *2025 7th International Symposium on Advanced Electrical and Communication Technologies (ISAECT)* (pp. 1–7). IEEE. https://doi.org/10.1109/isaect68904.2025.11318687
 
+Vasquez, F. Y. C., Fuentes, A. G. P., & Casinillo, L. F. (2024). Evaluating eco-friendly soil neutralizers: The use of pulverized eggshells and clam shells in enhancing rice field soil acidity. *EDUCATUM Journal of Science, Mathematics and Technology*, *11*(1), 101–109. https://doi.org/10.37134/ejsmt.vol11.1.10.2024
 
+Wang, C., Qiao, J., Huang, X., Song, S., Hou, H., Jiang, T., Rui, L., Wang, J., & Sun, J. (2023). Apache IoTDB: A time series database for IoT applications. *Proceedings of the ACM on Management of Data*, *1*(2), 1–27. https://doi.org/10.1145/3589775
 
+Wang, H., Ge, Y., Zhang, L., Wei, Y., Li, Q., Zhang, X., & Pan, Y. (2023). The pigments in eggshell with different colour and the pigment regulatory gene expression in corresponding chicken’s shell gland. *Animal*, *17*(5), Article 100776. https://doi.org/10.1016/j.animal.2023.100776
 
+Wang, L., Liu, H., Yu, S., Lu, M., Zhang, Y., Wang, S., & Hou, S. (2025). Transcriptome-based analysis reveals relationship between duck eggshell color and eggshell strength. *BMC Genomics*, *26*(1), Article 410. https://doi.org/10.1186/s12864-025-11452-w
 
+Wang, X., Zhang, J., Vidyarthi, S. K., Xu, M., Liu, Z., Zhang, C., & Xiao, H. (2024). A comprehensive review on salted eggs: Quality formation mechanisms, innovative pickling technologies and value-added applications. *Sustainable Food Technology*, *2*(5), 1409–1427. https://doi.org/10.1039/d4fb00129j
 
-**REFERENCES (PRIMARY SUPPORTING STUDIES, 2021–2026, & STATUTORY/STANDARDS SOURCES)**
+Wegner, M., Kokoszyński, D., & Piwczyński, D. (2026). Quality parameters of table eggs depending on genotype and age in selected laying hens. *Animal Science Papers and Reports*, *44*(1), 113–122. https://doi.org/10.2478/aspr-2026-0008
 
-Abaa, E. E., Vidal, A. M. K. P., & Valiente, L. D. (2022). AgriSmart: IoT system-based weather monitoring system for smart agriculture in Puerto Princesa, Palawan. In 2022 IEEE 14th International Conference on Humanoid, Nanotechnology, Information Technology, Communication and Control, Environment, and Management (HNICEM). IEEE. https://doi.org/10.1109/HNICEM57413.2022.10109581
+Wongnen, C., Panpipat, W., Saelee, N., Rawdkuen, S., Grossmann, L., & Chaijan, M. (2023). A novel approach for the production of mildly salted duck egg using ozonized brine salting. *Foods*, *12*(11), Article 2261. https://doi.org/10.3390/foods12112261
 
-Abu Sneineh, A., & Shabaneh, A. A. A. (2023). Design of a smart hydroponics monitoring system using an ESP32 microcontroller and the Internet of Things. MethodsX, 11, Article 102401. https://doi.org/10.1016/j.mex.2023.102401
+Wu, C., Xia, N., & Wang, W. (2025). Exogenous calcium on calcium accumulation, uptake and utilization in tomato. *Horticulturae*, *11*(8), Article 986. https://doi.org/10.3390/horticulturae11080986
 
-Al-Fulaiti, S. A., Al-Hakmani, A. S. H., Al-Breiki, A. S., Al-Khanbashi, S., Al-alawi, A. I., & Qureshi, I. (2024). A case of study on the role of Internet of Things technology in enhancing the efficiency of converting agricultural waste into organic fertilizer. In Proceedings of the 2024 IEEE International Conference on Computational Data Analysis (ICCDA 2024). IEEE. https://doi.org/10.1109/iccda64887.2024.10867347
+WWF-Philippines. (2026). *Project COPE (Circular Operations for a Plastic Pollution-Free Environment): Caloocan City capacity-building and material recovery facility operations*. https://wwf.org.ph
 
-Argonza, A. C. L., De Chavez, A. R. D., Supan, R. B., & Cabral, K. P. (2023). A comparative study on the effects of varying concentrations of eggshell tea fertilizer on Capsicum annum (bell pepper). Sinaya: A Philippine Journal for Senior High School Teachers and Students, 2(1), 173–199. https://doi.org/10.59588/3027-9283.1058
+Yang, J., Yamamoto, S., Morioka, K., Hemmi, A., Kayanne, H., & Nakajima, H. (2025). Proof-of-concept study of a CD-type microfluidic titration system with an ISFET sensor for microlitre-scale analysis. *Microchimica Acta*, *192*(10), Article 707. https://doi.org/10.1007/s00604-025-07574-3
 
-Avinews. (2026). Philippines records 8.3% increase in 2025 chicken egg production (847.78 thousand metric tons; citing Philippine Statistics Authority 2025 data). aviNews International. https://avinews.com/
+Zhang, X., Zhang, H., Song, S., Huang, X., Wang, C., & Wang, J. (2023). Backward-sort for time series in Apache IoTDB. In *2023 IEEE 39th International Conference on Data Engineering (ICDE)* (pp. 3196–3208). IEEE. https://doi.org/10.1109/icde55515.2023.00245
 
-Bartels, M. F., Miller, Q. S., Cao, R., Lahiri, N., Holliman, J. E., Stanfield, C. H., & Schaef, H. T. (2024). Parts-per-million carbonate mineral quantification with thermogravimetric analysis–mass spectrometry. Analytical Chemistry, 96(11). https://doi.org/10.1021/acs.analchem.3c03936
+Zhang, Y., Deng, Y., Jin, Y., Wang, S., Huang, X., Li, K., Xia, W., Ruan, D., Wang, S., Chen, W., & Zheng, C. (2022). Age-related changes in eggshell physical properties, ultrastructure, calcium metabolism-related serum indices, and gene expression in eggshell gland during eggshell formation in commercial laying ducks. *Poultry Science*, *101*(2), Article 101573. https://doi.org/10.1016/j.psj.2021.101573
 
-Beard, A., Joseph, D., Schmidt, S., & Galster, H. (2023). pH measurement and control. In Ullmann’s Encyclopedia of Industrial Chemistry. Wiley-VCH. https://doi.org/10.1002/14356007.e19_e01.pub2
+Zhang, Y., Wen, Z., Wei, T., Wu, N., Yao, Y., Zhao, Y., & Tu, Y. (2026). Eggshell membrane: Composition, extraction, functional properties, and high-value applications in functional foods and nutraceuticals. *Comprehensive Reviews in Food Science and Food Safety*, *25*(3), Article e70485. https://doi.org/10.1111/1541-4337.70485
 
-Bhargaw, A., Dasgupta, R., Pooja, D. V., Hadimani, A., Shetty, M. G., & Ghosh, S. K. (2024). PRANAM-Ca: An eggshell derived calcium fertilizer and its impact on blossom end rot in tomato cultivation. Journal of Experimental Agriculture International, 46(2), 78–85. https://doi.org/10.9734/jeai/2024/v46i22310
+Zhuang, S., Yang, W., Zhou, Y., Zou, Y., Liu, C., Zhang, L., Tong, M., & Ma, J. (2024). Temperature field analysis and compensation improvement of load cell. *Scientific Reports*, *14*(1), Article 26213. https://doi.org/10.1038/s41598-024-76688-0
 
-Bogdan, R., Paliuc, C., Crişan-Vida, M., Nimară, S., & Barmayoun, D. (2023). Low-cost internet-of-things water-quality monitoring system for rural areas. Sensors, 23(8), Article 3919. https://doi.org/10.3390/s23083919
 
-Boppana, N. P. D., Snow, R. A., Simone, P. S., Emmert, G. L., & Brown, M. A. (2023). Automated system for performing pH-based titrations. Instrumentation Science & Technology, 51(4), 355–370. https://doi.org/10.1080/10739149.2023.2180031
+**STATUTORY & LEGAL REFERENCES**
 
-Briones, R. M. (2024). Prospects for widespread adoption of organic-based fertilizers in the Philippines (PIDS Discussion Paper Series No. 2024-30). Philippine Institute for Development Studies.
+Republic Act No. 9003. (2001). *Ecological Solid Waste Management Act of 2000*. Congress of the Philippines.
 
-British Pharmacopoeia Commission. (2025). Calcium acetate (Ph. Eur. monograph 2128). In British Pharmacopoeia 2025. Medicines and Healthcare products Regulatory Agency.
+Republic Act No. 10173. (2012). *Data Privacy Act of 2012*. Congress of the Philippines. https://privacy.gov.ph
 
-Burman, A., Solé-Casals, J., & Lew, S. E. (2024). Robust and memory-less median estimation for real-time spike detection. PLOS ONE, 19(11), Article e0308125. https://doi.org/10.1371/journal.pone.0308125
 
-Cesana, B. M., & Antonelli, P. (2024). Sample size for agreement studies on quantitative variables. Epidemiology Biostatistics and Public Health, 21(2). https://doi.org/10.54103/2282-0930/23479
+**OTHER SUPPORTING, SOFTWARE, & FOUNDATIONAL STUDIES (PRE-2021 / UNDATED)**
 
-Chaibi, R., El Hammoumi, A., & Motahhir, S. (2026). An examination of IIoT and fog computing architectures, applications and challenges from IoT to Industry 4.0. Discover Computing, 29, Article 264. https://doi.org/10.1007/s10791-026-10161-6
+Bland, J. M., & Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. *The Lancet*, *327*(8476), 307–310. https://doi.org/10.1016/S0140-6736(86)90837-8
 
-De Lannoye, K., Belt, A., Reinecke, E.-A., & Arnold, L. (2024). The tube furnace with online mass loss measurement as a new bench scale test for pyrolysis. Fire Technology. https://doi.org/10.1007/s10694-024-01590-0
+Chang, K. C. S., McGinn, J. M., Weinert, E., Jr., Miller, S. A., Ikeda, D. M., & DuPonte, M. W. (2013). *Natural farming: Water-soluble calcium* (Sustainable Agriculture SA-10). College of Tropical Agriculture and Human Resources, University of Hawai‘i at Mānoa.
 
-Demiroglou, V., Manzoni, P., & Tsaoussidis, V. (2023). A combined MQTT 5.0 and DTN architecture for mobile edge IoT nodes. In Proceedings of the 2023 IEEE World Forum on Internet of Things (WF-IoT). IEEE. https://doi.org/10.1109/wf-iot58464.2023.10539391
+Kaewmanee, T., Benjakul, S., & Visessanguan, W. (2009). Effect of salting processes on chemical composition, textural properties and microstructure of duck egg. *Journal of the Science of Food and Agriculture*, *89*(4), 625–633. https://doi.org/10.1002/jsfa.3492
 
-Ďuďák, J., Gašpar, G., Budjač, R., Sládek, I., & Husár, P. (2023). A low-power data logger with simple file system for long-term environmental monitoring in remote areas. IEEE Sensors Journal. https://doi.org/10.1109/jsen.2023.3328357
+Lau, Y. H. (n.d.). *Simple Fertilizer Calculator* [Mobile application]. Google Play Store. Retrieved November 28, 2026, from https://play.google.com/store/apps/details?id=com.bealc.fertilizercalculator
 
-Fishta, M., & Fiori, F. (2024). On the robustness of discrete-time and continuous-time sigma-delta modulators to conducted RFI. IEEE Transactions on Electromagnetic Compatibility. https://doi.org/10.1109/temc.2024.3414594
+Linnet, K. (1999). Necessary sample size for method comparison studies based on regression analysis. *Clinical Chemistry*, *45*(6), 882–894. https://doi.org/10.1093/clinchem/45.6.882
 
-Fratz-Berilla, E. J., Kohnhorst, C., Trunfio, N., Bush, X., Gyorgypal, A., & Agarabi, C. (2024). Evaluation of single-use optical and electrochemical pH sensors in upstream bioprocessing. Heliyon, 10(3), Article e25512. https://doi.org/10.1016/j.heliyon.2024.e25512
+U.S. Environmental Protection Agency. (1983). *Method 215.2: Calcium (titrimetric, EDTA)*. In *Methods for chemical analysis of water and wastes* (EPA-600/4-79-020, rev. March 1983). U.S. Environmental Protection Agency.
 
-Fu, K., Zheng, D., Xiao, Z., Chen, Y., Wang, L., Lian, S., Li, A., & Wu, X. (2023). Correlations between organic matrix and eggshell properties of 3 kinds of eggshells in Muscovy duck (Cairina moschata). Poultry Science, 102(9), Article 102836. https://doi.org/10.1016/j.psj.2023.102836
+Wellman-Labadie, O., Lemaire, S., Mann, K., Picman, J., & Hincke, M. T. (2010). Antimicrobial activity of lipophilic avian eggshell surface extracts. *Journal of Agricultural and Food Chemistry*, *58*(18), 10156–10161. https://doi.org/10.1021/jf101954g
 
-Gang, M.-S., Kim, D.-W., Kim, J., Kim, H.-J., Cho, W.-J., & Jung, D.-H. (2023). Decision-tree-based ion-specific dosing algorithm for enhancing closed hydroponic efficiency and reducing carbon emissions. Frontiers in Plant Science, 14, Article 1301490. https://doi.org/10.3389/fpls.2023.1301490
-
-Gautron, J., Stapane, L., Le Roy, N., Nys, Y., Rodriguez-Navarro, A. B., & Hincke, M. T. (2021). Avian eggshell biomineralization: An update on its structure, mineralogy and protein tool kit. BMC Molecular and Cell Biology, 22(1), Article 11. https://doi.org/10.1186/s12860-021-00350-0
-
-González-Herbón, R., González-Mateos, G., Rodríguez-Ossorio, J. R., Prada, M. A., Morán, A., Alonso, S., Fuertes, J. J., & Domínguez, M. (2024). Assessment and deployment of a LSTM-based virtual sensor in an industrial process control loop. Neural Computing and Applications, 37(17), 10507–10519. https://doi.org/10.1007/s00521-024-10560-0
-
-Guo, C., Yang, S., & Thiede, S. (2024). An autonomous edge box system architecture for industrial IoT applications. In Proceedings of the 2024 IEEE 22nd International Conference on Industrial Informatics (INDIN 2024). IEEE. https://doi.org/10.1109/indin58382.2024.10774355
-
-Haleema, B., Shah, S. T., Basit, A., Hikal, W. M., Arif, M., & Khan, W. (2024). Comparative effects of calcium, boron, and zinc inhibiting physiological disorders, improving yield and quality of Solanum lycopersicum. Biology, 13(10), Article 766. https://doi.org/10.3390/biology13100766
-
-Hsieh, C.-J., Hamid, U., Wu, H., Valentino, L., Urgun-Demirtas, M., & Chen, C.-C. (2025). Thermodynamic modeling of aqueous acetic acid, butyric acid, and lactic acid solutions. Fluid Phase Equilibria, 600, 114546. https://doi.org/10.1016/j.fluid.2025.114546
-
-Ikiz, B., Daşgan, H. Y., & Öz, B. C. (2024). Mitigating tipburn through foliar calcium application in indoor hydroponically grown mini Cos lettuce. BIO Web of Conferences, 85, 01003. https://doi.org/10.1051/bioconf/20248501003
-
-Indrayan, A. (2023). Direct use of clinical tolerance limits for assessing the degree of agreement between two methods of measuring blood pressure. Southern Medical Journal, 116(5). https://doi.org/10.14423/smj.0000000000001551
-
-International Organization for Standardization. (2023). ISO/IEC 25010: Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model.
-
-Jadhav, A. M., Ranpise, P., Jadhav, O., & Gupta, S. (2025). Quantitative assessment and compensation of temperature-induced errors in load cell measurements using thermal drift and hysteresis analysis. Journal of Scientific Research and Reports, 31(8). https://doi.org/10.9734/jsrr/2025/v31i83452
-
-Janratchakool, W., Jansengrat, P., Boonmee, K., Sarasureeporn, W., Yoosooka, B., Rattanaloeadnusorn, S., Krohkaew, J., Thwe, Y., & Crisnapati, P. N. (2024). IoT-enabled bio-organic fertilizer monitoring for residual palm materials for sustainable agriculture. International Journal of Engineering Trends and Technology, 72(4), 67–73. https://doi.org/10.14445/22315381/ijett-v72i4p107
-
-Jing, T., Li, J., He, Y., Shankar, A., Saxena, A., Tiwari, A., Maturi, K. C., Solanki, M. K., Singh, V., Eissa, M. A., Ding, Z., Xie, J., & Awasthi, M. K. (2024). Role of calcium nutrition in plant physiology: Advances in research and insights into acidic soil conditions — A comprehensive review. Plant Physiology and Biochemistry, 210, Article 108602. https://doi.org/10.1016/j.plaphy.2024.108602
-
-Kalaycı, T., Türköz Altuğ, D., Kaya Kınaytürk, N., & Tunalı, B. (2025). Characterization and potential usage of selected eggshell species. Scientific Reports, 15(1), Article 6241. https://doi.org/10.1038/s41598-025-87786-y
-
-Kalbarczyk, M., Szcześ, A., Kantor, I., May, Z., & Sternik, D. (2022). Synthesis and characterization of calcium phosphate materials derived from eggshells from different poultry with and without the eggshell membrane. Materials, 15(3), Article 934. https://doi.org/10.3390/ma15030934
-
-Karlsons, A., Osvalde, A., Čekstere, G., & Āboliņa, L. (2023). Effects of Ca sprays on fruit Ca content and yield of tomato variety susceptible to blossom-end rot. Plants, 12(8), Article 1640. https://doi.org/10.3390/plants12081640
-
-Kemp, S. (2025). Digital 2026: The Philippines. DataReportal. https://datareportal.com/reports/digital-2026-philippines
-
-Kulshreshtha, G., Benavides-Reyes, C., Rodriguez-Navarro, A. B., Diep, T., & Hincke, M. T. (2021). Impact of different layer housing systems on eggshell cuticle quality and Salmonella adherence in table eggs. Foods, 10(11), Article 2559. https://doi.org/10.3390/foods10112559
-
-Laborte, A. C., & Hitalia, M. C. (2025). Effects of various calcium sources and application methods on the growth, yield, and fruit quality of tomato (Solanum lycopersicum L.). International Journal of Biosciences, 27(6), 251–272. https://doi.org/10.12692/ijb/27.6.251-272
-
-Lau, Y. H. (n.d.). Simple Fertilizer Calculator [Mobile application]. Google Play Store. https://play.google.com/store/apps/details?id=com.bealc.fertilizercalculator
-
-Li, X., Chen, S., Yao, Y., Wu, N., Xu, M., Zhao, Y., & Tu, Y. (2022). The quality characteristics formation and control of salted eggs: A review. Foods, 11(19), Article 2949. https://doi.org/10.3390/foods11192949
-
-Liu, K., He, C., Zhao, X., Di, R., Li, X., & Sun, M. (2024). Study of load cell calibration based on adaptive Kalman filter algorithm. Journal of Physics: Conference Series, 2849(1), Article 012132. https://doi.org/10.1088/1742-6596/2849/1/012132
-
-Liu, Q. A., & McAuley, K. B. (2024). Simultaneous state-estimator tuning and parameter estimation for systems with nonstationary disturbances, multi-rate data, and measurement delays. The Canadian Journal of Chemical Engineering. https://doi.org/10.1002/cjce.25386
-
-Mahato, P. L., Weatherby, T., Ewell, K., Jha, R., & Mishra, B. (2024). Scanning electron microscope-based evaluation of eggshell quality. Poultry Science, 103(3), Article 103428. https://doi.org/10.1016/j.psj.2024.103428
-
-Mahsup, M., Febriani, P. A., Syaharuddin, S., Mandailina, V., Abdillah, A., & Ibrahim, I. (2024). Accuracy rate of least square support vector machine method and its various modifications: A forecasting evaluation on multi-type data. Ingénierie des Systèmes d’Information, 29(3). https://doi.org/10.18280/isi.290337
-
-Mansoor, S., Iqbal, S., Popescu, S. M., Kim, S. L., Chung, Y. S., & Baek, J.-H. (2025). Integration of smart sensors and IoT in precision agriculture: Trends, challenges and future prospectives. Frontiers in Plant Science, 16, Article 1587869. https://doi.org/10.3389/fpls.2025.1587869
-
-Mastul, A.-R. H., Awae, A., Bara, Z. J., & Yaro, Y. (2023). The use of IoT on smart agriculture in the Philippines: A narrative review. Bincang Sains dan Teknologi. https://journal.iistr.org/index.php/BST/article/view/416
-
-Memar, K. F., & Manteghian, M. (2024). Synthesis of calcium acetate nanoparticles in the reaction of acetic acid with calcite. Chemical Process Design, 3(2). https://cpd.usb.ac.ir/article_8752.html
-
-Menglieva, S., Khozhiev, S., Usmanova, Z., & Tukhtaev, K. (2024). The technology of green synthesis of calcium acetate from quail egg shells. BIO Web of Conferences, 82, Article 04001. https://doi.org/10.1051/bioconf/20248204001
-
-Miller, T., Mikiciuk, G., Durlik, I., Mikiciuk, M., Łobodzińska, A., & Śnieg, M. (2025). The IoT and AI in agriculture: The time is now — A systematic review of smart sensing technologies. Sensors, 25(12), Article 3583. https://doi.org/10.3390/s25123583
-
-Mopera, L. E., Saludo, P. M., Flores, F. P., Oliveros, B. R. R., & Tan, W. T. (2021). Physicochemical, nutritional and sensory qualities of salted Philippine mallard duck (Anas platyrhynchos L.) eggs. Food Research, 5(4), 279–287. https://doi.org/10.26656/fr.2017.5(4).025
-
-Muche, G., Tagele, A., Abera, B. B., & Mulugeta, A. (2025). Influence of foliar-applied calcium concentrations on growth, yield, and quality of tomato (Solanum lycopersicum L.) varieties in Fogera District, Northwest Ethiopia. International Journal of Agronomy, 2025, Article 6407796. https://doi.org/10.1155/ioa/6407796
-
-Nowaczewski, S., Grzegrzółka, B., Gruszczyńska, J., Szablewski, T., Stuper-Szablewska, K., Cegielska-Radziejewska, R., Tomczyk, Ł., Biadała, A., Lewko, L., Szulc, K., Kaczmarek, S., Racewicz, P., Jarosz, Ł., & Hejdysz, M. (2025). Physical and biochemical characteristics of Japanese quail (Coturnix japonica) eggs based on shell color. Animal Science Papers and Reports, 43(2), 203–214. https://doi.org/10.2478/aspr-2025-0014
-
-Nur’Aden, S., ’Adziimaa, A. F., & Aisyah, P. Y. (2025). Smart processing of organic waste into liquid fertilizer: Automation, sensor validation and system performance assessment. In 2025 8th International Conference on Vocational Education and Electrical Engineering (ICVEE) (pp. 120–126). IEEE. https://doi.org/10.1109/ICVEE66651.2025.11281403
-
-Palileng, R. E., Ridon, M. V. K. A., & Domingo-Palaoag, T. (2024). Design and architecture of BenguetFresh: An IoT-enabled data-driven system for sustainable agriculture. Journal of Electrical Systems, 20(1), Article 2095. https://doi.org/10.52783/jes.2095
-
-Pawłowski, E., Szlachta, A., & Otomański, P. (2023). The influence of noise level on the value of uncertainty in a measurement system containing an analog-to-digital converter. Energies, 16(3), Article 1060. https://doi.org/10.3390/en16031060
-
-Prokudina, N. A., & Gabisov, A. S. (2024). Peculiarities of calcite interaction with carboxylic acids. Fine Chemical Engineering, 5(1). https://doi.org/10.37256/fce.5120244171
-
-Putri, N. K., Winarno, B., Setiawan, F. P. D., Hidayatullah, F. S., Dananjaya, M. K., Azqiyah, N., Rafii’, N. ‘A., Syahidah, S. N., Kinasih, S. A., Sari, Z. A., & Hapsari, Z. A. (2025). Optimizing the utilization of egg shell waste for the production of liquid organic fertilizer in Trangsan Village, Gatak, Sukoharjo: Improving welfare and environmental sustainability. Media Ilmiah Teknik Lingkungan, 10(1), 46–51. https://doi.org/10.33084/mitl.v10i1.9941
-
-Rahman, S., Han, J.-C., Ahmad, M., Ashraf, M. N., Khaliq, M. A., Yousaf, M., Wang, Y., Yousaf, S., Danish, M. S. S., Munir, M. A. M., & Kamran, M. (2024). Aluminum phytotoxicity in acidic environments: A comprehensive review of plant tolerance and adaptation strategies. Ecotoxicology and Environmental Safety, 269, Article 115791. https://doi.org/10.1016/j.ecoenv.2023.115791
-
-Rahouma, K. (2025). Estimating the weight percentage of acetic acid in samples of commercial vinegar from local markets in Tripoli. Alqalam Journal of Medical and Applied Sciences, 8(2), 576–580. https://doi.org/10.54361/ajmas.258207
-
-Randahl, D. (2024). This is not normal! (Re-)evaluating the lower n guidelines for regression analysis [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2409.06413
-
-Republic Act No. 9003. (2001). Ecological Solid Waste Management Act of 2000. Congress of the Philippines.
-
-Sainz-Hernández, J. C., Renganathan, P., & Rueda Puente, E. O. (2026). Eggshell waste valorization for sustainable agriculture: Applications, nanotechnology advances, and circular bioeconomy perspectives. Clean Technologies, 8(3), Article 69. https://doi.org/10.3390/cleantechnol8030069
-
-Santiago, Y. C., Forbes, E., Sial, I. M., Santonil, H. S. P., Canela, D. N. B., & Maaño, R. C. (2025). IoT-based monitoring and automatic fertilizer for Olmetie lettuce growth in greenhouse environments. IOP Conference Series: Earth and Environmental Science, 1572(1), Article 012020. https://doi.org/10.1088/1755-1315/1572/1/012020
-
-Saraliev, P., Kolev, N., Vlahova-Vangelova, D., Dragoev, S., & Balev, D. (2025). Egg by-products: Composition, bioactive potential, and utilization in the circular economy. Biomass, 5(4), Article 80. https://doi.org/10.3390/biomass5040080
-
-Schiemer, R., Weggen, J. T., Schmitt, K. M., & Hubbuch, J. (2023). An adaptive soft-sensor for advanced real-time monitoring of an antibody-drug conjugation reaction. Biotechnology and Bioengineering, 120(7), 1914–1928. https://doi.org/10.1002/bit.28428
-
-Shyichuk, A., Ziółkowska, D., Lamkiewicz, J., & Kowalska, M. (2025). Calcium determination by complexometric titration with calcein indicator using webcam for endpoint detection. Water, 17(12), Article 1757. https://doi.org/10.3390/w17121757
-
-Silva, J. K. de O., Bittencourt, C., Simões, A. Z., & Alves, A. P. R. (2026). Determination of the processing route for obtaining calcium acetate from eggshell waste. Sustainability, 18(3), Article 1448. https://doi.org/10.3390/su18031448
-
-Silveira, P. S. P., Vieira, J. E., & Siqueira, J. de O. (2024). Is the Bland-Altman plot method useful without inferences for accuracy, precision, and agreement? Revista de Saúde Pública, 58, Article 19. https://doi.org/10.11606/s1518-8787.2024058005430
-
-Song, W., Wang, X., Wang, T., Li, Z., Zhang, Z., & Yang, L. (2023). Design of factory environmental monitoring system based on ESP32. In Proceedings of the 2023 International Conference on Future Technology for Intelligence Control (ICFTIC). IEEE. https://doi.org/10.1109/icftic59930.2023.10456317
-
-Strelec, I., Tomičić, K., Zajec, M., Ostojčić, M., & Budžaki, S. (2023). Eggshell-waste-derived calcium acetate, calcium hydrogen phosphate and corresponding eggshell membranes. Applied Sciences, 13(13), Article 7372. https://doi.org/10.3390/app13137372
-
-Tolentino, L. K. S., De Pedro, C. P., Icamina, J. D., Navarro, J. B. E., Salvacion, L. J. D., Sobrevilla, G. C. D., Villanueva, A. A., Amado, T. M., Padilla, M. V. C., Madrigal, G. A. M., & Enriquez, L. A. C. (2021). Development of an IoT-based intensive aquaculture monitoring system with automatic water correction. International Journal of Computing and Digital Systems, 10(1). https://doi.org/10.12785/ijcds/1001120
-
-Tomažič, S. (2023). Intelligent soft sensors [Editorial]. Sensors, 23(15), Article 6895. https://doi.org/10.3390/s23156895
-
-Tran, K. T.-M., Pham, A. X., Nguyen, N. P., & Phuc, D. T. (2024). Analysis and performance comparison of IoT message transfer protocols applying in real photovoltaic system. Discover Electronics. https://doi.org/10.1007/s44227-024-00021-4
-
-Varma, M. K. N., Muppalla, K., Kim, J., Muli, V. K. R., & Pathakunta, L. R. (2025). Vibration suppression of load cell signal using digital filters. In 2025 International Symposium on Advanced Electrical and Communication Technologies (ISAECT). IEEE. https://doi.org/10.1109/isaect68904.2025.11318687
-
-Vasquez, F. Y. C., Fuentes, A. G. P., & Casinillo, L. F. (2024). Evaluating eco-friendly soil neutralizers: The use of pulverized eggshells and clam shells in enhancing rice field soil acidity. EDUCATUM Journal of Science, Mathematics and Technology, 11(1), 101–109. https://doi.org/10.37134/ejsmt.vol11.1.10.2024
-
-Wang, C., Qiao, J., Huang, X., Song, S., Hou, H., Jiang, T., Rui, L., Wang, J., & Sun, J. (2023). Apache IoTDB: A time series database for IoT applications. Proceedings of the ACM on Management of Data, 1(2). https://doi.org/10.1145/3589775
-
-Wang, H., Ge, Y., Zhang, L., Wei, Y., Li, Q., Zhang, X., & Pan, Y. (2023). The pigments in eggshell with different colour and the pigment regulatory gene expression in corresponding chicken’s shell gland. Animal, 17(5), 100776. https://doi.org/10.1016/j.animal.2023.100776
-
-Wang, L., Liu, H., Yu, S., Lu, M., Zhang, Y., Wang, S., & Hou, S. (2025). Transcriptome-based analysis reveals relationship between duck eggshell color and eggshell strength. BMC Genomics, 26(1), Article 410. https://doi.org/10.1186/s12864-025-11452-w
-
-Wang, X., Zhang, J., Vidyarthi, S. K., Xu, M., Liu, Z., Zhang, C., & Xiao, H. (2024). A comprehensive review on salted eggs: Quality formation mechanisms, innovative pickling technologies and value-added applications. Sustainable Food Technology, 2(5), 1409–1427. https://doi.org/10.1039/d4fb00129j
-
-Wegner, M., Kokoszyński, D., & Piwczyński, D. (2026). Quality parameters of table eggs depending on genotype and age in selected laying hens. Animal Science Papers and Reports. https://doi.org/10.2478/aspr-2026-0008
-
-Wilson, R. J. (2023). The application of capability indices in the validation of ELISA methodology. Bioanalysis, 15(18). https://doi.org/10.4155/bio-2023-0065
-
-Wongnen, C., Panpipat, W., Saelee, N., Rawdkuen, S., Grossmann, L., & Chaijan, M. (2023). A novel approach for the production of mildly salted duck egg using ozonized brine salting. Foods, 12(11), Article 2261. https://doi.org/10.3390/foods12112261
-
-Wu, C., Xia, N., & Wang, W. (2025). Exogenous calcium on calcium accumulation, uptake and utilization in tomato. Horticulturae, 11(8), Article 986. https://doi.org/10.3390/horticulturae11080986
-
-Yang, J., Yamamoto, S., Morioka, K., Hemmi, A., Kayanne, H., & Nakajima, H. (2025). Proof-of-concept study of a CD-type microfluidic titration system with an ISFET sensor for microlitre-scale analysis. Microchimica Acta. https://doi.org/10.1007/s00604-025-07574-3
-
-Zhang, Y., Deng, Y., Jin, Y., Wang, S., Huang, X., Li, K., Xia, W., Ruan, D., Wang, S., Chen, W., & Zheng, C. (2022). Age-related changes in eggshell physical properties, ultrastructure, calcium metabolism-related serum indices, and gene expression in eggshell gland during eggshell formation in commercial laying ducks. Poultry Science, 101(2), Article 101573. https://doi.org/10.1016/j.psj.2021.101573
-
-Zhang, Y., Wen, Z., Wei, T., Wu, N., Yao, Y., Zhao, Y., & Tu, Y. (2026). Eggshell membrane: Composition, extraction, functional properties, and high-value applications in functional foods and nutraceuticals. Comprehensive Reviews in Food Science and Food Safety. https://doi.org/10.1111/1541-4337.70485
-
-Zhang, Z., Zhang, H., Song, S., Huang, X., Wang, C., & Wang, J. (2023). Backward-sort for time series in Apache IoTDB. In Proceedings of the 39th IEEE International Conference on Data Engineering (ICDE 2023) (pp. 3196–3208). IEEE. https://doi.org/10.1109/icde55515.2023.00245
-
-
-**OTHER SUPPORTING & FOUNDATIONAL STUDIES (PRE-2021)**
-
-Ajayan, N., Shahanamol, K. P., Arun, A. U., & Soman, S. (2020). Quantitative variation in calcium carbonate content in shell of different chicken and duck varieties. Advances in Zoology and Botany, 8(1), 1–5. https://doi.org/10.13189/azb.2020.080101
-
-Bland, J. M., & Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. The Lancet, 327(8476), 307–310. https://doi.org/10.1016/S0140-6736(86)90837-8
-
-Chang, K. C. S., McGinn, J. M., Weinert, E., Jr., Miller, S. A., Ikeda, D. M., & DuPonte, M. W. (2013). Natural farming: Water-soluble calcium (Sustainable Agriculture SA-10). College of Tropical Agriculture and Human Resources, University of Hawai‘i at Mānoa.
-
-Kaewmanee, T., Benjakul, S., & Visessanguan, W. (2009). Effect of salting processes on chemical composition, textural properties and microstructure of duck egg. Journal of the Science of Food and Agriculture, 89(4), 625–633. https://doi.org/10.1002/jsfa.3492
-
-Linnet, K. (1999). Necessary sample size for method comparison studies based on regression analysis. Clinical Chemistry, 45(6), 882–894. https://doi.org/10.1093/clinchem/45.6.882
-
-Wellman-Labadie, O., Lemaire, S., Mann, K., Picman, J., & Hincke, M. T. (2010). Antimicrobial activity of lipophilic avian eggshell surface extracts. Journal of Agricultural and Food Chemistry, 58(18), 10156–10161. https://doi.org/10.1021/jf101954g
-
-Wellman-Labadie, O., Picman, J., & Hincke, M. T. (2008). Antimicrobial activity of the Anseriform outer eggshell and cuticle. Comparative Biochemistry and Physiology Part B: Biochemistry and Molecular Biology, 149(4), 640–649. https://doi.org/10.1016/j.cbpb.2008.01.001
+Wellman-Labadie, O., Picman, J., & Hincke, M. T. (2008). Antimicrobial activity of the Anseriform outer eggshell and cuticle. *Comparative Biochemistry and Physiology Part B: Biochemistry and Molecular Biology*, *149*(4), 640–649. https://doi.org/10.1016/j.cbpb.2008.01.001
 
 
