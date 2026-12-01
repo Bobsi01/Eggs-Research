@@ -2,7 +2,7 @@
 
 **Course & Institution:** BS in Computer Science, University of Caloocan City
 
-**Document Status & Governance Scope:** *Proposed baseline field-interview request and discussion guide prepared for Thesis Writing 1 (aligned with Barangay 173, Bagumbong, Zone 15, District 1, Caloocan City stakeholder coordination documented in `02_Chapter_1-3_Final.md` Section 3.1.4). This appointment guide is an exploratory data-collection instrument only; it does not constitute a signed Memorandum of Agreement (MOA), operational Service-Level Agreement (SLA), or post-thesis asset-transfer commitment.*
+**Document Status & Governance Scope:** *Proposed baseline field-interview request and discussion guide prepared for Thesis Writing 1 (aligned with Barangay 173, Bagumbong, Zone 15, District 1, Caloocan City stakeholder coordination documented in Thesis Chapters 1–3, Section 3.1.4). This appointment guide is an exploratory data-collection instrument only; it does not constitute a signed Memorandum of Agreement (MOA), operational Service-Level Agreement (SLA), or post-thesis asset-transfer commitment.*
 
 **Target Participants**
 
@@ -17,13 +17,13 @@ The interview aims to gather baseline field data to align the IoT-based smart re
 **Proposed Discussion Guide**
 
 - **Waste Management & Segregation:**
-    - Current collection routines, rinse-at-source feasibility, `<= 3-day` covered hold constraints, and volume estimates for organic and kitchen waste (specifically food stalls, bakeries, and household chicken eggshell waste, excluding salted/*balut* duck shells).
+    - Current collection routines, rinse-at-source feasibility, <= 3-day covered hold constraints, and volume estimates for organic and kitchen waste (specifically food stalls, bakeries, and household chicken eggshell waste, excluding salted/*balut* duck shells).
 - **Agricultural & Urban Greening Initiatives:**
     - Current barangay urban gardens, communal farming, or plant propagation programs.
     - Types of fertilizers currently utilized (commercial vs. organic) and interest in utilizing locally processed, concentration-verified liquid calcium acetate supplements.
 - **Operational Feasibility, Siting & Post-Proposal Governance:**
-    - Potential indoor sheltered siting with continuous `220 V AC` mains power, ventilation, rinse water/drainage, and solar/air drying rack space.
-    - Operator staffing (`~1.5 h/batch` active + collection routine), printed bottle-label accessibility for gardeners without compatible smartphones, and prerequisite governance expectations (future MOA, asset custody, and annual MOOE support prior to any post-proposal deployment).
+    - Potential indoor sheltered siting with continuous 220 V AC mains power, ventilation, rinse water/drainage, and solar/air drying rack space.
+    - Operator staffing (~1.5 h/batch active + collection routine), printed bottle-label accessibility for gardeners without compatible smartphones, and prerequisite governance expectations (future MOA, asset custody, and annual MOOE support prior to any post-proposal deployment).
 
 **Preferred Interview Details**
 

@@ -97,6 +97,32 @@ All eight core manuscripts were independently hashed and inspected after `/agent
 | Technical Feasibility | [04e_TF_Panel_Edition.md](04e_TF_Panel_Edition.md) | `80,289` | `338` | `0` | `09bbf2d18074fbe2a8b38cbbaae91eab55a349f87dccee3e2847eb9bbf26b979` |
 | Literature Studies | [05a_Literature_Studies.md](05a_Literature_Studies.md) | `61,307` | `238` | `0` | `6c994ed627b5854603a63e4e858ec4b4ae0b55d29b6f0f5da8168a0b09e177fb` |
 
+### 3.6 Post-Cleanup & Theoretical Defense Panel Disk Manifest Addendum (2026-12-01 22:50+08:00)
+
+Following the `2026-12-01 13:10–16:00` plain-prose rewrite pass, Category 1 editorial/formatting regressions and ancillary `CRLF` / `\u200e` hygiene defects were remediated locally and independently verified via 10 QA checks (**Verdict: `PASS`, `0` defects** across `01`–`08a`: `0` broken table rows, `0` duplicate/garbled tokens, `0` dangling `:line` fragments, `0` raw code/route/macro/gate leaks and inline prose backticks in `02`–`07`, `0` stray `$...$` tokens in `02`–`07`, `0` emojis across `01`–`08a`, `0` `CRLF` across `02a` and `02`–`08a`, `0` `\u200e` in `08_TO-DOS.md`, byte-identical `02`/`03`, and intact Two-Ledger invariants; `07_User_Stories.md` retains 3 pre-existing empty `()` placeholders at `L29`, `L87`, `L100` untouched under zero-wording-change `CRLF` hygiene scope). `01_Project_Proposal.md` remains frozen/untouched (`6,892` B, `70` lines, `70` CRLF, SHA-256 `7bf52361f412`).
+
+**Post-Cleanup College-Level Theoretical Defense Panel (`panel-*` Round 1 & `panel2-*` Round 2):** A 7-member college-level theoretical defense panel (`panel-cba`, `panel-ff`, `panel-mf`, `panel-of`, `panel-tf`, `panel-ch13-chair`, `panel-ch13-tech`) audited the cleaned local manuscripts and flagged **`0` Blockers**, **`2` Majors** (`04b:196` duck shell wash-labor vs. mass-adjusted NPV separation; `04d:97,100,105` Step 2 crusher actuation under monitoring-only lockout vs. mains LOTO), and Minors. All `2` Majors and all Minors were remediated (`fix-cba-ff`, `fix-mf-of-tf`, `fix-ch13`) and re-verified clean in Round 2 (`panel2-*`): all 7 seats returned **`Ready for Defense`** with scores **`9.5/10` to `10/10`** (`panel2-cba` `10/10`, `panel2-ff` `9.8/10`, `panel2-mf` `9.8/10`, `panel2-of` `9.5/10`, `panel2-tf` `9.8/10`, `panel2-ch13-chair` `9.6/10`, `panel2-ch13-tech` `9.7/10`) and **`0` Blockers, `0` Majors, `0` Minors**.
+
+| Manuscript | Link | Bytes | LF Lines | CRLF | SHA-256 (12) |
+|---|---|---:|---:|---:|---|
+| Chapters 1–3 (Master) | [02_Chapter_1-3_Final.md](02_Chapter_1-3_Final.md) | `251,244` | `1,402` | `0` | `f5b7e5c0511f` |
+| Chapters 1–3 (Mirror) | [03_REVISED_TEMPLATE.md](03_REVISED_TEMPLATE.md) | `251,244` | `1,402` | `0` | `f5b7e5c0511f` |
+| Cost-Benefit Analysis | [04a_Cost-Benefit_Analysis.md](04a_Cost-Benefit_Analysis.md) | `81,149` | `731` | `0` | `235e1e9e39b3` |
+| Financial Feasibility | [04b_FF_Panel_Edition.md](04b_FF_Panel_Edition.md) | `60,397` | `569` | `0` | `ff411ff2eefe` |
+| Market Feasibility | [04c_MF_Panel_Edition.md](04c_MF_Panel_Edition.md) | `56,419` | `414` | `0` | `d0051a8f3882` |
+| Operational Feasibility | [04d_OF_Panel_Edition.md](04d_OF_Panel_Edition.md) | `58,320` | `314` | `0` | `0ce0539e4791` |
+| Technical Feasibility | [04e_TF_Panel_Edition.md](04e_TF_Panel_Edition.md) | `52,148` | `332` | `0` | `891ecb6d7001` |
+| Literature Studies | [05a_Literature_Studies.md](05a_Literature_Studies.md) | `58,470` | `238` | `0` | `d824570511f3` |
+| Cover Page (LF Hygiene) | [02a_Cover_Page.md](02a_Cover_Page.md) | `586` | `41` | `0` | `f8765aafd68a` |
+| Feasibility Index Placeholder (LF Hygiene) | [04_Feasibility_Studies.md](04_Feasibility_Studies.md) | `1` | `1` | `0` | `01ba4719c80b` |
+| User Stories (LF & Unit Hygiene) | [07_User_Stories.md](07_User_Stories.md) | `18,417` | `243` | `0` | `f5f1e9d21f6c` |
+| Team To-Dos (LF & `\u200e` Hygiene) | [08_TO-DOS.md](08_TO-DOS.md) | `2,233` | `111` | `0` | `16359fa645da` |
+| SDP Reporting (LF Hygiene) | [08a_SDP_Reporting.md](08a_SDP_Reporting.md) | `4,969` | `63` | `0` | `7d0833a31e6c` |
+
+*Other `05`–`06` Disk Files Verified Pure `LF` (`0` CRLF):* [05_Schematic.md](05_Schematic.md) (`18,613` B, `148` L, `1e5d0f07e9a8`), [05b_IoT_Hardware_Specification.md](05b_IoT_Hardware_Specification.md) (`35,619` B, `194` L, `b39091ef2e0a`), [05c_Multi_Species_Feasibility_and_Algorithm_Cross_Examination.md](05c_Multi_Species_Feasibility_and_Algorithm_Cross_Examination.md) (`28,191` B, `115` L, `dee824087aaf`), and [06_Baranggay_Appointment.md](06_Baranggay_Appointment.md) (`2,991` B, `38` L, `6d8b65d26f4a`).
+
+*Google Docs Re-Sync Status (Option A):* External Google Docs re-sync (`16Lmo8JU0i0qDz3aUy7X4FQi_aNv-5DUhU6yV3MIJKEw`) is **deferred under Option A** pending user review of the cleaned local manuscripts and `gdocs` plugin OAuth connection; the `08:58` QA-verified baseline remains live on Google Docs until re-sync is authorized.
+
 ---
 
 ## 4. Explicit Register of Ongoing-Build and Phase-2 Empirical Gates (Set Aside Until Hardware and Tests Complete)

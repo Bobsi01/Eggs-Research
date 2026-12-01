@@ -26,7 +26,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 | --- | --- | --- |
 | **Access Mode** | Officer / Mobile HMI Mode | Gardener Mode (public / resident access). |
 | **Operational Context** | Operates the physical Eggsfert tabletop reactor at the barangay hall, community nursery, or agricultural station. | Backyard growers, container gardeners, and community plot caretakers in the barangay. |
-| **Core Responsibilities** | Loads raw eggshells and acetic acid, zeroes the load cell, monitors real-time telemetry curves (mass-loss , pH, temperature), tracks the kinetic time-to-completion, supervises automated draining at equilibrium, and logs EDTA laboratory titration values. | Receives mobile push notifications when fertilizer batches are harvested, scans bottle QR codes to view verified calcium concentration (), and uses the dilution calculator to mix exact, safe dosages for target crops. |
+| **Core Responsibilities** | Loads raw eggshells and acetic acid, zeroes the load cell, monitors real-time telemetry curves (mass-loss, pH, temperature), tracks the kinetic time-to-completion, supervises automated draining at equilibrium, and logs EDTA laboratory titration values. | Receives mobile push notifications when fertilizer batches are harvested, scans bottle QR codes to view verified calcium concentration (g/L), and uses the dilution calculator to mix exact, safe dosages for target crops. |
 
 
 
@@ -38,7 +38,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 | --- | --- |
 | **1** | Tabletop reactor (ESP32, load cell, pH probe, temperature sensor) producing a timestamped telemetry stream. |
 | **2** | Soft-sensor model converting cumulative  loss to fractional conversion and live . |
-| **3** | Kalman-filter rate estimation, kinetic completion forecast, and 7-state monitoring endpoint review (drain gated behind `HD01-HD06`/`EV01-EV10` sign-off). |
+| **3** | Kalman-filter rate estimation, kinetic completion forecast, and 7-state monitoring endpoint review (automatic drain gated behind hardware and empirical safety sign-off). |
 | **4** | Thirty paired batches validated against EDTA complexometric titration (triplicate) to quantify accuracy. |
 | **5** | Manual vs. Eggsfert comparison of cycle time, calcium yield, and batch-to-batch variance. |
 | **6** | FastAPI/REST backend and cross-platform mobile application (officer HMI mode and gardener mode) with concentration label and dilution ratio. |
@@ -73,7 +73,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **So that** gravimetric carbon dioxide tracking begins from an accurate, calibrated baseline.
 - **Acceptance Criteria (Gherkin):**
     - **AC-OFC-01.0:** Given the mobile app is opened, when accessing the Reactor HMI section, then the app prompts for an authorized Operator PIN/credentials, ensuring Community Gardeners cannot access reactor controls or trigger solenoid valves.
-    - **AC-OFC-01.1:** Given the reactor is powered on and connected via WiFi/Bluetooth, when the officer opens "New Batch" in the mobile app, selects the validated feedstock profile (chicken baseline; supplementary clean quail or clean unsalted duck profiles remain locked behind `EV09` calibration approval, with an explicit intake checklist rejecting salted *itlog na maalat*, pidan, and *balut* shells), inputs eggshell mass (g) and acid volume (mL), and taps "Tare & Start", then the load cell records the baseline and a unique `batch_id` and `baseline_id` are created in `MONITORING` state.
+    - **AC-OFC-01.1:** Given the reactor is powered on and connected via WiFi/Bluetooth, when the officer opens "New Batch" in the mobile app, selects the validated feedstock profile (chicken baseline; supplementary clean quail or clean unsalted duck profiles remain locked behind multi-species empirical validation, with an explicit intake checklist rejecting salted *itlog na maalat*, pidan, and *balut* shells), inputs eggshell mass (g) and acid volume (mL), and taps "Tare & Start", then the load cell records the baseline and a unique batch identifier and baseline record are created in active monitoring state.
     - **AC-OFC-01.2:** Given the load cell reading is unstable or drifting before start, then the mobile screen displays a calibration warning before allowing the operator to proceed.
 
 
@@ -84,7 +84,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 - **Linked Objective / Scope:** Specific Objective 1 & Scope 2, 7
 - **User Story:**
     - **As a** Reactor Operator,
-    - **I want to** view live graphs of cumulative mass loss (), pH, and temperature directly on my smartphone,
+    - **I want to** view live graphs of cumulative mass loss (g), pH, and temperature directly on my smartphone,
     - **So that** I can monitor reaction safety and progress without needing a dedicated desktop computer.
 - **Acceptance Criteria (Gherkin):**
     - **AC-OFC-02.1:** Given an active reaction, when the mobile HMI screen is open, then charts for mass loss (g), pH, and temperature (°C) update at least once every 5 seconds over WebSocket/REST without page lag.
@@ -97,7 +97,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 - **Linked Objective / Scope:** Specific Objective 2 & Scope 3
 - **User Story:**
     - **As an** Operator,
-    - **I want to** view live estimates of calcium concentration in grams per liter () and fractional conversion (α),
+    - **I want to** view live estimates of calcium concentration in grams per liter (g/L) and fractional conversion (α),
     - **So that** I can track current fertilizer strength while the reaction is underway.
 - **Acceptance Criteria (Gherkin):**
     - **AC-OFC-03.1:** Given timestamped mass-loss data, when processed through the stoichiometric soft-sensor equation, then the mobile HMI displays the instantaneous calcium concentration in  with model confidence bounds.
@@ -123,11 +123,11 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 - **Linked Objective / Scope:** Specific Objective 3 & Scope 4
 - **User Story:**
     - **As an** Operator,
-    - **I want** the app and On-Device HMI to alert me when the monitoring state machine enters `CANDIDATE_REVIEW` (with hardware-gated drain control disabled by default until safety sign-off),
+    - **I want** the app and On-Device HMI to alert me when the monitoring state machine enters the candidate review state (with hardware-gated drain control disabled by default until safety sign-off),
     - **So that** batches are reviewed and harvested safely without premature acidic dispensing.
 - **Acceptance Criteria (Gherkin):**
-    - **AC-OFC-05.1:** Given the onboard 7-state monitoring FSM (`BOOT_SAFE`, `IDLE_SAFE`, `MONITORING`, `CANDIDATE_REVIEW`, `HOLD_REVIEW`, `FAULT_LATCHED`, `COMPLETE_RECORDED`) satisfies configured rate-stability and pH-window criteria, then the system enters `CANDIDATE_REVIEW`, notifies the operator, keeps automatic actuation disabled (`EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0`) until `HD01-HD06`/`EV01-EV10` sign-off, and records `COMPLETE_RECORDED` only after explicit operator/laboratory disposition.
-    - **AC-OFC-05.2:** Given an emergency or abnormal sensor reading (e.g., thermal warning or sensor fault), then the FSM latches `HOLD_REVIEW` or `FAULT_LATCHED`, disables dependent estimates, and requires physical hardware E-stop/inspection and explicit acknowledgement before returning to `IDLE_SAFE`.
+    - **AC-OFC-05.1:** Given the onboard 7-state monitoring state machine (safe startup, safe idle, active monitoring, candidate review, safety hold review, latched fault, and recorded completion) satisfies configured rate-stability and pH-window criteria, then the system enters the candidate review state, notifies the operator, keeps automatic actuation disabled in monitoring-only mode until hardware and empirical safety sign-off, and records completion only after explicit operator/laboratory disposition.
+    - **AC-OFC-05.2:** Given an emergency or abnormal sensor reading (e.g., thermal warning or sensor fault), then the state machine latches a safety hold review or fault state, disables dependent estimates, and requires physical hardware E-stop/inspection and explicit acknowledgement before returning to safe idle.
 
 ### **US-OFC-06: EDTA Titration Data Entry & CSV Dataset Export**
 
@@ -217,7 +217,7 @@ Each Specific Objective in the Eggsfert project proposal is mapped to the scope 
 | --- | --- | --- | --- | --- |
 | **Objective 1:** Gravimetric tracking of , pH, and temp telemetry via ESP32. | Scope 1, 2 | ESP32 Firmware + Sensors + Mobile HMI Screen | US-OFC-01, US-OFC-02 | End-to-end telemetry streaming; update interval ; zero-tare check. |
 | **Objective 2:** Soft-sensor model for fractional conversion & . | Scope 3 | Python Kinetic Engine + Mobile HMI View | US-OFC-03 | Real-time calculation accuracy vs. gravimetric mass-loss steps. |
-| **Objective 3:** Kalman filter rate estimation, completion forecast, and supervised endpoint gating. | Scope 3, 4 | Kalman Module + Kinetic Model + 7-State Monitoring FSM | US-OFC-04, US-OFC-05 | Completion forecast verification; `CANDIDATE_REVIEW` gating with `EGGSFERT_ALLOW_PHYSICAL_ACTUATION = 0` in monitoring mode. |
+| **Objective 3:** Kalman filter rate estimation, completion forecast, and supervised endpoint gating. | Scope 3, 4 | Kalman Module + Kinetic Model + 7-State Monitoring FSM | US-OFC-04, US-OFC-05 | Completion forecast verification; candidate review gating with automatic physical actuation disabled in monitoring-only mode. |
 | **Objectives 4 & 5:** 30-batch EDTA titration comparison and variance reduction. | Scope 6, 10 | Mobile Titration Input Form + CSV Exporter | US-OFC-06 | Triplicate titration entry; automatic MAPE computation and .CSV export. |
 | **Objective 6:** Cross-platform mobile app with notifications & calculated dilution ratios. | Scope 7, 8 | Mobile Push Service + QR Scanner + Dilution Engine | US-GAR-01, US-GAR-02, US-GAR-03, US-GAR-04, US-GAR-05 | Push alert delivery test; mathematical dilution verification (g/L → mL/L). |
 | **Objective 7:** Pot-trial evidence and public release of the reaction-curve dataset. | Scope 9, 10 | CSV Exporter + Crop Guidance Content | US-OFC-06, US-GAR-04 | Exported dataset ready for public release; application guidance reflects pot-trial findings. |

@@ -49,63 +49,63 @@ Me
 
 
 
-‎Wag ilalagay yung kamay sa pocket
+Wag ilalagay yung kamay sa pocket
 
-‎
 
-‎T - trends
 
-‎I - Issues
+T - trends
 
-‎O - Objectives
+I - Issues
 
-‎C - Contributions
+O - Objectives
 
-‎
+C - Contributions
 
-‎Ppt should still be aligned with the Papers
 
-‎
 
-‎Make sure align lahat ng chapters
+Ppt should still be aligned with the Papers
 
-‎
 
-‎Background of the Study - There should be like storytelling of the problem/issues
 
-‎
+Make sure align lahat ng chapters
 
-‎Scope - ilagay yung characteristic, timeframe, population, overall process
 
-‎
 
-‎Delimitation - researchers mags- set
+Background of the Study - There should be like storytelling of the problem/issues
 
-‎Limitation - along the development (encounter) 
 
-‎
 
-‎Itatanong yung mga meaning ng sections sa docus
+Scope - ilagay yung characteristic, timeframe, population, overall process
 
-‎
 
-‎Requirement analysis - check the resources
 
-‎
+Delimitation - researchers mags- set
 
-‎Survey
+Limitation - along the development (encounter) 
 
-‎- Consent
 
-‎- Conceptual Framework (Add yung paradigm) 
 
-‎
+Itatanong yung mga meaning ng sections sa docus
 
-‎
 
-‎FEASIBILITY STUDY (IMPORTANT)
 
-‎EXPERTSSSSSS NEEDED!!!!! 
+Requirement analysis - check the resources
 
-‎
+
+
+Survey
+
+- Consent
+
+- Conceptual Framework (Add yung paradigm) 
+
+
+
+
+
+FEASIBILITY STUDY (IMPORTANT)
+
+EXPERTSSSSSS NEEDED!!!!! 
+
+
 

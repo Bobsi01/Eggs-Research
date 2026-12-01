@@ -7,7 +7,7 @@
 |Chair / Methodologist|`01`, `02`/`03` Ch 1-3, `04d`|Broken Objective-to-Method traceability, Scope/Limitation self-contradiction, misstated objective counts, missing consent/locale clarity|
 |Technical / Algorithm Examiner|`02`/`03` Ch 1 & 3, `04e`, `05a`-`05c`|Dropped equations/units (`()`), live auto-drain claims contradicting monitoring-only actuation lockout, unbounded claims of species/sensor proof without calibration, wrong EDTA indicator (verify against code without demanding code tokens in prose)|
 |Economic / Feasibility Examiner|`04a`, `04b`, `04c`, `02` Table 3.4.1|Mixed Ledger 1/Ledger 2 costs, unreconciled TCO/AAS/contingency numbers, double-counted conversion math, unexplained BCR/NPV discrepancy|
-|APA / Editorial Examiner|All references, tables, prose|In-text citations missing from References, unseparated pre-2021 primary claims, APA 7th sorting errors, raw code/file-path leaks or backticked non-code numbers/currency in prose, lost `2.00` spacing, numeric alignment drift, raw LaTeX leaks, missing images, broken Markdown tables/typos/emojis|
+|APA / Editorial Examiner|All references, tables, prose|In-text citations missing from References, unseparated pre-2021 primary claims, APA 7th sorting errors, raw code/file-path leaks or backticked non-code numbers/currency in prose, hanging indents, collapsed title/heading hierarchy or wrong alignment/color/table theme, lost `2.00` spacing, numeric alignment drift, raw LaTeX leaks, missing images, broken Markdown tables/typos/emojis|
 
 ## Three-round panel inspection protocol
 
