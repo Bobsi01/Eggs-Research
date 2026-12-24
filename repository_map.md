@@ -21,7 +21,7 @@ Note: the existing folder name uses the spelling `Quill`; biological feedstock d
 
 - `01_Project_Proposal.md`: CS 118 project proposal (objectives, scope, limitations, features).
 - `02a_Cover_Page.md`: title and cover page metadata.
-- `02_Chapter_1-3_Final.md`: full Chapters 1 to 3 thesis manuscript (1,358 lines).
+- `02_Chapter_1-3_Final.md`: full Chapters 1 to 3 thesis manuscript (1,427 lines).
 - `03_REVISED_TEMPLATE.md`: currently byte-identical to `02_Chapter_1-3_Final.md` (verified SHA-256 match); clarify synchronization ownership before editing either file.
 - `04_Feasibility_Studies.md`: currently a 2-byte empty placeholder.
 - `04a_Cost-Benefit_Analysis.md`: two-ledger Cost-Benefit Analysis (Ledger 1 research phase, Ledger 2 deployed unit).
@@ -41,6 +41,8 @@ Note: the existing folder name uses the spelling `Quill`; biological feedstock d
 - `10_Swarm_Panel_Findings_and_Resolutions_Report.md`: complete finding-by-finding report across all 7 audited papers and `/agent-loop` Iterations 1–5 resolutions.
 - `11_Blind_Thesis_Panel_ReEvaluation_Report.md`: blind thesis-panel re-evaluation report (Round 2 scorecards, cross-paper discoveries, and ranked objections).
 - `12_Final_Blind_Panel_Convergence_Report.md`: final Rounds 1–5 blind panel convergence report, post-Round-5 theoretical resolutions (`/agent-loop` Iteration 4 `PASS`), ongoing-build/Phase-2 empirical gate register, and cross-repo verification summary.
+- `13_Remaining_Unresolved_Findings_Report.md`: register of findings left open after the earlier audits.
+- `14_Independent_Research_QA_Report.md`: independent research QA (2026-12-24) with findings, fixes applied, and items still open.
 
 ## Optional multi-repo cross-examination inputs
 

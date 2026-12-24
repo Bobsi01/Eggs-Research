@@ -17,10 +17,10 @@ The analysis serves two purposes:
 **Executive Summary**
 
 - **Affordability and Funding (Ledger 1):** Total research cost is **₱32,831.75**, with **₱30,331.75** net cash after ₱2,500.00 in loaned glassware. A ₱4,500.00 team top-up brings secured funding to **₱32,500.00** (₱29,500.00 team plus ₱3,000.00 barangay counterpart), leaving **₱2,168.25** in cash headroom and **₱1,514.93** in uncommitted contingency (**₱3,683.18** combined buffer).
-- **Production and Unit Economics:** Each 5.0 L batch (4.0 L working volume) converts 134.2 g chicken eggshell and 4.0 L of 4.5% w/v cane vinegar into **51.06 g elemental calcium** (2,000 L nominal / **2,004 L exact** spray at 1:500 dilution). Variable cost is **₱385.89/batch** (**₱244.33** cash), yielding spray at **₱0.1219/L** cash (**₱0.2302/L** annual cash MOOE).
-- **Commercial Cost Advantage:** On a five-year Total Cost of Ownership (TCO) of **₱87,361.33**, Eggsfert delivers soluble calcium at **₱14.26/g Ca**, 55.4% below **NutriHydro NH Bio CalBor Supreme** (**₱32.00/g Ca** low-end retail). Viability requires displacing premium foliar sprays—not bulk calcium nitrate (₱1.26–₱2.32/g Ca)—and clearing Objective-7 value retention (VR) gates (**>= 54.8%** realistic staffing; **>= 58.0%** full stack).
-- **Investment Appraisal (Single Unit, 24 Batches/Year):** At 10% discount rate and 60% target VR (₱23,526.24/yr gross; **₱9,055.57/yr** net), the unit yields **₱19,424.19** economic NPV, **1.28** discounted BCR (**1.35** undiscounted), **54.63%** IRR, and **22.2 mo** discounted payback (**19.3 mo** simple) on **₱14,588.00** CAPEX and **₱14,470.67/yr** OPEX. Barangay 173 fiscal cash NPV is **-₱56,879.56** (**₱11,073.17/yr** cash MOOE).
-- **Scale-Up and Stress Resilience:** An illustrative six-unit shared-backend cluster lowers fixed cost to ₱2,738.88/unit/yr, lifting economic NPV to **₱30,740.61/unit** (**₱184,443.69** total; BCR **1.53**; **14.7 mo** discounted payback). Single-unit economic NPV stays positive across realistic labor (2.0–2.75 h/batch), monsoon dehydration, VAT stripping, upfront UPS purchase, and the full stress stack (**₱3,048.27** NPV, **57.95%** switching VR).
+- **Production and Unit Economics:** Each 5.0 L batch (4.0 L working volume) converts 134.2 g chicken eggshell and 4.0 L of 4.5% w/v cane vinegar into **51.06 g elemental calcium** at essentially complete shell conversion (2,000 L nominal / **2,004 L exact** spray at the untested 1:500 working dilution). Variable cost is **₱385.89/batch** (**₱244.33** cash), yielding spray at **₱0.1219/L** cash (**₱0.2302/L** annual cash MOOE).
+- **Commercial Cost Advantage:** On a five-year Total Cost of Ownership (TCO) of **₱87,361.33**, Eggsfert delivers soluble calcium at **₱14.26/g Ca**, 55.4% below **NutriHydro NH Bio CalBor Supreme** (**₱32.00/g Ca** low-end retail). Viability requires displacing premium foliar sprays—not bulk calcium nitrate (₱1.26–₱2.32/g Ca)—and clearing the value retention (VR) gates of a future full-season trial (**>= 54.8%** realistic staffing; **>= 58.0%** full stack).
+- **Investment Appraisal (Single Unit, 24 Batches/Year, Conditional Maximum-Yield Case):** If essentially all shell reacts and all output replaces purchased product, at 10% discount rate and 60% target VR (₱23,526.24/yr gross; **₱9,055.57/yr** net), the unit yields **₱19,424.19** economic NPV, **1.28** discounted BCR (**1.35** undiscounted), **54.63%** IRR, and **22.2 mo** discounted payback (**19.3 mo** simple) on **₱14,588.00** CAPEX and **₱14,470.67/yr** OPEX. Barangay 173 fiscal cash NPV is **-₱56,879.56** (**₱11,073.17/yr** cash MOOE).
+- **Scale-Up and Stress Resilience:** An illustrative six-unit shared-backend cluster lowers fixed cost to ₱2,738.88/unit/yr, lifting economic NPV to **₱30,740.61/unit** (**₱184,443.69** total; BCR **1.53**; **14.7 mo** discounted payback). With full yield and full use of the output, single-unit economic NPV stays positive across labor (2.0–2.75 h/batch), monsoon dehydration, VAT stripping, upfront UPS purchase, and the full stress stack (**₱3,048.27** NPV, **57.95%** switching VR). It does not stay positive under lower yield or limited demand: NPV is **₱6,041.30** at 85% shell conversion (**-₱10,334.61** with the full stack), **-₱1,979.72** at 76% (**-₱18,355.64** with the full stack), **-₱2,068.48** for a slow first year with the full stack, and **-₱17,111.52** to **-₱40,832.16** if one garden's highest estimated demand limits use.
 
 ---
 
@@ -84,7 +84,7 @@ Tables 2 through 4 itemize A1–A5 at verified August 2026 Metro Manila rates, m
 
 *Note.* Ultrasonic level sensing remains disabled in active v1 firmware, so an optional ultrasonic level sensor is excluded from A1. The upper DualNode price sensitivity (+₱3,500.00 over SingleNode, i.e., A1 = ₱13,246.00) is stress-tested in Section 5.4.
 
-Table 3 itemizes the A2 calibration, A3 analytical validation, and A4 tomato pot-trial schedules.
+Table 3 itemizes the A2 calibration, A3 analytical validation, and A4 tomato seedling-test schedules.
 
 **Table 3**
 
@@ -104,13 +104,13 @@ Table 3 itemizes the A2 calibration, A3 analytical validation, and A4 tomato pot
 | **A3.6** | Qualitative filter paper, funnels, sample vials, and Obj. 5 consumables (+15 titrations) | 1,320.00 | ₱620.00 base filtration + ₱500.00 blanks/spikes + ₱200.00 extra tubes/filters for Obj. 5 n = 5 triplicate runs |
 | **A3.7** | University chemistry laboratory glassware loan (burette, pipettes, flasks) | 2,500.00 | **In-kind non-cash loan** (₱0 cash outlay; ₱6,000.00 if bought commercially) |
 | **Subtotal A3** | **Analytical validation (₱4,950.00 cash + ₱2,500.00 in-kind)** | **7,450.00** | **Atomic absorption spectroscopy (AAS) withdrawn from base cash; optional 3-sample AAS checked in Sec. 2.2** |
-| **A4.1** | Tomato seeds (*Super Pope* determinate, 200 pcs) | 150.00 | Objective 7 50-pot randomized complete block design (RCBD) trial |
+| **A4.1** | Tomato seeds (*Super Pope* determinate, 200 pcs) | 150.00 | Objective 7 four-week, 50-pot randomized complete block design (RCBD) seedling test |
 | **A4.2** | Planting bags (50 pcs) | 175.00 | Five treatments x 10 replicates |
-| **A4.3** | Standardized potting mix (30 L) | 450.00 | Uniform growing medium |
+| **A4.3** | Standardized potting mix (30 L) | 450.00 | Growing medium for seedlings only (about 0.5 L per pot plus 5 L for raising seedlings) |
 | **A4.4** | Commercial positive control (NutriHydro NH Bio CalBor Supreme, 1 L) | 1,080.00 | Research procurement pack (₱36.00/g Ca; low-end commercial benchmark ₱960/L) |
 | **A4.5** | Basal complete fertilizer (14-14-14, 500 g) | 265.00 | Uniform nitrogen, phosphorus, and potassium across treatments |
 | **A4.6** | Hand sprayer and routine pest control consumables | 350.00 | Uniform foliar application |
-| **Subtotal A4** | **Agronomic pot trial (Objective 7)** | **2,470.00** | **Reconciles directly with Chapters 1–3, Table 3.4.1** |
+| **Subtotal A4** | **Tomato seedling test (Objective 7)** | **2,470.00** | **Reconciles directly with Chapters 1–3, Table 3.4.1** |
 
 Table 4 consolidates the full Ledger 1 research-phase budget, discrete carboy feedstock (A5), and secured funding balance.
 
@@ -123,7 +123,7 @@ Table 4 consolidates the full Ledger 1 research-phase budget, discrete carboy fe
 | A1 | Reactor hardware — DualNode ESP32-S3-N16R8 governing v1 (25 items) | 12,246.00 | Table 2 (+₱2,500.00 over ₱9,746.00 SingleNode reference) |
 | A2 | Metrological calibration (3 items) | 2,342.00 | Table 3 (A2.1–A2.3) |
 | A3 | Analytical validation (EDTA with Patton-Reeder; 105 titrations + blanks) | 7,450.00 | Table 3 (₱4,950.00 cash reagents/Obj. 5 consumables + ₱2,500.00 in-kind glassware) |
-| A4 | Agronomic pot trial (6 items) | 2,470.00 | Table 3 (A4.1–A4.6) |
+| A4 | Tomato seedling test (6 items) | 2,470.00 | Table 3 (A4.1–A4.6) |
 | A5 | Reaction feedstock — 40 research batches (160.0 L demand; 9 x 19 L carboys) | 5,566.32 | 35 automated runs (30 Obj. 4 + 5 commissioning/blank = 140.0 L -> 8 x 19 L = 152.0 L = **₱4,947.84**, +₱390.62 discrete packaging over ₱4,557.22 pro-rated, leaving 12.0 L in Carboy #8) + **Obj. 5 n = 5 manual batches (20.0 L, ₱651.03 pro-rated value)** consuming the 12.0 L Carboy #8 residual plus 8.0 L from a 9th 19 L carboy (+₱618.48, leaving 11.0 L spill/re-run buffer); eggshell = ₱0.00 |
 | A6 | Software, cloud, and publishing | 0.00 | Open-source toolchain and free tiers during research phase |
 | | **Subtotal (A1–A6)** | **30,074.32** | Exact sum (12,246.00 + 2,342.00 + 7,450.00 + 2,470.00 + 5,566.32 + 0.00) |
@@ -182,8 +182,8 @@ Every benefit figure in Ledger 2 descends from Table 5 (cross-checked against th
 | **Feedstock** | 134.2 g dry waste chicken eggshell | *Gallus gallus domesticus*, white or brown, ~22.2 eggs at 57.5 g (within the 56.77–66.20 g genotype/age range in Wegner et al., 2026), 10.5% shell fraction |
 | **Eggshell purity** | 95% CaCO3 | Design baseline at the top of the ~94% characterized by Kalaycı et al. (2025) |
 | **Extractant** | 4.0 L cane vinegar, 4.5% w/v acetic acid | Within the 4.0%–5.0% retail band titrated by Rahouma (2025); sufficient per Silva et al. (2026); carbonate-organic acid leaching kinetics follow Raiymbekov et al. (2024) |
-| **Conversion at equilibrium** | 85% of 4.0 L acid capacity | Between the 76% isolated quail-shell calcium acetate yield observed by Menglieva et al. (2024) and stoichiometric completion (see also calcium acetate synthesis in Memar & Manteghian, 2024); equals 0.85 x 60.0649 g = 51.0552 g Ca, matching ~100% conversion of 134.2 g shell at 95% purity (51.0515 g Ca, limiting-reagent basis) |
-| **Batch duration** | ~24 to 29 hours, ambient | Silva et al. (2026) report ~29 h for a stirred open system |
+| **Conversion (maximum-yield case)** | About 100% of the shell, equal to 85% of 4.0 L acid capacity | Not an 85% shell conversion. Menglieva et al. (2024) isolated 76% from quail shell (see also calcium acetate synthesis in Farasat Memar & Manteghian, 2024); lower-yield results are in Table 15. Equals 0.85 x 60.0649 g = 51.0552 g Ca, matching ~100% conversion of 134.2 g shell at 95% purity (51.0515 g Ca, limiting-reagent basis) |
+| **Batch duration** | Not yet measured; 29 h used for costing | Silva et al. (2026) report ~29 h when stirred at 1,000 rpm. This reactor is not stirred after the first mix, so bench runs must set the duration; at 168 h, standby electricity adds about ₱7.19 per batch |
 | **Calcium yielded** | **51.06 g per batch** | 51.0552 g unrounded; 12.76 g Ca/L of concentrate |
 | **Ready-to-use spray** | 2,000 L nominal (2,004 L exact) per batch | At 1:500 field dilution (1 part concentrate + 500 parts water, dilution factor D = 501) |
 | **Batches per year, deployed** | 24 | Two per month, base case (10% of 240 batches/yr nominal ceiling at 36.5 h/batch reaction + turnaround) |
@@ -262,11 +262,11 @@ Table 8 replaces the prior unitemized ₱1,500.00/yr allowance with itemized fix
 
 **4.3 Comparator Benchmarking and Output Valuation**
 
-Foliar calcium sprays mitigate tomato blossom-end rot (Karlsons et al., 2023; Wu et al., 2025), and Philippine trials confirm eggshell calcium reduces incidence alongside calcium nitrate (Laborte & Hitalia, 2025). Against **NutriHydro NH Bio CalBor Supreme** (₱960.00/L low-end retail = **₱32.00/g Ca**; ₱1,080–₱1,200/L in Table 15), Eggsfert's five-year TCO (**₱14.26/g Ca**) is 55.4% lower.
+Evidence on calcium sprays is mixed: Wu et al. (2025) reported better tomato yield and quality, while Karlsons et al. (2023) found no gain in fruit calcium or yield and no prevention of blossom-end rot. One Philippine trial reported less blossom-end rot with eggshell treatments (Laborte & Hitalia, 2025). This product has not been tested on a crop. Against **NutriHydro NH Bio CalBor Supreme** (₱960.00/L low-end retail = **₱32.00/g Ca**; ₱1,080–₱1,200/L in Table 15), Eggsfert's five-year TCO (**₱14.26/g Ca**) is 55.4% lower.
 
-The **60% ex-ante target VR factor** (₱19.20/g Ca) is an unverified threshold hypothesis, not an empirical finding. Eggsfert yields unformulated calcium acetate (pH >= 5.20 floor; equilibrium pH ~5.51 vs. pH 7.2–8.2 in British Pharmacopoeia Commission, 2025) without boron or chelators. It disclaims Republic Act No. 10068 (2010) organic certification and lacks Presidential Decree No. 1144 (1977) FPA registration, confining thesis output to Objective 7 and requiring post-thesis FPA/DA-BAFS clearance and Republic Act No. 10173 (2012) data custody.
+The **60% ex-ante target VR factor** (₱19.20/g Ca) is an unverified threshold hypothesis, not an empirical finding. Eggsfert yields unformulated calcium acetate (pH >= 5.20 floor; equilibrium pH ~5.51 vs. pH 7.2–8.2 in British Pharmacopoeia Commission, 2025) without boron or chelators. It disclaims Republic Act No. 10068 (2010) organic certification and lacks Presidential Decree No. 1144 (1977) FPA registration, confining thesis output to the Objective 7 seedling test (with a written FPA inquiry first, because PD No. 1144 also covers use of unregistered fertilizer) and requiring post-thesis FPA/DA-BAFS clearance and Republic Act No. 10173 (2012) data custody.
 
-Breakeven VR tightens from **46.9%** (base) and **48.6%** (hardware/probe/kit stack) to **54.8%** (2.5 h/batch + dehydrator) and **57.95%** (full stack). Objective 7 therefore enforces a tiered Go/No-Go gate: **VR >= 54.8%** under realistic staffing plus dehydrator and **VR >= 58.0%** under the full operational stack (**48.6%** only if Objective 5 proves <= 1.5 h/batch dry-season labor). Section 5.3 and Table 15 test substitutes, price bands, and 12% VAT stripping.
+Breakeven VR tightens from **46.9%** (base) and **48.6%** (hardware/probe/kit stack) to **54.8%** (2.5 h/batch + dehydrator) and **57.95%** (full stack). A future full-season trial would therefore apply a tiered Go/No-Go gate: **VR >= 54.8%** under realistic staffing plus dehydrator and **VR >= 58.0%** under the full operational stack (**48.6%** only if Objective 5 proves <= 1.5 h/batch dry-season labor). Section 5.3 and Table 15 test substitutes, price bands, and 12% VAT stripping.
 
 Figure 2 compares Eggsfert unit calcium costs and 60% target VR valuation against the NutriHydro benchmark.
 
@@ -409,7 +409,7 @@ Table 14 evaluates counterfactual calcium substitutes and lower value-retention 
 
 | Counterfactual / Value Benchmark | Value (₱/g Ca) | Gross Benefit/yr | Net Benefit/yr | 5-Yr NPV (10%) | PV(B) / PV(C) | Conclusion |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| NutriHydro CalBor Supreme, 60% VR (base) | ₱19.20 | ₱23,526.24 | ₱9,055.57 | **₱19,424.19** | **1.28** | Viable if displacing foliar chelate & Obj. 7 confirms 60% VR |
+| NutriHydro CalBor Supreme, 60% VR (base) | ₱19.20 | ₱23,526.24 | ₱9,055.57 | **₱19,424.19** | **1.28** | Conditional: positive only if all output displaces foliar chelate, essentially all shell reacts, and a future trial confirms 60% VR |
 | NutriHydro CalBor Supreme, 30% VR | ₱9.60 | ₱11,763.12 | (₱2,707.55) | (₱25,167.29) | 0.64 | Fails below 46.9% VR switching threshold |
 | Manual DIY WCA (labor-inclusive, NCR-27/NCR-28) | ₱8.10 | ₱9,925.13 | (₱4,545.53) | (₱32,134.70) | 0.54 | Manual 3 h labor + vinegar without concentration assay |
 | Manual DIY WCA (acid-only) | ₱2.55 | ₱3,124.58 | (₱11,346.09) | (₱57,914.15) | 0.17 | Hardware/cloud/MOOE overhead exceeds acid-only DIY cost |
@@ -446,6 +446,13 @@ Table 15 stress-tests labor hours, monsoon dehydration, the Full Simultaneous Op
 | Monsoon electric dehydrator (<= 80 °C, 6 mo / 12 wet batches) | +₱2,500.00 CAPEX (₱17,088.00) + 12 x 1.0 kWh x ₱14.73 (+₱176.76/yr; Fiscal -₱60,049.62) | 16,254.13 | 1.22 | 42.9% | 49.1% (₱15.70/g) |
 | Combined 2.5 h/batch labor + monsoon dehydrator (<= 80 °C) | CAPEX ₱17,088.00; OPEX ₱16,912.43/yr | 7,668.00 | 1.09 | 26.4% | 54.8% (₱17.55/g) |
 | **Full Simultaneous Operational Stack (2.75 h/batch + dehydrator + kit + upper DualNode + 4 discrete probes)** | **CAPEX ₱19,330.50 (14,588 + 1,000 + 1,242.50 + 2,500); OPEX ₱16,133.88/yr (14,470.67 - 1,344.80 + 2,831.25 + 176.76) + 4x ₱1,681 probes (Y1–Y4)** | **3,048.27** | **1.04** | **15.8%** | **57.95% (₱18.54/g)** |
+| Realistic shell conversion (85% of shell, Base) | 43.3938 g Ca/batch; 1.5 h/batch | 6,041.30 | 1.09 | 25.2% | 55.2% (₱17.67/g) |
+| Realistic shell conversion (85% of shell + Full Stack) | 43.3938 g Ca/batch with full stack | (10,334.61) | 0.88 | -12.6% | 68.2% (₱21.82/g) |
+| Low shell conversion (76% of shell, Base) | 38.8020 g Ca/batch | (1,979.72) | 0.97 | 4.5% | 61.8% (₱19.76/g) |
+| Low shell conversion (76% of shell + Full Stack) | 38.8020 g Ca/batch with full stack | (18,355.64) | 0.79 | -38.7% | 76.2% (₱24.40/g) |
+| Year-1 12-batch ramp-up + Full Stack | 12 batches in Year 1, then 24/yr, with full stack | (2,068.48) | 0.97 | 6.5% | 61.6% |
+| One-garden demand limit (15,600 L/yr used, 24 batches made) | 32.4% of output replaces purchases | (40,832.16) | 0.41 | n/a | Above 100% |
+| One-garden demand limit (batches cut to 7.8/yr) | 15,600 L/yr made and used | (17,111.52) | 0.63 | n/a | 95.5% (₱30.56/g) |
 | Comparator sensitivity: NutriHydro ₱1,080/L (₱36/g Ca) | Research pack comparator (+₱4.00/g Ca at 60% VR -> ₱26,467.02/yr benefit; Full Stack NPV ₱14,196.13, SwVR 51.5%) | 30,572.05 | 1.44 | 77.1% | 41.7% (₱15.02/g) |
 | Comparator sensitivity: NutriHydro ₱1,200/L (₱40/g Ca) | High-end retail band (+₱8.00/g Ca at 60% VR -> ₱29,407.80/yr benefit; Full Stack NPV ₱25,344.00, SwVR 46.4%) | 41,719.92 | 1.60 | 98.7% | 37.5% (₱15.02/g) |
 | **12% VAT-stripped economic sensitivity** | **CAPEX ₱13,025.00, MOOE ₱9,886.76/yr, Y3 solenoid ₱375.00, NutriHydro ₱28.57/g VAT-ex; labor 100% NCR-27/NCR-28 (OPEX ₱13,284.26/yr)** | **15,963.11** | **1.25** | **51.4%** | **48.0% (₱13.71/g VAT-ex / ₱15.35/g retail)** |
@@ -453,7 +460,7 @@ Table 15 stress-tests labor hours, monsoon dehydration, the Full Simultaneous Op
 | Year-0 500 VA UPS + collection/drying kit (+₱2,742.50) | CAPEX ₱17,330.50; MOOE ₱10,773.17/yr (OPEX ₱14,170.67/yr; Fiscal NPV -₱58,484.82) | 17,818.93 | 1.25 | 45.3% | 48.0% (₱15.36/g) |
 | Reusable barangay garden jugs (vs. 96 x 1 L single-use HDPE) | Replace ₱1,920/yr bottles with ₱300/yr caps/labels (-₱1,620/yr; OPEX ₱12,850.67/yr; Fiscal -₱50,738.49) | 25,565.26 | 1.40 | 67.2% | 42.8% (₱13.70/g) |
 
-*Note.* Under realistic barangay staffing (2.0–2.75 h/batch), Economic NPV declines 22.1%–55.3% (₱15,131.12–₱8,691.52). Under the **Full Simultaneous Operational Stack** (CAPEX ₱19,330.50, OPEX ₱16,133.88/yr), Economic NPV remains **₱3,048.27** with **57.95%** switching VR (₱18.54/g Ca), establishing the tiered Objective-7 Go/No-Go gate (**VR >= 54.8%** realistic staffing + dehydrator; **VR >= 58.0%** full stack; **48.6%** only if Objective 5 proves <= 1.5 h/batch labor).
+*Note.* The Operational Feasibility Study itemizes 2.17 to 2.75 h/batch; the 2.0 h/batch row is a rounded lower sensitivity point. With full yield and full use of output, under barangay staffing of 2.0–2.75 h/batch Economic NPV declines 22.1%–55.3% (₱15,131.12–₱8,691.52). Under the **Full Simultaneous Operational Stack** (CAPEX ₱19,330.50, OPEX ₱16,133.88/yr), Economic NPV remains **₱3,048.27** with **57.95%** switching VR (₱18.54/g Ca), establishing the tiered future-trial Go/No-Go gate (**VR >= 54.8%** realistic staffing + dehydrator; **VR >= 58.0%** full stack; **48.6%** only if Objective 5 proves <= 1.5 h/batch labor).
 
 Adding Year-0 500 VA UPS capitalization (+₱1,500.00 CAPEX, -₱300.00/yr reserve) inside the full stack shifts NPV by -₱362.76 to ₱2,685.50 (BCR 1.03, IRR 14.8%, switching VR 58.19%). Eliminating single-use HDPE packaging entirely raises Economic NPV to ₱26,702.50 (Fiscal -₱49,601.25). The 12% VAT-stripped row applies a uniform 1/1.12 divisor across CAPEX, MOOE, and NutriHydro (₱28.57/g VAT-ex) as a first-order check without NEDA SERF (1.20) or SWRF (< 1.0) conversion factors.
 
@@ -461,7 +468,7 @@ Adding Year-0 500 VA UPS capitalization (+₱1,500.00 CAPEX, -₱300.00/yr reser
 
 **6. Economics Under Replication (Single Unit vs. Illustrative Six-Unit Cluster)**
 
-**Scope and Demand-Absorption Statement:** This study builds **ONE** reactor (40 research batches, one pot trial). The six-unit configuration below is an **illustrative scale-up scenario** only and is neither constructed nor procured here. Six units at 24 batches/year yield **288,000 L/year nominal (288,576 L/year exact)** of diluted spray, supplying **11,000–22,000 mature tomato plants** continuously—viable only for a citywide cooperative or *Gulayan sa Paaralan* network across 20–80 active gardens, never one barangay garden.
+**Scope and Demand-Absorption Statement:** This study builds **ONE** reactor (40 research batches, one seedling test). The six-unit configuration below is an **illustrative scale-up scenario** only and is neither constructed nor procured here. Six units at 24 batches/year yield **288,000 L/year nominal (288,576 L/year exact)** of diluted spray, supplying **11,000–22,000 mature tomato plants** continuously, which could be absorbed only by a citywide cooperative or *Gulayan sa Paaralan* network across 20–80 active gardens, never one barangay garden.
 
 In the co-located six-unit model, reactor hardware (A1 = ₱12,246.00) scales sixfold (₱73,476.00), while one calibration kit (A2 = ₱2,342.00; ₱390.33/unit) and one cloud backend (₱494.08/unit/yr) are shared, cutting annual fixed cost per unit from **₱5,209.28** to **₱2,738.88**. If dispersed gardens require separate A2 kits (+₱11,710.00 cluster), cluster Economic NPV shifts from **₱30,740.61/unit** (**₱184,443.69**) to **₱28,788.95/unit** (**₱172,733.69**). Table 16 compares both configurations.
 
@@ -501,7 +508,7 @@ xychart-beta
 
 **7. What This Study Does Not Claim**
 
-- **No agronomic yield benefit is monetized in the base case.** Objective 7 will measure tomato yield and blossom-end rot response; the **60% ex-ante VR threshold hypothesis** remains unverified and subject to the tiered Objective-7 Go/No-Go gate (**VR >= 54.8%** realistic staffing + dehydrator; **VR >= 58.0%** [57.95% exact] full operational stack; **48.6%** only if Objective 5 proves <= 1.5 h/batch dry-season labor).
+- **No agronomic yield benefit is monetized in the base case.** Objective 7 measures leaf safety and early growth only; tomato yield, blossom-end rot, and value retention are left to a future full-season trial. The **60% ex-ante VR threshold hypothesis** remains unverified and subject to the tiered future-trial Go/No-Go gate (**VR >= 54.8%** realistic staffing + dehydrator; **VR >= 58.0%** [57.95% exact] full operational stack; **48.6%** only if Objective 5 proves <= 1.5 h/batch dry-season labor).
 - **No claim that Eggsfert is cheaper than all commercial calcium sources.** Section 5.3 shows bulk and repackaged water-soluble calcium nitrate (₱0.63–₱2.32/g Ca) undercut Eggsfert's ₱14.26/g Ca TCO (-₱58,982 to -₱66,832 economic NPV).
 - **No claim that Eggsfert saves Barangay 173 treasury cash without prior foliar spending.** Without redirecting existing NutriHydro purchases, one unit requires **₱11,073.17/yr** in recurring cash MOOE (**₱70,373.83** five-year cash outlay; fiscal NPV **-₱56,879.56**, or **-₱57,242.32** with Year-0 500 VA UPS).
 - **No claim of material cash benefit from waste diversion.** Diverting 3.2208 kg/yr yields ~₱1.29/yr at ₱400/tonne (₱64.42/yr at ₱20/kg). Compliance rests on Republic Act No. 9003 (2001) and MMDA Regulation No. 99-004 (1999), while post-thesis distribution and data custody remain bounded by Presidential Decree No. 1144 (1977), Republic Act No. 10068 (2010), and Republic Act No. 10173 (2012).
@@ -513,6 +520,8 @@ xychart-beta
 
 British Pharmacopoeia Commission. (2025). Calcium acetate (Ph. Eur. monograph 2128). In *British Pharmacopoeia 2025*. Medicines and Healthcare products Regulatory Agency.
 
+Farasat Memar, K., & Manteghian, M. (2024). Synthesis of calcium acetate nanoparticles in the reaction of acetic acid with calcite. *Chemical Process Design*, *3*(2), 7–33. https://doi.org/10.22111/cpd.2024.49666.1039
+
 Kalaycı, T., Türköz Altuğ, D., Kaya Kınaytürk, N., & Tunalı, B. (2025). Characterization and potential usage of selected eggshell species. *Scientific Reports*, *15*(1), Article 6241. https://doi.org/10.1038/s41598-025-87786-y
 
 Kalbarczyk, M., Szcześ, A., Kantor, I., May, Z., & Sternik, D. (2022). Synthesis and characterization of calcium phosphate materials derived from eggshells from different poultry with and without the eggshell membrane. *Materials*, *15*(3), Article 934. https://doi.org/10.3390/ma15030934
@@ -522,8 +531,6 @@ Karlsons, A., Osvalde, A., Čekstere, G., & Āboliņa, L. (2023). Effects of Ca 
 Laborte, A. C., & Hitalia, M. C. (2025). Effects of various calcium sources and application methods on the growth, yield, and fruit quality of tomato (*Solanum lycopersicum* L.). *International Journal of Biosciences*, *27*(6), 251–272. https://doi.org/10.12692/ijb/27.6.251-272
 
 Li, X., Chen, S., Yao, Y., Wu, N., Xu, M., Zhao, Y., & Tu, Y. (2022). The quality characteristics formation and control of salted eggs: A review. *Foods*, *11*(19), Article 2949. https://doi.org/10.3390/foods11192949
-
-Memar, K. F., & Manteghian, M. (2024). Synthesis of calcium acetate nanoparticles in the reaction of acetic acid with calcite. *Chemical Process Design*, *3*(2), 7–33. https://cpd.usb.ac.ir/article_8752.html
 
 Menglieva, S., Khozhiev, S., Usmanova, Z., & Tukhtaev, K. (2024). The technology of green synthesis of calcium acetate from quail egg shells. *BIO Web of Conferences*, *82*, Article 04001. https://doi.org/10.1051/bioconf/20248204001
 
@@ -565,5 +572,5 @@ Republic Act No. 10173. (2012). *Data Privacy Act of 2012*. Congress of the Phil
 
 - **Utility Tariff:** Manila Electric Company (Meralco) August 2026 Metro Manila residential schedule (~₱14.73/kWh composite benchmark).
 - **Institutional Calibration and AAS Rates:** Department of Science and Technology – Industrial Technology Development Institute (DOST-ITDI) calibration schedule (A2 = ₱2,342.00) and UPLB CAFS-IPB Analytical Services Laboratory AAS schedule (₱1,950.00 for three samples; August 2026 rate sheet).
-- **Bibliographic Provenance:** Memar & Manteghian (2024) is indexed via its publisher page (no Crossref DOI); Rahouma (2025) resolves via DOI 10.54361/ajmas.258207 with author and issue verified on the publisher page; Mopera et al. (2021) retains all six authors per the *Food Research* article record.
-- **Local Vendor Quotes (August 2026):** Verified Metro Manila hardware, reagent, and agri-supply listings retained in team procurement files: DualNode A1 electronics/mechanics (₱12,246.00; replacement pH probe ₱1,681.00), cane vinegar (₱618.48/19 L carboy = ₱32.5516/L), cash A3 reagents (₱4,950.00), A4 pot-trial inputs (₱2,470.00), NutriHydro CalBor Supreme (₱960–₱1,200/L), bulk/repack Ca(NO3)2 (₱12,000–₱22,000/50 kg; ₱120/kg), 500 VA UPS (₱1,500.00), <= 80 °C dehydrator (₱2,500.00), and 1 L HDPE bottles with labels (₱80.00/batch). Companion modeling appears in the Cost-Benefit Analysis, Market Feasibility Study, Operational Feasibility Study, and Multi-Species Feasibility Cross-Examination.
+- **Bibliographic Provenance:** Farasat Memar & Manteghian (2024) resolves via DOI 10.22111/cpd.2024.49666.1039 to its publisher page (not in Crossref); Rahouma (2025) resolves via DOI 10.54361/ajmas.258207 with author and issue verified on the publisher page; Mopera et al. (2021) retains all six authors per the *Food Research* article record.
+- **Local Vendor Quotes (August 2026):** Verified Metro Manila hardware, reagent, and agri-supply listings retained in team procurement files: DualNode A1 electronics/mechanics (₱12,246.00; replacement pH probe ₱1,681.00), cane vinegar (₱618.48/19 L carboy = ₱32.5516/L), cash A3 reagents (₱4,950.00), A4 seedling-test inputs (₱2,470.00), NutriHydro CalBor Supreme (₱960–₱1,200/L), bulk/repack Ca(NO3)2 (₱12,000–₱22,000/50 kg; ₱120/kg), 500 VA UPS (₱1,500.00), <= 80 °C dehydrator (₱2,500.00), and 1 L HDPE bottles with labels (₱80.00/batch). Companion modeling appears in the Cost-Benefit Analysis, Market Feasibility Study, Operational Feasibility Study, and Multi-Species Feasibility Cross-Examination.
