@@ -145,7 +145,7 @@ Table 3 lists all stories by user and priority.
 
 - **Titrated batch.** For a batch of 12.76 g Ca/L, the choice "Tomato (research trial dilution 1:500)", and 1.5 L of water, the application shows: "Add 3 mL of Eggsfert liquid to 1.5 L of water (1:500, about 25 mg Ca/L)."
 - **Estimated batch.** For the same target, the application first raises the estimate by 15% and then rounds the dose down. The result is 2.6 mL in a final volume of about 1.5 L, for a measuring step of 0.1 mL.
-- The dose is calculated from the target calcium concentration, not from a fixed ratio.
+- For an estimated batch, the dose is calculated from the target calcium concentration. A titrated batch uses the fixed 1:500 recipe.
 - The application states that the dilution is untested. It shows no crop recommendation until trials support one.
 
 ### **US-GAR-04: Read How to Apply the Product**

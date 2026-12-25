@@ -98,7 +98,7 @@ Varma N et al. (2025) also use digital filters against vibration, and Liu et al.
 
 ### **4.2 pH Sensor**
 
-**The pH probe confirms that the reaction is slowing and that the product is safe to release.** A batch is released only at pH 5.20 or higher. The calculated finished pH is about 5.4 and may be lower, so the margin is about 0.2 pH or less.
+**The pH probe shows whether the reaction is slowing and whether the product meets the pH limit for release.** A batch is released only at pH 5.20 or higher. The calculated finished pH is about 5.4 and may be lower, so the margin is about 0.2 pH or less.
 
 **The controller's own converter is not steady enough for this.** In the bench test, its readings varied by about ±0.31 pH, assuming a standard probe-board output that must still be measured. The planned external converter has two parts:
 

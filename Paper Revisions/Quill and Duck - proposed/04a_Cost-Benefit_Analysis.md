@@ -382,7 +382,7 @@ Table 11 shows the tests that matter most. The Financial Feasibility Study, Tabl
 **Value retention needed before deployment.** A future full-season trial, not this thesis, would have to show the following VR. The level that applies depends on the labor time measured in Objective 5 and the equipment used. It is met only if the unrounded NPV is zero or higher.
 
 - **48.6%** if labor is 1.5 hours per batch or less, with the kit, higher hardware price, and yearly probes.
-- **54.9%** at 2.5 hours per batch with an electric dehydrator.
+- **54.9%** at 2.5 hours per batch with an electric dehydrator (break-even 54.8%).
 - **56.3%** at 2.75 hours per batch with an electric dehydrator.
 - **58.0%** in the full stress case, or 58.2% if a UPS must also be bought.
 

@@ -106,7 +106,7 @@ Motors and valves cause voltage spikes that can disturb sensors. Pawłowski et a
 
 **Late records.** After a network outage, old records arrive late. Wang et al. (2023) and Zhang et al. (2023) show how time-series databases handle records that arrive out of order.
 
-**Security.** Web sessions and passwords follow published guidance (Barth, 2011; Temoshok et al., 2025), as described in Chapters 1 to 3, Section 3.3.5. The Bluetooth link follows the Bluetooth 5.0 standard (Bluetooth Special Interest Group, 2016).
+**Security.** Web sessions and passwords follow published guidance (Barth, 2011; Temoshok et al., 2025), as described in Chapters 1 to 3, Section 3.6. The Bluetooth link follows the Bluetooth 5.0 standard (Bluetooth Special Interest Group, 2016).
 
 ---
 

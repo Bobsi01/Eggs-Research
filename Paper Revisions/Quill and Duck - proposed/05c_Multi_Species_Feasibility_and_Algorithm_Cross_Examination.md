@@ -92,7 +92,7 @@ The diluted amounts are small. Even so, a conductivity check of the rinse water 
 
 **The software can already accept other shells.** The server and the reactor use the same equations, filter, and seven-state monitor. A batch is described by shell mass, carbonate content, acid strength, and vinegar volume, so no new equations are needed.
 
-**Quail and duck settings stay turned off until they have been tested.** The two programs also differ in two ways. The 45.0 °C hold and the long-batch mode exist only in the reactor, and the server's checking tool accepts at most 500 readings at a time. These must be matched as part of the remaining software work.
+**Quail and duck settings stay turned off until they have been tested.** The two programs also differ in two ways. The 45.0 °C hold exists only in the reactor. The reactor can also process a long batch without stopping, while the server's checking tool accepts at most 500 readings at a time. These must be matched as part of the remaining software work.
 
 The same safety limits apply to every shell: release only at pH 5.20 or higher and below 45.0 °C, with the measured pH deciding. The actuators remain locked. The remaining hardware and software work is listed in Chapters 1 to 3, Table 3.7.2.
 
@@ -160,6 +160,8 @@ Mopera, L. E., Saludo, P. M., Flores, F. P., Sumague, M. J. V., Oliveros, B. R. 
 Nowaczewski, S., Grzegrzółka, B., Gruszczyńska, J., Szablewski, T., Stuper-Szablewska, K., Cegielska-Radziejewska, R., Tomczyk, Ł., Biadała, A., Lewko, L., Szulc, K., Kaczmarek, S., Racewicz, P., Jarosz, Ł., & Hejdysz, M. (2025). Physical and biochemical characteristics of Japanese quail (*Coturnix japonica*) eggs based on shell color. *Animal Science Papers and Reports*, *43*(2), 203–214. https://doi.org/10.2478/aspr-2025-0014
 
 Philippine Statistics Authority. (2025). *Livestock and poultry quarterly bulletin, January to March 2025*. https://psa.gov.ph/content/livestock-and-poultry-quarterly-bulletin-january-march-2025
+
+Silva, J. K. de O., Bittencourt, C., Simões, A. Z., & Alves, A. P. R. (2026). Determination of the processing route for obtaining calcium acetate from eggshell waste. *Sustainability*, *18*(3), Article 1448. https://doi.org/10.3390/su18031448
 
 Wang, L., Liu, H., Yu, S., Lu, M., Zhang, Y., Wang, S., & Hou, S. (2025). Transcriptome-based analysis reveals relationship between duck eggshell color and eggshell strength. *BMC Genomics*, *26*(1), Article 410. https://doi.org/10.1186/s12864-025-11452-w
 

@@ -185,7 +185,7 @@ The site keeps a spare pH probe, 1 m of tubing, a gasket, and a prepared memory 
 
 *Note.* Printed lines add to ₱11,073.16 because of rounding. The total leaves out volunteer labor, valued at ₱3,397.50 per year for 1.5 h per batch at the ₱755.00 daily minimum wage (Regional Tripartite Wages and Productivity Board – National Capital Region, 2026).
 
-**How operating conditions change the result.** The base-case net present value (NPV) of ₱19,424.19 assumes 1.5 hours of labor, essentially full shell conversion, and full use of the output. The Financial Feasibility Study (Table 15) gives these changes:
+**How operating conditions change the result.** The base-case net present value (NPV) of ₱19,424.19 assumes that users save 60% of the commercial price, 1.5 hours of labor, essentially full shell conversion, and full use of the output. The Financial Feasibility Study (Table 15) gives these changes:
 
 - Labor of 2.0 to 2.75 hours per batch lowers NPV to between ₱15,131.12 and ₱8,691.52.
 - An electric dehydrator lowers NPV to ₱16,254.13.
@@ -240,7 +240,7 @@ flowchart TD
 - **Fertilizer rules.** Eggsfert makes no organic claim under Republic Act No. 10068 (2010). Presidential Decree No. 1144 (1977) covers both making and using unregistered fertilizer, and how it applies to small internal research has not been confirmed with the Fertilizer and Pesticide Authority (FPA). Thesis output is used only in the supervised seedling test, after recorded expert consultation. Public distribution needs clearance from the FPA or the Bureau of Agriculture and Fisheries Standards.
 - **Current agreement.** The Barangay Stakeholder Interview Guide of September 15, 2026 is not a signed agreement. Its estimate of about 1.5 hours per batch covers dry-season work with prepared shells, not the full 2.17 to 2.75 hours.
 - **Conditions before handover.** Chapters 1 to 3, Table 3.7.2, list all conditions for installation. In plain terms: finish the hardware and safety checks, the calibration and completion screens, pH temperature compensation, restart-safe record numbering, and recovery after an outage.
-- **Conditions for wider use.** A future full-season trial must show that users really save enough of the commercial price (value retention). The required level is 54.9% at 2.5 hours per batch or 56.3% at 2.75 hours, both with a dehydrator, and 58.0% when all the costly conditions are combined. The Financial Feasibility Study, Section 4.3, explains these levels.
+- **Conditions for wider use.** A future full-season trial must show that users really save enough of the commercial price (value retention). The required level is 48.6% at 1.5 hours per batch or less with the drying kit, higher hardware price, and yearly probes. It is 54.9% at 2.5 hours or 56.3% at 2.75 hours, both with a dehydrator, and 58.0% when all the costly conditions are combined. The Financial Feasibility Study, Section 4.3, explains these levels.
 - **What the MOA must cover.** Under Republic Act No. 7160 (1991) and Joint Memorandum Circular No. 1, s. 2020 (Department of Budget and Management, Department of Finance, & Department of the Interior and Local Government, 2020), the council agreement must name:
   1. who keeps the ₱14,588.00 reactor, which may be charged to the 20% Development Fund, and who provides the ₱1,242.50 drying kit;
   2. the yearly MOOE budget of ₱11,073.17;
