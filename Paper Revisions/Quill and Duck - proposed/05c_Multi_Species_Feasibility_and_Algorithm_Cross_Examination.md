@@ -1,78 +1,143 @@
 # MULTI-SPECIES AVIAN EGGSHELL FEASIBILITY VERIFICATION AND SERVER/IOT ALGORITHM CROSS-EXAMINATION
 
-**Document Date:** November 28, 2026  
-**Scope:** Scientific verification, independent recomputation, peer-reviewed literature audit, Two-Ledger economic sensitivity, and cross-examination of quail (*Coturnix japonica*) and duck (*Anas platyrhynchos* / *Cairina moschata*) eggshell feedstock support against the audited EggsFert algorithm in the backend server and IoT firmware.  
-**Evidence Boundary:** This document reports mathematical derivations, Crossref-verified literature comparators, independent numerical checks, and software/firmware cross-examination. No laboratory EDTA titrations, physical reactor runs, hardware actuations, or agronomic pot trials were performed during this audit.
+**Document Date:** November 28, 2026
+
+This document asks whether Eggsfert could later use quail (*Coturnix japonica*) and duck (*Anas platyrhynchos* and *Cairina moschata*) eggshells. It covers the chemistry, reaction time, salt, software, and cost.
+
+**Everything here is a calculation or a literature check.** No quail or duck shell has been reacted, titrated, or tested on plants. This thesis tests only chicken eggshell.
 
 ---
 
-## 1. Executive Feasibility Verdict
+## 1. Main Findings
 
-**Overall Verdict: CONDITIONALLY FEASIBLE AT THE ARCHITECTURAL AND STOICHIOMETRIC LEVEL; EMPIRICAL DEPLOYMENT REMAINS GATED PENDING MULTI-SPECIES VALIDATION AND CONSTRAINED BY LEDGER 1 RESEARCH BUDGET HEADROOM.**
+1. **Clean quail and clean, unsalted duck shells are possible on paper.** Both are mostly calcium carbonate and react with vinegar in the same way as chicken shell.
+2. **Each lot of shell must be assayed.** Purity varies, so the same weight of shell can give less calcium.
+3. **Duck shells may be too slow.** Their calculated times are longer than the batch limit of 55.56 hours.
+4. **Salted, century, dyed, and *balut* duck shells are excluded.** Their salt or tissue cannot yet be removed and checked reliably.
+5. **The research budget cannot cover more species.** The planned ₱2,168.25 of spare cash cannot pay for 30 more titrated batches for each species.
 
-1. **Algorithmic and Software Readiness (Backend Server and IoT Firmware): READY AT PRIMITIVE LEVEL, GATED AT OPERATIONAL LEVEL.**  
-   Both the backend server and the IoT firmware implement identical binary64 conditional operations (stoichiometry, conversion, flake-edge geometry, species scaling, salt dilution, EDTA titration, inventory, dilution, and the remaining 21 shared calculation primitives), the linear Kalman mass-loss filter, and an identical 7-state deterministic monitoring FSM (boot-safe initialization, idle-safe standby, active monitoring, candidate endpoint review, hold review, latched fault, and completed record) with physical actuation compile-time disabled. The over-temperature hold condition (45.0 °C maximum temperature threshold) and streaming pH slope ring buffer (512-sample capacity) are currently IoT firmware extensions pending backend replay parity synchronization (where the server offline replay endpoint still caps samples at 500 and omits over-temperature and streaming-mode flags). The batch-recipe interface is already species-agnostic (parameterized by shell mass, carbonate fraction, acid concentration in g/L, and acid volume in L). However, both repositories explicitly withhold calibrated quail and duck operational presets until lot-specific composition, kinetic/creep behavior, and contamination controls are empirically validated, alongside baseline pre-deployment hardware integration gates (external 16-bit ADS1115 pH ADC—for which Node 1 firmware currently declares zero I2C SDA/SCL pins and lacks a driver—load-cell span verification, vessel containment, crusher stall sensing, and emergency-stop switch installation; the PCF8574 I2C expander applies only to legacy SingleNode and is omitted on DualNode), DS18B20 automatic temperature compensation (ATC), and Phase 2 commissioning gates covering HMI calibration/completion controls, non-volatile sequence and batch-ID persistence across reboots, and 500 VA UPS power resilience.
-
-2. **Chemistry and Process Feasibility: FEASIBLE FOR CLEAN, UNSALTED SHELLS; BLOCKED FOR SALTED OR TISSUE-CONTAMINATED DUCK STREAMS.**  
-   Clean quail (*Coturnix japonica*) and clean unsalted duck (*Anas platyrhynchos* / *Cairina moschata*) eggshells are predominantly calcite (CaCO3, per avian biomineralization reviews by Gautron et al., 2021 and comparative poultry shell synthesis across quail, hen, and duck by Kalbarczyk et al., 2022) and follow the same stoichiometry with 4.5% w/v Philippine cane vinegar (2.997402 mol CH3COOH per 4.0 L batch). Menglieva et al. (2024) already confirmed calcium acetate synthesis from quail eggshells in 10% acetic acid (76% isolated yield). Three physical constraints govern feasibility:
-   - **Lot-dependent purity and structural variance:** Recent 2021–2025 duck and multi-species studies document significant variation in eggshell ultrastructure, organic matrix, calcium deposition, and mechanical strength across laying duck age, color, and species (*Anas platyrhynchos* and *Cairina moschata*: Zhang et al., 2022; Fu et al., 2023; Wang et al., 2025; Kalbarczyk et al., 2022), alongside ~94% baseline shell characterization by Kalaycı et al. (2025) and color-dependent Japanese quail shell variation by Nowaczewski et al. (2025). Section 4 tests a 75%–91% CaCO3 sensitivity envelope purely as a lower-purity parametric stress bound for uncalibrated duck lots rather than a species default. Fixed 134.2 g charges therefore yield 40.30–48.90 g Ca instead of 51.05 g Ca unless mass-adjusted (e.g., 140.1 g — 140.0989 g before rounding — at 91% purity), and MgCO3 evolution breaks a universal Ca/CO2 mass ratio.
-   - **Extended duck kinetics and load-cell creep:** Uncalibrated absolute slab diffusion (1.47 h chicken, 0.41 h quail, 5.01 h duck) fails to reproduce 26/12/54 h durations. Relative rescaling from an assumed 26 h chicken baseline gives conditional hypotheses of 7.29 h (quail), 63.05 h (washed duck), and 88.66 h (raw duck, retarded by thick shell ultrastructure and the outer cuticle barrier described for chicken eggs in Kulshreshtha et al., 2021 and Mahato et al., 2024, whose effect on acid dissolution is an untested assumption; Wellman-Labadie et al., 2008, 2010, studied antimicrobial activity of the duck and goose cuticle, not dissolution). Duck cycles running 2.4x to 3.4x longer exceed the current 30 h load-cell creep characterization and increase evaporation drift and mains-power outage exposure.
-   - **Salted and balut duck egg exclusion:** Philippine duck egg production (~14.13 million birds as of March 31, 2025; 12.5 thousand metric tons in Q1 2025; Philippine Statistics Authority [PSA], 2025) heavily feeds *itlog na maalat* (salted duck eggs, 1.03% salt in salted egg samples per Mopera et al., 2021, with NaCl diffusion through duck shells reviewed and measured in Li et al., 2022; Wongnen et al., 2023; Wang et al., 2024; and corroborated by earlier salting microstructure work by Kaewmanee et al., 2009) and *balut* (incubated tissue-contaminated shells). At 3% assumed shell NaCl (170 g feed in 4.0 L), stock concentrate reaches 501.58 mg Na/L and 773.42 mg Cl/L (135.94 mg Na/L and 209.62 mg Cl/L in a hypothetical case that applies the egg's 1.03% to 134.2 g of shell, whose own salt content is unknown, yielding ~1.00 mg Na/L and ~1.54 mg Cl/L in applied spray at 1:500 dilution [dilution factor D = 501, 2,004 L exact vs. 2,000 L nominal]). Rinse electrical conductivity (EC) cannot prove NaCl removal or crop safety; salted, pidan, dyed, and balut shells must remain strictly excluded.
-
-3. **Two-Ledger Economic Feasibility: LEDGER 2 DEPLOYED UNIT IS POSITIVE ONLY CONDITIONALLY (FULL SHELL CONVERSION, ALL OUTPUT REPLACING PURCHASES) FOR CHICKEN/CLEAN QUAIL/91% DUCK; LEDGER 1 RESEARCH BUDGET CANNOT ABSORB FULL EXTRA-SPECIES VALIDATION.**
-   - **Ledger 2 (Governing DualNode v1 Deployed Unit, 24 batches/year, 5-year Economic DCF at 10% SDR including CAPEX = PHP 14,588.00 assuming an existing municipal 500 VA UPS [PHP 16,088.00 with Year-0 500 VA UPS capitalization, never a bare AVR], Cash MOOE = PHP 11,073.17/yr, Economic OPEX = PHP 14,470.67/yr, strictly 12-month pH-probe replacement [4 probes / 5 yr], and Year-3 PHP 420.00 solenoid):** Chicken baseline (2,000 L nominal / 2,004 L exact at 1:500 dilution, D = 501) yields a conditional maximum-yield NPV = PHP 19,424.19 (PHP 6,041.30 at 85% shell conversion; -PHP 1,984.58 at 76%) on the 85% acid-capacity basis, equal to about 100% shell conversion (51.0552 g Ca; PHP 19,417.79 on the 51.0515 g Ca shell-limited basis, IRR = 54.63%, Payback = 19.3 mo simple / 22.2 mo discounted, VR = 46.9%, PVB/PVC = 1.28 / 1.35 undiscounted TCO; NPV = PHP 19,061.43 / Fiscal -PHP 57,242.32 with Year-0 500 VA UPS capitalization). Under the Full Simultaneous Operational Stack (2.75 h/batch labor + monsoon dehydrator + collection kit + upper DualNode + 4 discrete 12-month probes: CAPEX = PHP 19,330.50, OPEX = PHP 16,133.88/yr), chicken baseline remains positive (NPV = PHP 3,048.27, PVB/PVC = 1.04, IRR = 15.8%, switching value retention = 57.95%), establishing the tiered future-trial deployment gate (>= 54.9% for 2.5 h/batch + dehydrator; >= 56.3% for 2.75 h/batch + dehydrator; >= 58.0% Full Simultaneous Operational Stack; 48.6% only if Objective 5 shows <= 1.5 h/batch dry-season labor and solar drying avoids electric dehydration). Clean quail (88%–94% purity) returns NPV = PHP 12,846.88–18,479.09 (PVB/PVC = 1.18–1.26, simple payback 19.9–23.9 months). Clean unsalted duck (91% purity, +PHP 20.00/batch extra runtime/wash proxy across 63–89 h cycles) returns NPV = PHP 13,843.41 (PHP 17,598.21 if mass-adjusted to 140.1 g [140.0989 g before rounding]; PHP 11,336.94 under a +PHP 47.55/batch labor-explicit sensitivity combining 0.5 h extra NCR-28 wash labor at PHP 47.19 + 3x electricity at PHP 0.36, replacing the +PHP 20 proxy). Notably, unadjusted 134.2 g low-purity (75% CaCO3 stress floor) duck shell turns slightly negative (NPV = -PHP 1,175.80, PVB/PVC = 0.98) under full DualNode MOOE, proving that low-purity lots require upward mass dosing rather than fixed 134.2 g charging.
-   - **Ledger 1 (Governing DualNode v1 Research Phase Budget):** Total gross project cost is PHP 32,831.75 (Line A1 = PHP 12,246.00) and net cash requirement is PHP 30,331.75 (after PHP 2,500.00 in-kind university glassware) against PHP 32,500.00 planned funding (PHP 25,000.00 base + PHP 4,500.00 student group top-up + PHP 3,000.00 barangay counterpart, which is still only a verbal commitment), leaving PHP 2,168.25 cash headroom (PHP 1,514.93 uncommitted contingency after the PHP 1,242.50 collection kit). Adding full 30-batch triplicate EDTA validation programs for quail and duck (+60 batches / +180 titrations plus ion assays) is not affordable inside the current Ledger 1 envelope.
-   - **Recommended Thesis Position:** Retain clean waste chicken eggshell (*Gallus gallus domesticus*) as the primary feedstock for the planned empirical validation (30 paired batches + 5 commissioning/blank runs + 5 Objective 5 manual runs within PHP 32,831.75 gross / PHP 30,331.75 net cash), and position clean quail (*Coturnix japonica*) and clean unsalted duck (*Anas platyrhynchos* / *Cairina moschata*) eggshells as architecturally supported, stoichiometrically verified supplementary avian feedstocks gated for bounded pilot characterization or Phase II validation.
+**Recommendation.** Keep chicken eggshell as the only material tested in the thesis. Treat clean quail and unsalted duck shells as topics for a later study.
 
 ---
 
-## 2. Claim-vs-Verification Adjudication Table
+## 2. Chemistry
 
-Consistent molar-mass convention matching the backend server and IoT firmware: CaCO3 = 100.086 g/mol, CH3COOH = 60.052 g/mol, Ca = 40.078 g/mol, CO2 = 44.009 g/mol, NaCl = 58.44 g/mol (Na = 22.99, Cl = 35.45).
+### 2.1 Calcium from Each Shell
 
-|Claim / Topic|Independent Check|Verdict|Bounded Thesis Disposition|
-|---|---|---|---|
-|FF/CBA 51.06 g Ca baseline from 134.2 g shell and 4.0 L 4.5% w/v vinegar|Initial acid moles = 2.997402 mol HAc (60.0649 g max Ca); 85% of acid capacity = 51.0552 g Ca; 100% of 134.2 g shell at 95% purity = 51.0515 g Ca (27.01 g residual HAc). Applying 85% to shell mass would double-count to 43.3938 g Ca.|Bounded|Retain 51.06 g Ca (12.76 g/L) as 85% acid-capacity / ~100% shell-limiting ideal bound; state limiting-reagent basis explicitly.|
-|Quail (88%–94% CaCO3) and clean duck (75%–91% CaCO3) stoichiometry at 134.2 g|Quail: 47.29–50.51 g Ca (11.82–12.63 g/L), 28.62–38.28 g residual HAc. Duck: 40.30–48.90 g Ca (10.08–12.23 g/L), 33.45–59.22 g residual HAc. 140.1 g duck at 91% matches 51.05 g Ca.|Verified|Stoichiometrically feasible under clean-shell lot assay; universal 95% purity and universal Ca/CO2 factor (MgCO3 interference) withdrawn.|
-|Square-flake edge area (3/0.205 quail, 3.5/0.320 chicken, 4/0.475 mm duck)|Edge-area fraction 2L/(w+2L) gives 12.02% quail, 15.46% chicken, 19.19% duck (all exceed 5%).|Verified|Edge area is non-negligible across all three species; slab model remains a conditional hypothesis. The 0.475 mm duck thickness is an uncited assumption (cited studies measured about 0.31–0.36 mm; Kalaycı et al., 2025, quote 0.36–0.42 mm from an earlier source), so duck durations are probably overstated.|
-|Calibrated species cycle times (12 h quail, 26 h chicken, 54 h duck)|Absolute slab formula gives 0.41 h quail, 1.47 h chicken, 5.01 h duck. Rescaling from assumed 26 h chicken gives 7.29 h quail, 63.05 h washed duck, 88.66 h raw duck (thickness-squared scaling alone gives 10.67 h quail, 57.29 h duck at 0.475 mm).|Fixed|Withdraw fixed 12/26/54 h operational ETAs; report rescaled ratios strictly as conditional sensitivity hypotheses pending bench kinetic runs.|
-|Salted duck egg NaCl removal by boiling/soaking and rinse EC|At 3% shell NaCl (170 g in 4 L), stock = 501.58 mg Na/L, 773.42 mg Cl/L (1.00 mg Na/L, 1.54 mg Cl/L at 1:500 via C/(1+R)). Hypothetical case applying Mopera et al.'s 1.03% (salted egg, not shell) to 134.2 g of shell: stock = 135.94 mg Na/L, 209.62 mg Cl/L. Rinse EC does not measure NaCl identity.|Withdrawn|Strictly exclude salted (*itlog na maalat*), pidan, dyed, and balut duck shells until validated wash protocol and ion-specific Na+ / Cl- assays exist.|
-|EDTA indicator: Eriochrome Black T (EBT) for selective calcium titration|EBT at pH 10 measures total Ca + Mg hardness, not selective Ca2+; Patton-Reeder (calconcarboxylic acid, CAS 3737-95-9) at pH >= 12 is selective for Ca2+ (distinct from Calcon CAS 2538-85-4).|Fixed|Update Chapter 3, CBA, and FF to specify Patton-Reeder (CAS 3737-95-9) with blanks, matrix-spike recovery (critical for pigmented quail/duck broths), and adequate aliquot volume.|
-|Autonomous drain enabled (pH >= 5.20 drain-valve floor and T < 45.0 C)|Server and IoT run parity-matched Kalman loss filter, 7-state monitoring FSM, and 21 shared calculation primitives (physical actuation compile-time disabled). Firmware aligns the drain-valve interlock to pH >= 5.20 paired with candidate review or completed record (vs. modeled equilibrium pH 5.509 ideal / ~5.40 with the Davies correction at I ~ 0.955 M, and possibly lower because ion pairing is not modeled; replacing the older pH 5.80 floor, which even the ideal model could not reach; a real batch may still finish near or below 5.20), while over-temperature hold (T >= 45.0 °C) and streaming pH slope mode (512-sample ring) are currently IoT firmware extensions pending backend replay parity sync (where server offline replay caps samples at 500).|Fixed|Present pH >= 5.20 (candidate review or completed record) and T < 45.0 °C as fail-closed candidate safety gates awaiting hardware integration, experimental calibration, DS18B20 ATC, and Phase 2 commissioning closure before physical actuation unlocks.|
-|Ledger 2 5-year economics for clean quail and duck (24 batches/yr, 10% SDR)|Governing DualNode chicken baseline (2,000 L nominal / 2,004 L exact at 1:500, D = 501) reproduces NPV = PHP 19,424.19 (IRR = 54.63%, Payback = 19.3 mo simple / 22.2 mo discounted, VR = 46.9%, PVB/PVC = 1.28 / 1.35 undiscounted TCO; PHP 19,417.79 on 51.0515 g Ca shell-limited basis; CAPEX PHP 16,088.00 / NPV PHP 19,061.43 with Year-0 500 VA UPS). Full Simultaneous Operational Stack (CAPEX PHP 19,330.50, OPEX PHP 16,133.88/yr, 4 discrete 12-month probes) yields NPV = PHP 3,048.27, switching VR = 57.95%, establishing the tiered future-trial VR gate (>= 54.9% / >= 56.3% / >= 58.0%; 48.6% only if <= 1.5 h/batch proven). Clean quail NPV PHP 12,846.88–18,479.09; clean 91% duck NPV PHP 13,843.41 (PHP 17,598.21 mass-adjusted; PHP 11,336.94 with +0.5 h wash labor); 75% duck floor -PHP 1,175.80.|Verified|Clean unsalted quail and 91% duck give positive Ledger 2 results only under full conversion and full use of output, 75% low-purity duck requires upward mass dosing, and Ledger 1 (PHP 2,168.25 headroom) restricts thesis-phase validation to the chicken baseline.|
+**Bird eggshells are mostly calcite, a form of calcium carbonate** (Gautron et al., 2021; Kalbarczyk et al., 2022). Menglieva et al. (2024) made calcium acetate from quail eggshell in 10% acetic acid, with a yield of 76%.
+
+Shell quality differs by species, age, color, and lot. This has been shown for duck shells (Zhang et al., 2022; Fu et al., 2023; Wang et al., 2025) and quail shells (Nowaczewski et al., 2025). Table 1 shows how purity changes the most calcium that a standard batch of 134.2 g of shell and 4.0 L of vinegar can give.
+
+**Table 1**
+
+*Calculated Calcium per Batch*
+
+| Shell | Assumed purity | Calcium (g) | Concentration (g Ca/L) | Acetic acid left (g) |
+| --- | ---: | ---: | ---: | ---: |
+| Chicken | 95% | 51.05 | 12.76 | 27.01 |
+| Quail | 88% to 94% | 47.29 to 50.51 | 11.82 to 12.63 | 28.62 to 38.28 |
+| Duck | 75% to 91% | 40.30 to 48.90 | 10.08 to 12.23 | 33.45 to 59.22 |
+
+*Note.* The other papers round the chicken figure to 51.06 g. The 75% duck value is a stress case and not a measured purity. Kalaycı et al. (2025) report about 94% calcium carbonate for the shells they studied.
+
+A batch of duck shell at 91% purity would need 140.1 g of shell to match the calcium from chicken shell.
+
+**Magnesium is a second concern.** Shells may contain about 1% magnesium carbonate (Kalaycı et al., 2025). It also releases carbon dioxide but gives no calcium, so the scale would show slightly too much calcium. The shell assay must check for it.
+
+**Titration.** The method uses the Patton-Reeder indicator at pH 12 or higher, which responds to calcium and not to magnesium. A similar standard method uses other indicators (U.S. Environmental Protection Agency, 1983), so blanks and samples with added calcium are needed. This matters more for colored quail and duck solutions.
+
+### 2.2 Reaction Time
+
+**Thicker shells should take longer to dissolve.** Table 2 scales an assumed 26-hour chicken batch by shell thickness and by assumed values for how fast the acid moves through the shell. These times are untested and must not be used for scheduling.
+
+**Table 2**
+
+*Calculated Reaction Times*
+
+| Shell | Assumed thickness (mm) | Share of surface on flake edges | Scaled time (hours) |
+| --- | ---: | ---: | ---: |
+| Quail | 0.205 | 12.02% | 7.29 |
+| Chicken | 0.320 | 15.46% | 26 (assumed) |
+| Duck, washed | 0.475 | 19.19% | 63.05 |
+| Duck, unwashed | 0.475 | 19.19% | 88.66 |
+
+*Note.* Scaling by thickness alone gives 10.67 hours for quail and 57.29 hours for duck. A formula without scaling gives only 0.41, 1.47, and 5.01 hours for quail, chicken, and duck, so it cannot be used without calibration.
+
+**The duck times are probably too long.** The 0.475 mm thickness is an assumption without a source. The cited duck studies measured about 0.31 to 0.36 mm, and Kalaycı et al. (2025) quote 0.36 to 0.42 mm from an earlier source. On the other hand, a starting point of 29 hours, as in the stirred batches of Silva et al. (2026), would make all the times about 12% longer.
+
+**The outer coating of the shell is also uncertain.** It has been described for chicken eggs (Kulshreshtha et al., 2021; Mahato et al., 2024) and studied in waterfowl for its effect on bacteria (Wellman-Labadie et al., 2008, 2010). None of these studies measured how it affects dissolving in acid.
+
+If duck batches do run for 63 to 89 hours, three limits would be passed: the 55.56-hour batch limit, the 30-hour load-cell test, and, for unwashed shell, the 68 hours of stored readings. Evaporation errors and the chance of a power outage would also increase.
+
+### 2.3 Salted Duck Eggs
+
+**Salted duck eggs are common in the Philippines, so they must be kept out on purpose.** The country had about 14.13 million ducks as of March 31, 2025 and produced 12.5 thousand metric tons of duck eggs in the first quarter (Philippine Statistics Authority [PSA], 2025). Many of these eggs are salted or sold as *balut*.
+
+Salted eggs contained 1.03% salt in one Philippine study (Mopera et al., 2021), and salt passes through the shell during curing (Kaewmanee et al., 2009; Li et al., 2022; Wongnen et al., 2023; Wang et al., 2024). The salt content of the shell itself is not known. Table 3 shows two assumed cases.
+
+**Table 3**
+
+*Calculated Salt in the Product*
+
+| Assumed case | Sodium in product (mg/L) | Chloride in product (mg/L) | After 1:500 dilution (mg/L) |
+| --- | ---: | ---: | --- |
+| 3% salt in 170 g of shell | 501.58 | 773.42 | 1.00 sodium; 1.54 chloride |
+| 1.03% salt in 134.2 g of shell | 135.94 | 209.62 | 0.27 sodium; 0.42 chloride |
+
+The diluted amounts are small. Even so, a conductivity check of the rinse water cannot prove that salt has been removed, because it does not identify which salt is present. These shells stay excluded until a washing method and separate sodium and chloride tests have been proven.
 
 ---
 
-## 3. Server and IoT Algorithm Cross-Examination Discrepancy Matrix
+## 3. Software Check
 
-|Domain|Prior Manuscript Text|Backend Server / IoT Firmware Reality|Classification|Action Taken|
-|---|---|---|---|---|
-|Quail & duck feedstock scope|*Chapters 1–3* (Sec. 1.4.2), *Cost-Benefit Analysis*, *Financial Feasibility Study*, *Market Feasibility Study*, *Operational Feasibility Study*, and *IoT Hardware Specification* flatly excluded duck and quail.|Server math module and IoT algorithm library implement species-agnostic stoichiometry and flake-edge, species-scaling, and salt-dilution primitives, while gating operational presets pending multi-species empirical validation.|Manuscript-Stale|Updated manuscripts to separate primary chicken validation from gated supplementary clean quail/duck support, while keeping salted/balut duck shells excluded.|
-|Endpoint FSM and automatic actuation|Proposal, *Chapters 1–3*, *Technical Feasibility Study*, *IoT Hardware Specification*, and commissioning reports described live automatic solenoid drain.|Exact 7-state monitoring FSM (boot-safe, idle-safe, monitoring, candidate review, hold review, latched fault, completed record) with physical actuation compile-time disabled and all automatic actuator permissions forced false; over-temperature hold (45.0 °C) and streaming mode (512-sample pH slope ring) are IoT extensions pending backend replay parity sync (500-sample cap).|Implementation-Gap|Bounded manuscript text to distinguish parity-matched Kalman filter, FSM, and 21 calculation primitives from IoT firmware extensions and target automated architecture pending hardware, experimental, DS18B20 ATC, and Phase 2 commissioning closure.|
-|Safety thresholds (pH >= 5.20, T < 45.0 C)|Historical drafts treated pH >= 5.80 as an installed automation default.|Firmware drain-valve interlock enforces pH >= 5.20 (candidate review or completed record), which removes the conflict with the ideal pH 5.509 (~5.40 Davies I ~ 0.955 M) in the model only, since a real batch may finish near or below 5.20, while automatic physical actuation remains locked.|Resolved|Updated manuscripts to match pH >= 5.20 (~0.20 pH modeled Davies margin; the measured pH decides release, including for manual draining) and T >= 45.0 °C over-temperature hold, gated on proposed ADS1115 + 2:1 divider I2C integration, DS18B20 ATC, and titration and seedling-test validation.|
-|Hardware topology & peripherals|Legacy drafts specified SingleNode integrated 5-inch ESP32-S3-N16R8, SEN0161 + ADS1115, PCF8574, no agitator/level/BLE.|IoT firmware designates split DualNode (Node 1 PH-4502C, PWM agitator GPIO 14, gated E-stop GPIO 8, FSPI MicroSD + Node 2 4-inch ST7796S SPI HMI with NimBLE BLE GATT relay; Line A1 = PHP 12,246.00) as governing v1, retaining legacy SingleNode (Line A1 = PHP 9,746.00) as reference; ADS1115 remains proposed (Node 1 declares zero I2C pins; PCF8574 is legacy-SingleNode-only / N/A on DualNode).|Reconciled|Adopted DualNode (Line A1 = PHP 12,246.00, CAPEX = PHP 14,588.00) across *Financial Feasibility Study*, *Cost-Benefit Analysis*, *Chapters 1–3*, and *IoT Hardware Specification*.|
-|EDTA complexometric indicator|*Chapters 1–3* (Table 3.4.1) and *Cost-Benefit Analysis* previously specified Eriochrome Black T (EBT).|Calcium-selective Patton-Reeder (calconcarboxylic acid, CAS 3737-95-9) at pH >= 12 is specified for Ca2+. U.S. Environmental Protection Agency (EPA, 1983) Method 215.2 is an EDTA titration at pH 12 to 13 that names murexide or Eriochrome Blue Black R, so Patton-Reeder is a change that must be verified with standards, blanks, and matrix spikes (not EBT total Ca+Mg, not Calcon CAS 2538-85-4).|Manuscript-Stale|Updated *Chapters 1–3*, *Cost-Benefit Analysis*, and *Financial Feasibility Study* to Patton-Reeder indicator with blank and matrix-spike controls.|
-|Calibration log provenance|*Chapters 1–3* and *Technical Feasibility Study* previously cited full calibration and 30 h creep characterization.|IoT calibration logs document bench native-ADC records, disputed 300.8 g mass-standard certificate, storage-cap pH checks, and 21 DS18B20 cycles; 30 h creep and extended 90 h duck creep remain open.|Evidence-Blocked|Preserved calibration targets as pre-validation commissioning requirements rather than completed certificates.|
+**The software can already accept other shells.** The server and the reactor use the same equations, filter, and seven-state monitor. A batch is described by shell mass, carbonate content, acid strength, and vinegar volume, so no new equations are needed.
+
+**Quail and duck settings stay turned off until they have been tested.** The two programs also differ in two ways. The 45.0 °C hold and the long-batch mode exist only in the reactor, and the server's checking tool accepts at most 500 readings at a time. These must be matched as part of the remaining software work.
+
+The same safety limits apply to every shell: release only at pH 5.20 or higher and below 45.0 °C, with the measured pH deciding. The actuators remain locked. The remaining hardware and software work is listed in Chapters 1 to 3, Table 3.7.2.
 
 ---
 
-## 4. Five-Year Deployed Unit Sensitivity Summary (Ledger 2)
+## 4. Cost
 
-Assumptions matching the *Financial Feasibility Study* and *Cost-Benefit Analysis* (Section 9.2, governing DualNode v1): CAPEX = PHP 14,588.00 (Year 0, assuming an existing municipal 500 VA UPS—never a bare AVR; greenfield Year-0 500 VA UPS capitalization raises CAPEX to PHP 16,088.00, lowers Cash MOOE to PHP 10,773.17/yr, and adjusts Base Economic NPV to PHP 19,061.43 / Fiscal -PHP 57,242.32), Cash MOOE = PHP 11,073.17/yr, base Economic OPEX = PHP 14,470.67/yr (PHP 14,470.6658/yr unrounded, including strictly 12-month pH-probe replacement / 4 probes over 5 yr), Year-3 solenoid PHP 420.00, 24 batches/yr, 10% SDR, 60% *ex-ante* value retention (PHP 19.20/g Ca, 2,000 L nominal / 2,004 L exact ready-to-use 1:500 spray per batch, D = 501). Primary discounted benefit-to-cost ratio (PVB/PVC) is 1.28 (1.35 undiscounted gross benefit over 5-year TCO PHP 87,361.33). These are conditional maximum-yield figures. All values use the PHP 32.00/g Ca comparator price, which assumes a 3.0% w/v calcium label; the *Cost-Benefit Analysis* (Section 8.4) shows the effect of the maker's 2.85% figure on the chicken baseline. Note that the chicken baseline at 85% of acid capacity, about 100% shell conversion (51.0552 g Ca/batch), gives NPV = PHP 19,424.19, whereas the 40.078 / 100.086 shell-limited stoichiometric basis (51.0515 g Ca/batch) used below gives NPV = PHP 19,417.79 (a 0.0037 g / PHP 6.40 rounding/basis difference).
+**In the best case, clean quail and duck shells could still give an economic gain.** Table 4 uses the same method as the Financial Feasibility Study and the Cost-Benefit Analysis (Section 9.2). It assumes one unit, 24 batches per year for five years, a 10% discount rate, a unit cost of ₱14,588.00, and calcium valued at ₱19.20 per gram, which is 60% of the commercial price.
 
-- **Chicken baseline (134.2 g, 95% CaCO3 — 85% of acid capacity, about 100% shell conversion, 51.0552 g Ca):** Gross PHP 23,526.24/yr, OPEX PHP 14,470.67/yr, Net PHP 9,055.57/yr, NPV PHP 19,424.19, PVB/PVC = 1.28 (1.35 undisc. TCO), IRR 54.63%, Payback 19.3 mo simple (22.2 mo discounted), Switching VR 46.9%. (*Shell-limited 51.0515 g Ca:* Gross PHP 23,524.55/yr, Net PHP 9,053.88/yr, NPV PHP 19,417.79.) Under the Full Simultaneous Operational Stack (2.75 h/batch labor + monsoon dehydrator + collection kit + upper DualNode + 4 discrete 12-month probes in Years 1–4: CAPEX = PHP 19,330.50, OPEX = PHP 16,133.88/yr), chicken baseline yields NPV = PHP 3,048.27 (PVB/PVC = 1.04, IRR = 15.8%, switching VR = 57.95% / PHP 18.54/g Ca; or PHP 2,685.50 / 58.19% with Year-0 500 VA UPS capitalization), establishing the tiered future-trial deployment gate (>= 54.9% for 2.5 h/batch + dehydrator; >= 56.3% for 2.75 h/batch + dehydrator; >= 58.0% Full Simultaneous Operational Stack; 48.6% only if Objective 5 shows <= 1.5 h/batch dry-season labor and solar drying avoids electric dehydration).
-- **Clean quail high (134.2 g, 94% CaCO3, 50.5142 g Ca, +PHP 0/batch):** Gross PHP 23,276.92/yr, OPEX PHP 14,470.67/yr, Net PHP 8,806.26/yr, NPV PHP 18,479.09, PVB/PVC = 1.26, IRR 52.7%, Payback 19.9 mo simple (22.9 mo discounted), Switching VR 47.4%.
-- **Clean quail low (134.2 g, 88% CaCO3, 47.2898 g Ca, +PHP 0/batch):** Gross PHP 21,791.16/yr, OPEX PHP 14,470.67/yr, Net PHP 7,320.49/yr, NPV PHP 12,846.88, PVB/PVC = 1.18, IRR 40.6%, Payback 23.9 mo simple (28.4 mo discounted), Switching VR 50.7%.
-- **Clean unsalted duck Plain (134.2 g, 91% CaCO3, 48.9020 g Ca, +PHP 20.00/batch power/wash):** Gross PHP 22,534.04/yr, OPEX PHP 14,950.67/yr, Net PHP 7,583.37/yr, NPV PHP 13,843.41, PVB/PVC = 1.19, IRR 42.8%, Payback 23.1 mo simple (27.2 mo discounted), Switching VR 50.3%.
-- **Clean unsalted duck mass-adjusted (140.1 g [140.0989 g before rounding], 91% CaCO3, 51.0515 g Ca, +PHP 20.00/batch):** Gross PHP 23,524.55/yr, OPEX PHP 14,950.67/yr, Net PHP 8,573.88/yr, NPV PHP 17,598.21, PVB/PVC = 1.25, IRR 50.8%, Payback 20.4 mo simple (23.5 mo discounted), Switching VR 48.2%.
-- **Clean unsalted duck labor-explicit (134.2 g, 91%, +PHP 47.55/batch = 0.5 h extra wash labor PHP 47.19 under NCR-28 + 3x electricity PHP 0.36, replacing the +PHP 20 proxy):** Gross PHP 22,534.04/yr, OPEX PHP 15,611.87/yr, Net PHP 6,922.17/yr, NPV PHP 11,336.94, PVB/PVC = 1.15, IRR 37.3%, Payback 25.3 mo simple (30.3 mo discounted), Switching VR 52.0%.
-- **Clean unsalted duck low-purity stress floor (134.2 g, 75% CaCO3, 40.3038 g Ca, +PHP 20.00/batch):** Gross PHP 18,572.01/yr, OPEX PHP 14,950.67/yr, Net PHP 3,621.35/yr, NPV -PHP 1,175.80, PVB/PVC = 0.98, IRR 6.8%, Payback 48.3 mo simple (not achieved discounted within 5 yr), Switching VR 61.0%.
+**Table 4**
+
+*Five-Year Economic Results by Shell Type*
+
+| Case | Calcium per batch (g) | Yearly net gain (₱) | Net present value (₱) | Internal rate of return | Payback (months) | Break-even value retention |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Chicken, 95% purity | 51.0515 | 9,053.88 | 19,417.79 | 54.6% | 19.3 | 46.9% |
+| Quail, 94% purity | 50.5142 | 8,806.26 | 18,479.09 | 52.7% | 19.9 | 47.4% |
+| Quail, 88% purity | 47.2898 | 7,320.49 | 12,846.88 | 40.6% | 23.9 | 50.7% |
+| Duck, 91% purity | 48.9020 | 7,583.37 | 13,843.41 | 42.8% | 23.1 | 50.3% |
+| Duck, 91%, using 140.1 g of shell | 51.0515 | 8,573.88 | 17,598.21 | 50.8% | 20.4 | 48.2% |
+| Duck, 91%, with extra washing labor | 48.9020 | 6,922.17 | 11,336.94 | 37.3% | 25.3 | 52.0% |
+| Duck, 75% purity (stress case) | 40.3038 | 3,621.35 | -1,175.80 | 6.8% | 48.3 | 61.0% |
+
+*Note.* Break-even value retention is the share of the commercial price at which the unit neither gains nor loses. Duck cases add ₱20.00 per batch for longer running time and washing, except the labor case, which adds ₱47.55. The other cost papers use 51.0552 g for chicken, which gives ₱19,424.19. The ₱6.40 difference comes only from rounding.
+
+**These are upper limits.** They assume that all of the shell dissolves and that all output replaces purchased fertilizer. If only 85% of chicken shell dissolved, the net present value would fall to ₱6,041.30, and at 76% it would be -₱1,984.58. The commercial price also assumes a label of 3.0% calcium. The Cost-Benefit Analysis (Section 8.4) shows the effect of the maker's 2.85% figure.
+
+**Low-purity duck shell loses money** unless more shell is used in each batch. This is another reason to assay every lot.
+
+**The research budget is only enough for chicken shell.** The study costs ₱32,831.75, or ₱30,331.75 in cash, against planned funding of ₱32,500.00. This includes ₱3,000.00 from the barangay that is only a verbal commitment. Testing quail and duck in the same way would add 60 batches and 180 titrations, plus salt tests.
 
 ---
 
-## 5. Crossref- and OpenAlex-Verified APA 7th References (Zero Retractions Verified 2026-11-28)
+## 5. What a Later Study Would Need
 
-### 5.1 Primary Verified Supporting Studies (2021–2026)
+1. An assay of calcium carbonate, magnesium, and membrane for each lot of shell.
+2. Measured reaction times without stirring.
+3. A load-cell test longer than 90 hours before any duck batch.
+4. Titrated batches for each species.
+5. Motor stall protection, because shell hardness varies.
+6. For salted shells, a proven washing method with sodium and chloride tests.
+
+---
+
+## References
 
 Fu, K., Zheng, D., Xiao, Z., Chen, Y., Wang, L., Lian, S., Li, A., & Wu, X. (2023). Correlations between organic matrix and eggshell properties of 3 kinds of eggshells in Muscovy duck (*Cairina moschata*). *Poultry Science*, *102*(9), Article 102836. https://doi.org/10.1016/j.psj.2023.102836
 
@@ -104,7 +169,7 @@ Wongnen, C., Panpipat, W., Saelee, N., Rawdkuen, S., Grossmann, L., & Chaijan, M
 
 Zhang, Y., Deng, Y., Jin, Y., Wang, S., Huang, X., Li, K., Xia, W., Ruan, D., Wang, S., Chen, W., & Zheng, C. (2022). Age-related changes in eggshell physical properties, ultrastructure, calcium metabolism-related serum indices, and gene expression in eggshell gland during eggshell formation in commercial laying ducks. *Poultry Science*, *101*(2), Article 101573. https://doi.org/10.1016/j.psj.2021.101573
 
-### 5.2 Other Supporting / Foundational Studies (Pre-2021)
+### Earlier Supporting Studies (Before 2021)
 
 Kaewmanee, T., Benjakul, S., & Visessanguan, W. (2009). Effect of salting processes on chemical composition, textural properties and microstructure of duck egg. *Journal of the Science of Food and Agriculture*, *89*(4), 625–633. https://doi.org/10.1002/jsfa.3492
 

@@ -2,252 +2,262 @@
 
 *Eggsfert: An IoT-Based Smart Reactor for Converting Waste Eggshells into Liquid Calcium Fertilizer with Automated Concentration Measurement*
 
-**Study Stage (Pre-Commissioning Proposal):** initial-baseline edge firmware, IEEE-754 binary64 stoichiometry, CWNA Kalman filtering, 7-state monitoring FSM, microSD FIFO logging, and FastAPI/PostgreSQL ingestion are verified against source code. Physical integration, ADS1115/ATC wiring, wet EDTA titration, kinetic calibration, and the four-week 50-pot tomato seedling test remain unexecuted Phase 2 deliverables.
-
 ---
 
-This study evaluates pre-commissioning technical feasibility for **Eggsfert**, an IoT smart reactor converting waste chicken eggshells (*Gallus gallus domesticus*) and 4.5% w/v Philippine cane vinegar (*Suka ng Tubo*) into liquid calcium acetate fertilizer with an estimated concentration that is checked by titration. Technical feasibility is assessed across four engineering pillars:
+This study asks whether **Eggsfert** can be built and made to work. Eggsfert is an Internet of Things (IoT) reactor that turns waste chicken eggshells and 4.5% w/v cane vinegar into liquid calcium acetate fertilizer and estimates its calcium concentration, which is then checked by titration.
 
-1. **Edge Autonomy:** Local ESP32-S3 state estimation and 7-state FSM gating independent of cloud connectivity, under monitoring-only actuation lockout.
-2. **Stoichiometry & Soft Sensing:** Gravimetric CO2 tracking (0.9107 g Ca / g CO2) with bounded evaporation, dissolved CO2, vibration, thermal drift, and pH noise.
-3. **Safety Interlocks:** CWNA Kalman filtering paired with fail-closed 45.0 °C thermal and pH >= 5.20 drain-valve safety gates.
-4. **Offline & Agronomic Safety:** Durable microSD buffering and conservative 1.15x floor-rounded dilution guidance pending EDTA validation and the seedling test.
+The project is at the proposal stage. The basic software has been written and checked, but no batch, titration, or plant test has been run. The study covers the system design, the measurement method and its errors, safety, data storage, dosing, risks, and the tests that will decide whether the design works.
 
 ---
 
 **Executive Summary**
 
-- **DualNode v1 Architecture & Edge Autonomy:** Governing v1 **DualNode** pairs radio-free Node 1 (ESP32-S3-DevKitC-1 N16R8) with Node 2 (4.0-inch ST7796S HMI, authenticated NimBLE 5.0 BLE, TLS HTTPS over 460,800 bps CRC16 UART1) with zero pin collisions (Ledger 1 A1 PHP 12,246.00; deployed unit CAPEX PHP 14,588.00), resolving legacy SingleNode GPIO 18/38 conflicts. Running control on the edge device, without relying on the cloud, follows the general approach of Guo et al. (2024).
-- **Stoichiometry & Apparent Mass-Loss Soft Sensing:** Reacting 134.2 g chicken shell (95% CaCO3) in 4.0 L cane vinegar (4.5% w/v) yields up to 51.0515 g Ca (12.76 g Ca/L) and 56.06 g CO2 over ~29 h at 1,000 rpm (Silva et al., 2026); the duration without stirring is unmeasured. A CWNA Kalman filter tracks mass loss, pending rate-limit tuning (from measured end-of-reaction and blank-run rates) and evaporation calibration.
-- **Safety Interlocks & Monitoring Lockout:** Physical actuation stays compile-time locked disabled (monitoring-only actuation lockout) until DualNode hardware, ADS1115 with 2:1 divider, DS18B20 ATC, HMI completion wiring, and validation gates close. Edge firmware enforces a 45.0 °C thermal hold and a separate pH >= 5.20 drain-valve floor beneath the modeled equilibrium (pHeq ~ 5.51 ideal, ~ 5.40 with the Davies correction). The model leaves out calcium-acetate ion pairing, which could lower the pH to about 5.20 with an assumed association constant, so no margin is guaranteed and the measured pH decides release.
-- **Offline Resilience & Dilution Validation:** A 4,096-record microSD FIFO (~68.27 h at 60 s) advances only after HTTP 200 PostgreSQL commit, requiring non-volatile sequence/batch persistence and 500 VA UPS backup. Dilution applies 1.15x floor-rounded dosing, gated by 30-batch Patton-Reeder EDTA titration (<= 10% MAPE) and a four-week 50-pot RCBD tomato seedling test.
+- **The design is feasible on paper.** It uses low-cost parts that are easy to buy. The reactor parts cost ₱12,246.00, and a unit with its calibration kit costs ₱14,588.00.
+- **The method rests on simple chemistry.** Dissolving eggshell releases carbon dioxide, so the weight lost shows how much calcium has dissolved. A full batch gives up to 51.06 g of calcium (12.76 g Ca/L) and releases about 56.06 g of carbon dioxide.
+- **The main technical risk is measurement error.** Evaporation and dissolved carbon dioxide are each large enough to break the 10% accuracy target if they are not corrected. Both corrections must come from our own commissioning runs.
+- **The reactor only monitors in this version.** The crusher, agitator, pump, and drain valve stay locked. People load, mix, and drain by hand, and a batch is released only at pH 5.20 or higher and below 45.0 °C.
+- **Feasibility is not yet proven.** That depends on the 30-batch accuracy test and the four-week tomato seedling test.
 
 ---
 
 **1. System architecture**
 
-Figure 1 illustrates the four-tier Eggsfert hardware, edge-controller, network-relay, and cloud-persistence architecture.
+**The reactor measures and stores data by itself, and the cloud only receives copies.** A lost internet connection therefore does not stop a batch. This follows the general approach of Guo et al. (2024). Figure 1 shows the four layers.
+
+**Figure 1**
+
+*Four-Layer Eggsfert Architecture*
 
 ```mermaid
 flowchart TB
-    subgraph Physical["Physical & Edge Layer (Governing v1 DualNode: Node 1 ESP32-S3-DevKitC-1 N16R8)"]
-        S["Sensors: 5 kg Load Cell + HX711 (10/80 Hz), pH (PH-4502C / ADS1115 + 2:1 Div), DS18B20"] -->|"100 Hz Poll / 0.5 Hz (2 s) HMI / 60 s Persistent Log"| DSP["5-Point Median + CWNA Kalman Filter + Streaming Replay (pH Window 512, Over-Temp >= 45 C) + 7-State FSM"]
-        DSP -->|"60 s Persistent Log + Start (Completion Unwired: HMI Gate)"| SD["MicroSD-Primary Batch Logger: Bounded FIFO (4096 Rec, Safe Compaction) / 50-Rec RAM Fallback (50 min)"]
+    subgraph Physical["Physical layer: the reactor"]
+        S["Load cell, pH probe, temperature probe"] --> C["Controller board: filters readings, tracks the batch, checks safety"]
+        C --> SD["Memory card: one record per minute"]
+        C <--> H["Display board: touch screen and network connection"]
     end
-
-    subgraph Net["Edge HMI & Gateway Layer (Node 2 ESP32-S3-DevKitC-1 N16R8: Wi-Fi 2.4 GHz / Authenticated BLE Relay)"]
-        HMI["Node 2 4.0-in ST7796S LVGL HMI (UART1 460.8 kbps CRC16)"] <-->|"On-Node UI & Gateway Queue (Start / Emergency Hold / Status)"| GW["Node 2 Cloud Sync (256 KiB PSRAM, TLS 1.2+ HTTPS) / BLE Gateway (NimBLE 5.0)"]
+    subgraph Net["Network layer"]
+        W["Encrypted Wi-Fi connection"]
     end
-
-    subgraph Cloud["Cloud Application Layer (FastAPI + PostgreSQL 17)"]
-        API["FastAPI Backend (Argon2id + Opaque Sessions + Device Bearer)"] -->|"Commit Telemetry Record Before ACK"| DB["PostgreSQL 17 Persistence & Batch Analytics"]
+    subgraph Cloud["Cloud application layer"]
+        API["Server and database"]
     end
-
-    subgraph UI["User-Facing Layer"]
-        MOB["Web Admin (React 19) & Target Mobile Clients (Dilution Ratio)"]
+    subgraph UI["User-facing layer"]
+        WEB["Web dashboard"]
+        MOB["Planned mobile application, printed labels, dosing cards"]
     end
-
-    DSP -->|"Advisory State Only (UART1 460.8 kbps CRC16; Actuation Disabled; Drain Floor pH >= 5.20)"| HMI
-    SD -->|"UART1 Log Record Frame"| GW
-    GW -->|"TLS HTTPS Durable Telemetry Ingestion Endpoint"| API
-    API -->|"HTTP 200 Durable Commit + CRC32 Match"| GW
-    GW -->|"Log ACK Advances SD Cursor"| SD
-    GW -.->|"Stateless Parity Check: Algorithm Replay Endpoint (<= 500 Samples); Target: MQTTS"| API
-    DB -->|"HTTPS REST"| MOB
+    H --> W --> API
+    API -.->|"Confirms each saved record"| H
+    API --> WEB
+    API --> MOB
 ```
 
-*Figure 1. Four-tier Eggsfert architecture separating durable telemetry ingestion (advancing the microSD FIFO cursor only after HTTP 200 commit) from stateless algorithm replay and target MQTTS extensions. Endpoint evaluation runs on Node 1 without autonomous drain commands. Live completion-recording UI/IPC wiring awaits the HMI commissioning gate, 45.0 °C thermal hold and 512-sample streaming mode await backend parity sync (500-sample server cap), and Node 2 relays authenticated BLE commands using pre-flashed read-only NVS credentials.*
+The reactor has two controller boards. The first has no radio and handles only the sensors, safety checks, and memory card. The second runs the touch screen and the network connection. Separating them keeps screen and Wi-Fi work from disturbing the measurements.
 
-**Hardware, Evidence, and Commissioning Release Gates:** Physical actuation remains locked disabled (monitoring-only actuation lockout) until all five applicable DualNode hardware gates, DS18B20 ATC, experimental validation gates, and commissioning gates close. Installation at the barangay follows the conditions in Table 3.7.2 of Chapters 1 to 3:
+**What exists now and what remains.** Table 1 separates finished work from planned work.
 
-| **Gate / Milestone** | **Engineering / Evidence Scope & Disposition** |
-| --- | --- |
-| **Hardware Gate 1: pH Acquisition & Divider** | PCB/BOM sign-off and precision 2:1 voltage divider (0–2.50 V) + ADS1115 I2C pH acquisition (SDA/SCL pins and driver currently Proposed on Node 1), paired with DS18B20 ATC. |
-| **Hardware Gate 2: Load-Cell Span & Capacity** | Gross/dynamic load capacity and calibrated 0–5 kg multi-point operating range (prior bench run verified only 300.8 g). |
-| **Hardware Gate 3: Venting & Containment** | Gas/foam venting, headspace freeboard, and receiving-vessel containment procedure (5.0 L vessel, 4.0 L working charge). |
-| **Hardware Gate 4: Crusher Stall & Shutdown** | Crusher motor-current stall detection, valve position feedback, and independent hardware shutdown (no stall sensor in v1). |
-| **Hardware Gate 5: Relay Fault & E-Stop** | Separately powered relay fault behavior, power sequencing, and physical NC emergency-stop input (GPIO 8, hardware not yet installed). |
-| **Hardware Gate 6: Legacy SingleNode Expander** | Concurrent wiring via PCF8574 I2C relay expander + PCB trace cuts on GPIO 18/38; applies to **legacy SingleNode only** (**N/A on DualNode**, zero pin collisions). |
-| **Experimental Gate 1: Reagent Assay** | Total acidity, composition, density, and lot characterization for 4.5% w/v Philippine cane vinegar. |
-| **Experimental Gate 2: Feedstock Assay** | Dry carbonate fraction and acid-consuming impurities versus the 95% CaCO3 chicken eggshell baseline. |
-| **Experimental Gate 3: Load-Cell Creep & Tuning** | Gain, noise, thermal drift, 30 h (>90 h duck) creep, motion-flag wiring, quiescent vs. 1,000 rpm stirred runs (Silva et al., 2026; 200,000 s timeout risk), and Kalman rate-limit tuning (from measured end-of-reaction and blank-run rates). |
-| **Experimental Gate 4: pH & Evaporation** | Buffer calibration, ADS1115 + 2:1 divider gain, DS18B20 Nernst ATC, electrode fouling, and blank-run evaporation calibration. |
-| **Experimental Gate 5: Aqueous CO2 & Nuisance Bounds** | Evaporation, the combined correction R of Chapter 3 (mainly dissolved CO2, with small aerosol and drift terms), and the liquid-volume check gating live calcium estimates. |
-| **Experimental Gate 6: Kinetics & Endpoint** | Reactor geometry, wetting, agitation, kinetic identification (Arrhenius, scalar recursive least squares, ETA), and Kalman endpoint verification. |
-| **Experimental Gate 7: EDTA Titration Validation** | Triplicate Patton-Reeder (CAS 3737-95-9, pH >= 12) EDTA titration matrix recovery, blanks/spikes, <= 10% MAPE over 30 paired batches, and empirical kσ dilution check. |
-| **Experimental Gate 8: Leaf-Safety & Application-Route Test** | Formulation, product pH/EC, and the replicated four-week Objective 7 RCBD tomato seedling test (50 pots planned; 40 if the commercial spray is dropped) comparing leaf spray with soil application at equal calcium. Fruit yield and value retention need a future full-season trial. |
-| **Experimental Gate 9: Multi-Species Exclusion/Validation** | Supplementary clean quail, clean unsalted duck, and salted/*balut* exclusion/validation (disabled until separately validated). |
-| **Experimental Gate 10: Archival Provenance** | Server roadmap gate for unverified upstream extracts and historical simulation claims (separate from firmware actuation gates). |
-| **Commissioning Gate: HMI Calibration & Completion** | Wire Node 2 runtime 4.01/7.00 pH and load-cell calibration (replacing 1.0 / 0.0 mV defaults; adding 85–105% Nernst slope guard) and wire the recorded-completion command and live callers (currently 0 callers). |
-| **Commissioning Gate: Non-Volatile Sequence & Batch ID** | Persist Node 1 sample sequence and Node 2 monotonic batch IDs in non-volatile storage across reboots to prevent HTTP 409 head-of-line SD sync stalls. |
-| **Commissioning Gate: Power Resilience & Cold-Reboot** | True 500 VA UPS (~2–4 h practical ride-through after 5–10 W tare and 2–3 yr SLA fade), local-LAN clock sync (bypassing silent public NTP block), and cold-reboot recovery. |
+**Table 1**
 
----
+*Current Status of the System*
 
-**2. Soft sensing, stoichiometry, and sensor physics limitations**
-
-The reaction follows the stoichiometric acid-carbonate balance (molar masses: CaCO3 = 100.086, CH3COOH = 60.052, CO2 = 44.009, Ca = 40.078 g/mol):
-
-CaCO3(s) + 2 CH3COOH(aq) -> Ca(CH3COO)2(aq) + H2O(l) + CO2(g)
-
-Each mole of evolved CO2 (44.009 g) corresponds to 1 mol of dissolved Ca2+ (40.078 g, or 0.9107 g Ca / g CO2). Processing 134.2 g dried chicken shell (95% CaCO3, 1.2738 mol) in 4.0 L cane vinegar (4.5% w/v, 2.9974 mol, 180.00 g CH3COOH) yields up to 51.0515 g Ca (12.76 g Ca/L) and 56.06 g CO2, leaving 27.01 g unreacted acetic acid (15.01% of charge; 17.66% stoichiometric excess). Seven physical failure modes must be bounded:
-
-| **Threat to the estimate** | **Physical mechanism and quantitative impact** | **Implemented baseline vs. target mitigation (Phase 2 Calibration Gates)** |
+| Part | Ready now | Still to be done |
 | --- | --- | --- |
-| **1. Evaporation counted as CO2** | Over the ~29 h 1,000 rpm stirred benchmark (Silva et al., 2026), water and volatile acetic acid (Hsieh et al., 2026) evaporate continuously via rEvap = 1000 × A × h × (fSol × es(Tliq) − RH × es(Tamb)), where rEvap is the evaporative mass-loss rate (g/s), 1000 converts kg/s to g/s, A is exposed liquid surface area (m²), h is the mass-transfer coefficient (kg/(m²·s·kPa)), fSol is the dimensionless solution vapor-pressure depression factor, es(Tliq) and es(Tamb) are saturation vapor pressures at liquid and ambient temperatures (kPa), and RH is dimensionless relative humidity (0–1). Even a 0.2 g/h synthetic rate accumulates **5.8 g over 29 h (10.3% of 56.06 g CO2)**, enough by itself to exceed <= 10% MAPE, and reaches 11.11 g (19.8%) at the 55.56 h timeout. | **Target:** Matched-stirring blank-run evaporation calibration (plus optional DHT22/SHT31 ambient T/RH) subtracted as ΔmCO2(k) = ΔmTotal(k) − ∫0..k rEvap dτ. **Current Firmware:** Evaporation helper is unwired; replay passes raw baseline minus median mass, keeping live calcium unavailable. |
-| **2. Aqueous CO2 supersaturation (early-batch lag)** | By Henry's law (Hcp ~ 3.3×10⁻⁴ mol/(m³·Pa)), 4.0 L at 1 atm CO2 dissolves ~0.0334 mol/L, retaining **~5.88 g CO2** (~10.5% of 56.06 g) in solution before degassing. Bicarbonate adds to this, for a total of about 6.5 to 7.0 g at pH 5.2 to 5.5 (pKa 6.35 and an assumed bicarbonate activity coefficient of 0.72; 6.3 to 6.7 g if activity is ignored). | **Impact:** Gravimetric loss underestimates dissolved Ca until the CO2 escapes; at the endpoint any CO2 still in solution has the same effect. The combined correction R in Equation (4) of Chapter 3, measured in the commissioning runs, is meant to cover this. Live calcium waits on empirical nuisance bounds (reporting wide inventory intervals), and ETA evaluates from t >= 2 h onward. |
-| **3. Crusher / agitator vibration & mixing SOP** | Motor vibration on a shared chassis disturbs load-cell readings (Varma N et al., 2025, use digital filters to suppress it), while unflagged stirring disturbs gravimetric mass readings. | **Baseline & initial-baseline SOP:** Replay enforces a 60 s default (5 s target) settling window, 5-point median pre-filter, and 7-sample driver median (team design; Liu et al., 2022, and Kok et al., 2024, treat weighing noise with other methods). Because firmware hardcodes the motion flag inactive, initial-baseline trials mix manually at t = 0 and run **quiescently** (agitator PWM = 0%), risking the 200,000 s (55.56 h) timeout until Phase 2 calibrates intermittent agitation. |
-| **4. Load cell thermal drift & 24–89 h creep** | Aluminum single-point cells exhibit temperature-field zero/span drift (Zhuang et al., 2024) and sustained-load viscoelastic creep and hysteresis (Dizdar et al., 2022). | **Bench Reality:** Prior testing logged only a 60 s plateau at **300.8 g** (66,456 raw counts; 176 counts = **0.797 g p2p noise** at factor 220.931; 0.26% spread; ~15x below a ~4.5 kg reactor) plus a 60 s tare (+6.8 mean counts, +5.4 counts/sample drift). Node 1 defaults (1.0 / 0.0 mV) force mass-invalid and pH-invalid flags on boot. Full **0–5 kg span**, thermal compensation, and **30 h (>90 h duck) creep** tests remain open. |
-| **5. pH ADC resolution, Nernst slope, & fouling** | Native ESP32-S3 12-bit ADC resolves ~0.806 mV/LSB vs. 3.3 V ADS1115 (+/- 4.096 V PGA FSR, 15 magnitude bits = 32,768 codes, 0.125 mV/LSB ADC pin; Texas Instruments, 2024, Literature No. SBAS444E; Pawłowski et al., 2023; Fishta & Fiori, 2024). A **precision 2:1 divider** (0–5.0 V -> 0–2.50 V <= 3.6 V VDD max) yields **0.250 mV/LSB sensor-referred** (2.37x finer than 0.59 mV / 0.01 pH, though true 0.01 pH depends on front-end ENOB across LM358 noise and 5 V ripple). SingleNode GPIO 7 bench testing (10/15 kOhm divider) hit 22 mV peak-to-peak jitter (+/- 0.31 pH at 35.5 mV per pH, that is, 59.2 mV per pH through the 0.60x divider; the board's real gain must be measured), exceeding the ~0.20 pH Davies margin, alongside electrode fouling (Beard et al., 2023; Fratz-Berilla et al., 2024). | **Bench & Wiring Reality:** The PH-4502C driver averages 20 samples (0.2 s at 100 Hz), accepts any > 1.0 mV span without an 85–105% Nernst slope guard, omits DS18B20 ATC, and defaults to 0.0 mV on Node 1. Node 1 pin definitions do not yet declare I2C SDA/SCL pins or an ADS1115 driver (Proposed). Wiring ADS1115 + 2:1 divider, ATC, HMI calibration, and cleaning SOPs is mandatory. |
-| **6. TDS/EC probe non-selectivity** | Commercial EC/TDS probes assume NaCl mobility, whereas reactor broth is a concentrated Ca(CH3COO)2 + CH3COOH buffer whose conductivity saturates non-linearly and shifts with NaCl impurities. | **Design Boundary:** In-situ EC/TDS is excluded as a concentration estimator; gravimetric CO2 loss, pH, and Patton-Reeder EDTA titration govern calibration, and rinse EC cannot verify salted-duck NaCl removal. |
-| **7. Ultrasonic level interference (DualNode)** | Optional Node 1 ultrasonic level sensing (GPIO 1/2) faces CO2 foam, acidic mist condensation, and CO2-enriched headspace altering speed of sound (driver assumes fixed 0.01715 cm/µs at ~20 °C). | **Implemented Guard:** Ultrasonic level sensing defaults to disabled in firmware until foam and temperature compensation are bench-verified. |
+| **Sensing** | Drivers for the load cell, pH probe, and temperature probe | Wiring the external pH converter; calibrating the load cell from 0 to 5 kg; correcting pH for temperature |
+| **Calculations** | Reaction equations, filter, and seven-state monitor | Connecting the evaporation correction, live calcium estimate, and completion forecast; tuning the filter and the end-of-reaction limit |
+| **Storage** | Memory-card storage and confirmed upload to the server | Record numbering that survives a restart; recovery after a power outage |
+| **Screens** | On-device screen and web dashboard | Calibration and completion screens; mobile application connected to live data |
+| **Safety** | High-temperature hold; all actuators locked | Hardware emergency stop, motor stall protection, valve position feedback, and relay fault check |
+
+*Note.* "Ready now" means written and checked in software or on the bench. It does not mean tested in a reaction batch.
+
+Chapters 1 to 3, Table 3.7.2, lists what must be finished before each activity, from the first bench run to barangay installation.
 
 ---
 
-**3. The state estimator, specified against audited code**
+**2. Measuring calcium by weight loss**
 
-The CWNA linear Kalman mass-loss filter, 7-state monitoring FSM, and 21 calculation primitives match across the backend server and IoT firmware in IEEE-754 binary64 precision. By contrast, the 45.0 °C over-temperature hold and streaming mode (512-sample pH window and circular pH-slope ring bypassing the 500-sample halt for ~29 h runs while preserving 500-sample replay parity) are **IoT firmware extensions** pending backend parity sync.
+**Calcium is estimated from the weight of carbon dioxide that leaves the vessel.** The reaction is:
 
-| **Element** | **Audited Codebase Specification (Kalman Mass-Loss Filter / Replay Engine)** |
-| --- | --- |
-| **State vector** | x = [filtered mass loss (g), loss rate (g/s)]ᵀ (hourly rate = rate × 3600 reported externally). |
-| **Initial covariance P0** | diag(0.1 g², 1×10⁻⁵ g²/s²). |
-| **Transition model F** | Constant-velocity transition [[1, dt], [0, 1]] over variable step dt (s). |
-| **Measurement model H** | H = [1, 0] observing 5-point median-filtered apparent mass loss (baseline − 5-point median mass). |
-| **Control matrix B** | Null (dosing and crushing trigger FSM holds and estimator reset rather than entering B). |
-| **Measurement noise R(z)** | Measurement variance = 0.04 g² in live and synthetic config (σ = 0.2 g, consistent with 0.5 g resolution). |
-| **Process noise Q(dt)** | Scalar CWNA q = 1×10⁻⁶ g²/s³ in both server and firmware live config: Q(dt) = q × [[dt³/3, dt²/2], [dt²/2, dt]]. *(Supersedes earlier diagonal approximation.)* |
-| **Tuning & uncertainty** | Initialized from instrument variance and calibrated against titrated endpoints (Liu & McAuley, 2025; Schiemer et al., 2023). Progress percentage tracks filtered mass loss, while live calcium and ETA stay unset (server reports scientific algorithm not implemented) until Phase 2 calibration. |
-| **Shipped rate-limit commissioning defect** | At R(z) = 0.04 g² and q = 1×10⁻⁶ g²/s³, steady-state **rate SD = 17.19 g/h** at dt = 2.0 s and **21.85 g/h** at dt = 60.0 s against a 30.0 g/h limit (\|rate\| + rate SD < 30.0). Because a 56.06 g CO2 batch over ~29 h at 1,000 rpm (Silva et al., 2026) averages **~1.93 g/h**, any live rate below 12.81 g/h (2 s) or 8.15 g/h (60 s) passes once the filter has settled, leaving endpoint gating driven by pH slope alone. Retuning q and setting the rate limit from measured end-of-reaction and blank-run rates is mandatory. Startup has a different uncertainty and is tested separately. A fixed 2 g/h is not adopted: either rate SD alone is larger than it, and even without the uncertainty it would be met at only about 78% conversion (first-order curve reaching 99% at 29 h). |
-| **Active vs. unwired helpers** | **Active:** 5-point median, CWNA Kalman filter, OLS pH-slope windows, 7-state FSM, >= 45.0 °C thermal hold, and pH >= 5.20 drain-valve interlock. **Unwired placeholders:** evaporation formula, scalar recursive least squares, Arrhenius correction (24,500 J/mol = 24.5 kJ/mol server default), live calcium, ETA, and inactive motion flag. |
-| **Discontinuities** | Restarts, over-temperature (T >= 45.0 °C), mass transfers, active motion, hard faults, or excessive time gaps trigger safety-hold review or latched fault and reset the estimator. |
+CaCO₃(s) + 2 CH₃COOH(aq) → Ca(CH₃COO)₂(aq) + H₂O(l) + CO₂(g)
 
----
+Each gram of carbon dioxide released means 0.9107 g of calcium has dissolved. A batch of 134.2 g of dried shell (95% calcium carbonate) in 4.0 L of vinegar gives up to 51.06 g of calcium. The shell runs out first, and about 27 g of acetic acid, or 15% of the charge, is left over.
 
-**4. Thermal behavior, deterministic monitoring FSM, and candidate safety interlocks**
+Silva et al. (2026) report about 29 hours for this reaction when stirred at 1,000 rpm. Eggsfert batches are mixed by hand once at the start and then left still, so they may take longer. Their real duration is not yet known.
 
-Control executes as a deterministic 7-state monitoring FSM (safe boot, idle-safe, active monitoring, candidate review, safety-hold review, latched fault, and recorded completion) with physical actuation compile-time locked disabled (monitoring-only actuation lockout) until all applicable DualNode hardware, DS18B20 ATC, experimental validation, and commissioning gates close. Startup configuration on both DualNode Node 1 and legacy SingleNode loads 134.2 g shell, 0.95 carbonate fraction, 45.0 g/L acetic acid, 4.0 L volume, streaming mode enabled, and 45.0 °C maximum temperature.
+**Several effects can make the estimate wrong.** Table 2 lists them with the planned remedy for each.
 
-| **Condition** | **Candidate threshold / design gate** | **Audited firmware status vs. target behavior** |
+**Table 2**
+
+*Sources of Measurement Error*
+
+| Source | Why it matters | What we will do |
 | --- | --- | --- |
-| **Kinetic rate correction** | k(T) = A × exp(−Ea / (R × T)), where A is the pre-exponential factor, Ea is activation energy (J/mol), R = 8.314 J/(mol·K), and T is absolute temperature in Kelvin (K); provisional Ea = 42 kJ/mol prior (24.5 kJ/mol server default; Raiymbekov et al., 2024) | **Primitive ready, unwired in replay.** Firmware and server accept activation energy (J/mol) at runtime, with 24,500 J/mol illustrative server default. Raiymbekov et al. (2024) report 14.69 kJ/mol (formic) and 35.78 kJ/mol (citric) on carbonate ore; Eggsfert treats 42 kJ/mol strictly as a provisional prior until cane-vinegar/avian CaCO3 kinetics are fitted. |
-| **Thermal warning and hold** | T >= 45.0 °C fail-closed over-temperature ceiling | **Implemented in edge replay (pending server parity sync):** The 45.0 °C limit is a design choice: more water and acetic acid evaporate as temperature rises, so blank runs made at room temperature no longer apply. Replay flags over-temperature, marks validity false, and latches safety-hold review while T >= 45.0 °C. Cooling below 45.0 °C is only one of the conditions for release; valid readings and operator acknowledgment are also needed. |
-| **pH drain release floor & Davies reconciliation** | pH >= 5.20 drain-valve actuator interlock (candidate review or recorded completion) | **Updated in firmware adapter:** Pure 5% w/v calcium acetate is pH 7.2–8.2 (British Pharmacopoeia Commission, 2025), whereas ideal Henderson-Hasselbalch (pKa = 4.756) on the 134.2 g baseline yields **pHeq = 5.51 (5.509)**. Applying **Davies ionic-strength correction** ([Ca²⁺] ~ 0.318 M, [CH3COO⁻] ~ 0.637 M, **I ~ 0.955 M**) lowers equilibrium to **pHeq ~ 5.40 (5.403)**, leaving only **~0.20 pH** above the pH >= 5.20 floor (and possibly less, because ion pairing is not modeled)—smaller than +/- 0.31 pH native ADC jitter—making ADS1115 + 2:1 divider and ATC mandatory. |
-| **Candidate completion vs. drain gate & unwired UI/IPC** | Stable rate + stable pH slope + T < 45.0 °C (FSM) vs. pH >= 5.20 (drain valve only) | Candidate review requires no over-temperature, stable pH slope, and \|rate\| + rate SD < rate limit (non-discriminating at 30.0 g/h until tuned) across a 300 s dwell (min 6 samples). Although recorded completion is an administrative event without a pH check, **its request method has zero callers and no inter-node command**, leaving it unreachable until HMI commissioning closes. The pH >= 5.20 interlock sits strictly on drain-valve permission. |
+| **1. Evaporation** | Water and acetic acid also leave the vessel (Hsieh et al., 2026). An assumed loss of 0.2 g per hour adds up to 5.8 g in 29 hours, or 10.3% of the carbon dioxide. This alone would break the 10% target | Measure it in blank runs with vinegar and no shell, then subtract it |
+| **2. Dissolved carbon dioxide** | About 6.5 to 7.0 g can stay in the liquid, so the scale shows too little calcium, mostly early in the batch | Measure one combined correction, R, in the commissioning runs. No forecast is given in the first 2 hours |
+| **3. Vibration and mixing** | Motors and stirring shake the scale (Varma N et al., 2025) | Mix once at the start, ignore readings during motion, and filter the rest |
+| **4. Load-cell drift** | A loaded scale drifts with time and temperature (Dizdar et al., 2022; Zhuang et al., 2024) | Test from 0 to 5 kg and under load for 30 hours; check with a known mass at the start and end of each batch |
+| **5. pH noise and probe aging** | The controller's own converter is too noisy, and probes lose accuracy with use (Beard et al., 2023; Fratz-Berilla et al., 2024) | Add an external 16-bit pH converter, calibrate with buffers, and correct for temperature |
 
-**4b. Multi-species technical feasibility (quail and duck eggshells — Multi-Species Validation Gate)**
+*Note.* Liu et al. (2022) and Kok et al. (2024) treat weighing noise with other methods. The filter steps used here are the team's own design.
 
-Cross-examination against the server and firmware confirms species-agnostic IEEE-754 binary64 stoichiometry plus flake-edge geometry, species-scaling, and salt-dilution primitives. Clean quail (*Coturnix japonica*) and clean, unsalted duck (*Anas platyrhynchos* / *Cairina moschata*) shells are **architecturally feasible** but **empirically gated under Phase 2 multi-species validation**:
+A conductivity probe is not used to estimate calcium. It responds to all dissolved salts and acids, not to calcium alone.
 
-- **Lot-dependent carbonate purity & MgCO3 interference:** Duck and quail shells vary by species, age, color, and matrix content (Kalbarczyk et al., 2022; Zhang et al., 2022; Fu et al., 2023; Wang et al., 2025; Kalaycı et al., 2025; Nowaczewski et al., 2025). Kalaycı et al. (2025) report ~94% CaCO3 alongside ~1% MgCO3 and ~1% calcium phosphate (50.51 g Ca on 134.2 g vs. 51.0515 g at 95%). Because MgCO3 releases CO2 without calcium, lot-specific feedstock assays are required.
-- **Edge geometry & literature-scaled dissolution hypotheses:** Edge area fraction fEdge = 2L/(w + 2L) yields **12.02%** for quail (3.0 mm, 0.205 mm), **15.46%** for chicken (3.5 mm, 0.320 mm), and **19.19%** for duck (4.0 mm, 0.475 mm; an uncited assumption, since the cited duck studies measured about 0.31–0.36 mm, and Kalaycı et al., 2025, quote 0.36–0.42 mm from an earlier source, so the duck durations below are probably overstated). Relative to an assumed 26.0 h chicken scaling reference (Silva et al., 2026, report ~29 h when stirred at 1,000 rpm, and using 29 h would lengthen the scaled times below by about 12%; ρm = 23,540 mol/m³, Deff = 1.52×10⁻¹⁰ m²/s), species scaling yields conditional hypotheses of **~7.29 h** for quail (ρm = 21,810, Deff = 2.06×10⁻¹⁰), **~63.05 h** for washed duck (ρm = 23,010, Deff = 1.35×10⁻¹⁰), and **~88.66 h** for raw duck if the cuticle slows wetting (Deff = 0.96×10⁻¹⁰, an untested assumption). Kulshreshtha et al. (2021) and Mahato et al. (2024) describe the chicken cuticle, and Wellman-Labadie et al. (2008, 2010) studied antimicrobial activity of waterfowl shells; none measured dissolution in acid.
-- **Server reconciliation, slab formula, & endurance limits:** The uncalibrated absolute slab formula yields 0.412 h / 1.468 h / 5.007 h at Cacid = 750 mol/m³ (0.4123 / 1.4697 / 5.0117 h at exact 749.35 mol/m³). By contrast, server sandbox unit-ratio L² scaling (reference 93,600 s = 26.0 h) yields **10.67 h** for quail and **57.29 h** for duck. Because ρm and Deff in cane vinegar remain unmeasured, quiescent initial-baseline runs risk the 200,000 s (55.56 h) timeout, and both duck scenarios (63.05 h washed, 88.66 h raw) exceed that timeout and the 30 h creep tests. On this 26 h reference, only the raw-duck scenario exceeds the ~68.27 h SD FIFO; on a 29 h reference, washed duck would take about 70.3 h and would exceed it too.
-- **Salted/balut exclusion & stock-vs-applied Na/Cl basis:** Salted duck eggs (1.03% NaCl, Mopera et al., 2021; Li et al., 2022; Wongnen et al., 2023; Wang et al., 2024; Kaewmanee et al., 2009) add **501.58 mg Na/L and 773.42 mg Cl/L in 4.0 L stock** at 3% assumed shell NaCl on 170 g feed (135.94 / 209.62 mg/L at 1.03% on 134.2 g, a hypothetical case that applies the salt content of the whole salted egg to the shell). At 1:500 dilution (D = 501), applied spray drops to **~1.00 mg Na/L** and **~1.54 mg Cl/L**; nevertheless, salted/*balut* shells stay excluded pending validated wash protocols and Na+/Cl− assays.
-- **DualNode vs. legacy SingleNode topology reconciliation:** Governing v1 **DualNode** (Ledger 1 A1 **PHP 12,246.00**, +PHP 2,500.00 over SingleNode, +PHP 3,500.00 stress sensitivity; deployed unit **CAPEX PHP 14,588.00**) pairs radio-free Node 1 (GPIO 7 bench pH pending undeclared ADS1115 I2C SDA/SCL; GPIO 14/15/16/21/38/1/2/8) with Node 2 (ST7796S, FT6336, authenticated NimBLE 5.0 BLE, pre-flashed NVS credentials) at zero pin collisions (PCF8574 N/A). Legacy SingleNode (A1 PHP 9,746.00, Sunton ESP32-8048S050C) retains GPIO 18/38 collisions requiring PCB trace cuts; neither topology includes motor-current stall sensing.
+**Bench tests have been limited so far.** They were done on October 26, 2026 with an earlier single-board setup:
 
----
-
-**5. Offline resilience, task cadences, and durable telemetry transport**
-
-- **Control & persistent logging cadences:** Node 1 executes deterministic **100 Hz (10 ms)** safety, sensor, and UART polling (7-sample HX711 median), publishes HMI telemetry at **0.5 Hz (2 s)**, and decouples persistent logging to **60 s** strictly during active batch states (active monitoring, candidate review, recorded completion) with immediate start/completion hooks. Safety-hold and latched-fault events are not persisted to SD, and live completion recording awaits the HMI commissioning gate.
-- **MicroSD-primary FIFO & crash-safe compaction:** The FSPI microSD binary log serves as the primary bounded durable FIFO (**4,096 records = ~68.27 h at 60 s**, covering ~29 h stirred and 55.56 h timeout runs, though exceeded by ~88.66 h raw duck runs; Ďud’ák et al., 2023). It caches a 50-record RAM window (50 min fallback when unmounted), performs crash-safe temporary-file compaction at 200 records, and advances its cursor only upon verified Node 2 acknowledgment.
-- **Durable TLS HTTPS ingestion vs. stateless replay:** Node 2 gates API readiness on public NTP time sync (silently blocking offline local Wi-Fi LANs) and uploads CRC32-protected JSON telemetry over CA-verified TLS HTTPS (256 KiB Octal PSRAM buffer) to the **durable telemetry ingestion endpoint**. FastAPI commits records to PostgreSQL 17 (unique device-batch-sequence constraint, 32-bit CRC32 stored in a 64-bit signed integer column) before returning HTTP 200. Node 2 advances the cursor only on verified batch ID, sequence, and CRC32 match. Algorithm replay stays stateless (500-sample cap), legacy simulator ingestion returns HTTP 409, and MQTT is not integrated.
-- **Volatile reboot reset & HTTP 409 head-of-line stall risk:** Node 1 resets its volatile 32-bit sample sequence counter to zero on boot, while Node 2 regenerates batch IDs from volatile millisecond uptime and UI nonce. After a UPS-depleting blackout, a new batch can collide on a prior batch ID with sequence = 1, triggering **HTTP 409**. Because Node 2 retries all non-200 responses indefinitely, HTTP 409 permanently stalls head-of-line SD acknowledgment. Pre-deployment mitigation mandates non-volatile sequence and monotonic batch-ID/UUID persistence plus 500 VA UPS backup (~2–4 h practical ride-through).
-- **Target pre-deployment extensions:** Extend store-and-forward with optional multi-record batched block upload (a planned team design; Demiroglou et al., 2023, describe a related delay-tolerant architecture) and late-arrival time-series indexing (Wang et al., 2023), paired with authenticated MQTTS live streaming (Tran et al., 2024) once a broker is deployed.
+- **Load cell.** It was tested only at 300.8 g for 60 seconds, with noise of about 0.8 g from peak to peak. The loaded reactor weighs about 4.5 kg, roughly 15 times more. The target is 0.5 g over the full range.
+- **pH probe.** Using the controller's own converter, readings varied by about ±0.31 pH. This assumes a standard probe-board output, which must still be measured. The planned converter has much finer steps (Texas Instruments, 2024), and a quiet electrical supply also matters (Pawłowski et al., 2023; Fishta & Fiori, 2024).
+- **Temperature probe.** It gave consistent readings over 21 cycles from 28.25 °C to 30.81 °C.
 
 ---
 
-**6. Agronomic safety in the dilution engine**
+**3. Filtering the signal and forecasting the finish**
 
-The parity-matched dilution calculator executes quantized **floor-rounded** dosing rather than continuous R = D − 1 subtraction. Given conservative stock Cstock = Cest × 1.15 (strictly requiring Cstock > Ctarget > Cwater in g Ca/L), final spray volume Vfinal, and dispenser step ΔVres, it computes Vdose = floor(Vfinal × (Ctarget − Cwater) / (ΔVres × (Cstock − Cwater))) × ΔVres and Vwater = Vfinal − Vdose, guaranteeing upper concentration <= Ctarget (dilution ratio D = Vfinal / Vdose; water-to-stock parts R = Vwater / Vdose).
+**A Kalman filter turns noisy weight readings into a smooth mass loss and a rate of loss.** At each reading, it predicts the next value from the last one, compares the prediction with the new weight, and settles between the two. It also reports how uncertain the rate is. Sudden spikes are removed first by taking the middle value of five readings.
 
-Statistically, 1.15x does **not** guarantee zero exceedance at the upper bound of <= 10% MAPE. Under zero-mean Gaussian relative errors at MAPE = 10% (σ = MAPE / √(2/π) ≈ 12.53%, 95% LoA ≈ ±24.6%), a static 1.15x multiplier leaves a **14.9%** one-sided probability that true [Ca] exceeds Cstock when error is expressed relative to the true concentration (11.6% if expressed relative to the estimate). Empirical Bland-Altman bias and dispersion from the pH and EDTA validation trials will govern whether a run-specific kσ factor replaces 1.15x prior to deployment.
+The filter will be tuned with commissioning data, following the general practice of matching such filters to measured results (Liu & McAuley, 2025; Schiemer et al., 2023). Two points remain open:
 
-| **Crop group** | **Published working range (source units)** | **Normalized elemental Ca (g Ca/L)** | **Source** |
-| --- | --- | --- | --- |
-| **Tomato (Solanaceae)** | 3–6 g/L CaCl2 foliar (efficiency reverses by 9 g/L) | 1.08–2.17 g Ca/L (9 g/L = 3.25 g Ca/L) | Wu et al. (2025) |
-| **Tomato (field varieties)** | 0.3%, 0.6%, 0.9% calcium | 3.0, 6.0, 9.0 g Ca/L nominal, if the percentages are w/v of calcium. This basis is not confirmed, and the calcium levels would be lower if the percentages refer to a hydrated salt. Only the abstract was read, so the full text must be checked before these levels are used | Muche et al. (2025) |
-| **Leafy greens (Romaine)** | 200–800 ppm CaO on a red cultivar (promising for tipburn); 600–1,000 ppm on a green cultivar (negative tipburn result) | 0.143–0.572 and 0.429–0.715 g Ca/L | İkiz et al. (2024) |
+- **The end-of-reaction limit is not yet tuned.** The present limit of 30 g per hour is far above the average loss of about 1.93 g per hour, so it cannot yet show that a reaction has ended. The final limit will come from measured end-of-reaction and blank-run rates.
+- **The forecast is not yet connected.** The completion time depends on how fast the shell dissolves and on temperature. Raiymbekov et al. (2024) studied carbonate ore in other organic acids, so the constants for eggshell in vinegar must be fitted to our own batches.
 
-*Unit Reconciliation Note:* On nominal 12.76 g Ca/L Eggsfert stock (51.0515 g Ca / 4.0 L), the 1:500 working dilution (D = 501) yields 0.0255 g Ca/L (25.47 mg Ca/L). This is **43 to 85x below** Wu et al.'s (2025) 1.08–2.17 g Ca/L range, so 1:500 is treated as an untested practitioner dilution with no claimed crop benefit. The seedling test therefore first sprays spare plants at 1:500, 1:100, 1:50, 1:20, and 1:10 (about 25, 126, 250, 608, and 1,160 mg Ca/L, with about 13 to 614 mg/L residual acetic acid) and uses, for both the leaf and the soil treatment, the strongest dilution that causes no more than slight leaf injury and at which every weaker dilution also passes. If 1:500 fails, a weaker dilution such as 1:1,000 is pre-tested first.
-
-By comparison, the commercial leaf-spray treatment T2 (NutriHydro CalBor Supreme, cross-referenced as NutriHydro NH Bio CalBor Supreme; an assumed 3.0% w/v chelated Ca = 30.0 g Ca/L as used in our cost studies; the maker's page gives 2.85%, so the label value and its basis must be confirmed) at its 2 mL/L maintenance rate supplies **~60.0 mg Ca/L** (59.88 mg Ca/L exact; 89.7–119.5 mg Ca/L at 3–4 mL/L rescue rate) plus 9,360 ppm stock boron (~18.7 mg B/L at 2 mL/L) and chelators, explicitly bounded as a formulation-level comparator confound. The 15% safety factor is a project design bound used by the calculator for estimated batches. The fixed 1:500 recipe is used only with a titrated batch; for the same 25.5 mg Ca/L target, the calculator gives about 2.6 mL per 1.5 L instead of 3.0 mL. The Objective 7 seedling test sets the strongest leaf-safe test strength, and a future full-season trial is needed before any dosing schedule is recommended.
+The equations are in Chapters 1 to 3, Section 3.1.2 and Appendix A.
 
 ---
 
-**7. Technical risk register**
+**4. Monitoring and safety limits**
 
-Figure 2 details the complete deterministic 7-state monitoring FSM and its separate drain-valve safety interlock gate, followed by the technical risk register.
+**A seven-state monitor follows each batch, and any doubtful reading puts the batch on hold.** Figure 2 shows the states.
+
+**Figure 2**
+
+*Seven-State Batch Monitor*
 
 ```mermaid
 stateDiagram-v2
-    [*] --> SafeBoot
-    SafeBoot --> IdleSafe: "Valid Config + Valid Sensors + Not Moving + No Gap"
-    SafeBoot --> SafetyHold: "Missing Config / Invalid / Over-Temp (T >= 45 C) / Motion / Transfer / Gap / Restart"
-    SafeBoot --> LatchedFault: "Hard Fault / Non-Monotonic Time / Numerical Fault / Duplicate Seq"
-    IdleSafe --> ActiveMonitoring: "Start Batch (Valid Unseen IDs) + Valid Sensors"
-    IdleSafe --> SafetyHold: "Invalid Start / Premature Completion / Motion / Transfer / Over-Temp (T >= 45 C) / Missing Config / Gap / Restart"
-    IdleSafe --> LatchedFault: "Hard Fault / Non-Monotonic Time / Numerical Fault / Duplicate Seq"
-    ActiveMonitoring --> CandidateReview: "Stable Rate + Stable pH Slope (Dwell >= 300 s, N >= 6, T < 45 C)"
-    CandidateReview --> ActiveMonitoring: "Criterion Drops (Rate or pH Slope Unstable, No Completion Request)"
-    ActiveMonitoring --> SafetyHold: "Missing Config / Invalid / Motion / Transfer / Over-Temp (T >= 45 C) / Timeout (200,000 s) / Gap / Restart / Unexpected New Batch / Premature Completion"
-    CandidateReview --> SafetyHold: "Missing Config / Invalid / Motion / Transfer / Over-Temp (T >= 45 C) / Timeout (200,000 s) / Gap / Restart / Unexpected New Batch / Criterion Drops + Premature Completion"
-    CandidateReview --> RecordedCompletion: "Completion Request (0 Live Callers / Lacks Command until HMI Gate, No pH Check, No Auto-Drain)"
-    RecordedCompletion --> IdleSafe: "Operator Acknowledge"
-    RecordedCompletion --> SafetyHold: "Unexpected New Batch / Motion / Transfer / Over-Temp (T >= 45 C) / Missing Config / Invalid / Gap / Restart"
-    ActiveMonitoring --> LatchedFault: "Hard Fault / Non-Monotonic Time / Numerical Fault / Duplicate Seq"
-    CandidateReview --> LatchedFault: "Hard Fault / Non-Monotonic Time / Numerical Fault / Duplicate Seq"
-    SafetyHold --> LatchedFault: "Hard Fault / Non-Monotonic Time / Numerical Fault / Duplicate Seq"
-    RecordedCompletion --> LatchedFault: "Hard Fault / Non-Monotonic Time / Numerical Fault / Duplicate Seq"
-    SafetyHold --> IdleSafe: "Acknowledge + Valid + Configured + Not Moving + No Gap + T < 45 C"
-    LatchedFault --> IdleSafe: "Acknowledge + Valid + Configured + Not Moving + No Gap + T < 45 C + No E-Stop"
-
-    note right of CandidateReview
-        Combinational Drain-Valve Permission Check
-        State is Candidate Review or Recorded Completion
-        pH >= 5.20, pH Available, Crusher Inactive, Not E-Stopped
-        Compile-time locked: Monitoring-Only Actuation Lockout
-    end note
+    [*] --> Startup
+    Startup --> Idle: "Settings and sensors valid"
+    Idle --> Monitoring: "Operator starts batch"
+    Monitoring --> CandidateReview: "Mass loss and pH steady"
+    CandidateReview --> Monitoring: "No longer steady"
+    CandidateReview --> Completed: "Operator confirms"
+    Completed --> Idle: "Operator acknowledges"
+    Startup --> SafetyHold: "Invalid reading or high temperature"
+    Idle --> SafetyHold: "Invalid reading or high temperature"
+    Monitoring --> SafetyHold: "Invalid reading, movement, high temperature, or timeout"
+    CandidateReview --> SafetyHold: "Invalid reading, movement, high temperature, or timeout"
+    Completed --> SafetyHold: "Invalid reading, movement, or high temperature"
+    SafetyHold --> Idle: "Problem cleared and operator acknowledges"
+    SafetyHold --> Fault: "Serious fault"
+    Fault --> Idle: "Fault repaired and operator acknowledges"
 ```
 
-*Figure 2. Complete deterministic 7-state monitoring FSM under monitoring-only actuation lockout. Guards match audited firmware and backend logic, including universal latched-fault edges, 200,000 s timeout, and safety-hold transitions on motion, transfer, over-temperature, missing configuration, or restart. Recorded completion currently has zero callers and no inter-node command until HMI commissioning closes; the pH >= 5.20 drain-valve interlock is a separate combinational permission guard rather than an eighth FSM state.*
+*Note.* A serious fault moves the monitor from any state to Fault. The arrows are left out to keep the figure readable. The completion screen is still to be connected.
 
-| **Risk ID** | **Subsystem / Failure Mode** | **Technical Impact** | **Mitigation & Current Gate Status** |
+Three limits protect the batch and the user:
+
+1. **Temperature: 45.0 °C.** At or above this limit, the batch goes on hold. This is a conservative project choice. Warmer liquid evaporates faster, so the evaporation measured at room temperature would no longer apply.
+2. **Acidity: pH 5.20.** A batch is released only when a calibrated probe reads 5.20 or higher. Pure calcium acetate is near neutral (British Pharmacopoeia Commission, 2025), but leftover acid lowers the pH of our product.
+3. **Time: 55.56 hours.** A batch that has not finished by then stops and goes on hold. Unstirred batches may reach this limit.
+
+**The pH margin is small.** Our calculations put the finished pH at about 5.51 in the ideal case, about 5.40 when the high salt content is considered, and possibly as low as 5.20. The measured pH therefore decides, not the calculation. This is also why the external pH converter is needed: noise of ±0.31 pH is larger than the margin.
+
+**Actuators.** The crusher, agitator, pump, and drain valve are locked in software. They will be unlocked only after the powered-test and installation conditions in Chapters 1 to 3, Table 3.7.2 are met. Until then, a manual valve is used for draining, under the same pH and temperature limits.
+
+**4b. Quail and duck shells**
+
+**Other clean shells are possible later but are not part of this study.** The software accepts any shell mass and carbonate content as settings. Clean quail and clean, unsalted duck shells would still need their own assays, reaction tests, and titrations. Thick duck shells might run longer than the 55.56-hour limit. Salted duck eggs and *balut* shells stay excluded. The Multi-Species Feasibility Cross-Examination gives the calculations and sources.
+
+---
+
+**5. Data storage during network and power problems**
+
+**A network outage does not stop a batch, but a long power outage does.**
+
+- **Recording.** The screen updates every 2 seconds, and one record is stored on the memory card every 60 seconds during a batch.
+- **Network outage.** The card holds 4,096 records, or about 68 hours. Without a card, the reactor holds only about 50 minutes. Storing data locally first follows the data logger of Ďud’ák et al. (2023).
+- **Upload.** A record is cleared from the waiting list only after the server confirms that it was saved.
+- **Power outage.** A 500 VA uninterruptible power supply keeps the reactor running for about 2 to 4 hours.
+
+**One known problem must be fixed before field use.** After a full loss of power, record numbering starts again from the beginning. The server may then reject new records as duplicates, and uploads would stop. Numbering that survives a restart is part of the remaining software work.
+
+Possible later improvements are sending records in groups (Demiroglou et al., 2023, describe a related design), better handling of late records (Wang et al., 2023), and a lighter messaging protocol (Tran et al., 2024).
+
+---
+
+**6. Dosing and plant safety**
+
+**The dose calculator is built to avoid spraying more calcium than intended.** For an estimated batch, it treats the product as 15% stronger than the estimate and rounds the dose down. This lowers the risk but does not remove it. If the average error were exactly 10% and the errors were normally distributed, about 14.9% of batches could still be stronger than assumed. The accuracy test will show whether 15% is enough.
+
+**No crop dose is recommended yet.** Table 3 lists published calcium ranges. They are for other calcium products and are not doses for Eggsfert.
+
+**Table 3**
+
+*Published Calcium Levels for Leaf Sprays*
+
+| Crop | Level in the study | Calcium (g Ca/L) | Source |
 | --- | --- | --- | --- |
-| **TR-01** | Legacy SingleNode GPIO collisions | GPIO 17/18/38/43/44 shared; GPIO 18 (load-cell DOUT / touch INT) and GPIO 38 (SCK / touch RST) collide even after expansion. | **Mitigated via DualNode:** Governing v1 DualNode has zero pin collisions (PCF8574 N/A); legacy SingleNode needs ADS1115 + PCF8574 plus GPIO 18/38 trace cuts. |
-| **TR-02** | Native ADC pH jitter (+/- 0.31 pH), undeclared I2C pins, missing ATC | Masks equilibrium-to-floor margin; corrupts slope gate; 0.0 mV defaults force pH invalid on boot. | **Open (pH, pH/Evap, HMI Gates):** Declare Node 1 I2C SDA/SCL and ADS1115 driver, add **precision 2:1 divider** (0–2.50 V, +/- 4.096 V FSR, 0.250 mV/LSB sensor-referred; Texas Instruments, 2024, SBAS444E), keep 20-sample average, add 85–105% Nernst guard and DS18B20 ATC. |
-| **TR-03** | Davies-shifted pHeq ~ 5.40 vs. pH 5.20 floor | Davies correction (I ~ 0.955 M) shifts ideal pHeq = 5.51 to ~5.40, leaving **~0.20 pH** above 5.20 (about zero if the assumed ion pairing is counted)—smaller than +/- 0.31 pH native jitter. | **Mitigated / Gated:** Drain floor updated from 5.80 to 5.20 paired with candidate review or recorded completion; monitoring-only lockout holds until ADS1115 + 2:1 divider, ATC, and EDTA close. |
-| **TR-04** | Aqueous CO2 hold-up (~5.88 g at 1 atm, plus bicarbonate) | Early-batch (t < 2 h) mass loss underestimates dissolved Ca. | **Gated (pH/Evap & Nuisance Gates):** Gate live calcium on nuisance bounds (inventory interval) and evaluate ETA from t >= 2 h onward. |
-| **TR-05** | Unmodeled RH & ambient T in evaporation | Tropical RH swings (50–90%) bias CO2; 0.2 g/h × 29 h = 5.8 g (10.3% of 56.06 g), enough by itself to exceed <= 10% MAPE. | **Gated (pH/Evap & Nuisance Gates):** Parameterize unwired evaporation formula via matched-stirring blank runs plus optional DHT22/SHT31 ambient T/RH. |
-| **TR-06** | Load-cell 300.8 g bench limit, drift, & >30 h creep | Bench test stopped at 300.8 g (0.797 g p2p, ~15x below ~4.5 kg load); Node 1 1.0 / 0.0 mV defaults force invalid flags on boot. | **Gated (Load-Cell, Creep, HMI Gates):** Run **0–5 kg multi-point span**, HMI-calibrate Node 1, wire DS18B20 thermal drift (Zhuang et al., 2024), and run 30 h (>90 h duck) creep tests (Dizdar et al., 2022). |
-| **TR-07** | Crusher vibration, inactive motion flag, & mixing SOP | Firmware hardcodes motion flag inactive; unflagged stirring bypasses safety-hold motion gating and settling reset. | **Open (Load-Cell/Agitation Gate):** Wire active motion flag, retain 5-point median + 60 s settling + 7-sample median, and run initial-baseline **quiescently** after t = 0 mix (PWM = 0%) until Phase 2 resolves 1,000 rpm (Silva et al., 2026) vs. 200,000 s timeout. |
-| **TR-08** | Ultrasonic level foam/CO2/temperature error | Foam scattering and CO2 headspace distort echo timing. | **Mitigated:** Disabled by default in firmware until foam and temperature gating are verified. |
-| **TR-09** | Crusher motor stall & RAM buffer exhaustion | No motor-current sensor installed; 50-slot RAM ring holds 50 min without SD. | **Mitigated / Open:** 60 s crusher cap with synchronized PWM/relay drive; 4,096-record microSD FIFO (~68.27 h) + durable ACK + safe compaction prevents loss; add stall sense if automated. |
-| **TR-10** | Unvalidated actuation / valve clogging / pump duration | Phytotoxic acid drain, jammed solenoid, or 4.0 L pump mismatch. | **Mitigated:** Monitoring-only lockout, separate pH >= 5.20 drain interlock, T < 45.0 °C gate, NC solenoid, 15-deg conical sump, 80-mesh filter, E-stop input (GPIO 8, pending install), and 15 s manual bench-jog pump cap (4.0 L pour is manual in v1). |
-| **TR-11** | Non-discriminating Kalman rate limit (30.0 g/h) | Rate SD = 17.19 g/h (2 s) / 21.85 g/h (60 s) vs. ~1.93 g/h mean: once settled, any rate below 12.81 or 8.15 g/h passes, leaving pH slope alone to gate endpoints. | **Open (Load-Cell/Kinetics Gates):** Retune process noise q and set the rate limit from measured end-of-reaction and blank-run rates before endpoint validation. |
-| **TR-12** | Volatile sequence & uptime-nonce batch ID reset | Blackout restarts reset Node 1 sequence to zero and Node 2 uptime/nonce, colliding on (batch, seq = 1) -> **HTTP 409** head-of-line SD stall. | **Open (Sequence & Power Gates):** Persist sample sequence and monotonic batch IDs/UUIDs in non-volatile storage plus 500 VA UPS (~2–4 h ride-through). |
+| Tomato | 3 to 6 g/L calcium chloride; less effective at 9 g/L | 1.08 to 2.17; 3.25 at 9 g/L | Wu et al. (2025) |
+| Tomato, field varieties | 0.3%, 0.6%, and 0.9% calcium | 3.0, 6.0, and 9.0 if the percentages mean w/v of calcium | Muche et al. (2025) |
+| Romaine lettuce | 200 to 800 ppm CaO, promising in a red cultivar; 600 to 1,000 ppm, no benefit in a green cultivar | 0.143 to 0.572; 0.429 to 0.715 | İkiz et al. (2024) |
+
+*Note.* Only the abstract of Muche et al. (2025) was read. The basis of its percentages must be checked in the full text before these levels are used.
+
+**The common 1:500 dilution is very weak.** It gives about 25.5 mg of calcium per liter, which is 43 to 85 times below the range of Wu et al. (2025). It is an untested practitioner figure, and no crop benefit is claimed for it.
+
+The seedling test therefore begins with a leaf-injury pre-test on spare plants at 1:500, 1:100, 1:50, 1:20, and 1:10 (about 25 to 1,160 mg Ca/L). The strongest dilution that causes no more than slight injury, with every weaker one also passing, is used in the test. If 1:500 itself fails, a weaker dilution such as 1:1,000 is tried first.
+
+**The commercial spray is not a perfect comparison.** At 2 mL per liter, NutriHydro CalBor Supreme supplies about 60 mg of calcium per liter if it contains 3.0% w/v calcium. The maker's page gives 2.85%, so the label must be confirmed. It also contains boron (about 18.7 mg per liter of spray) and chelators. Any difference between the two products may therefore not be due to calcium alone.
+
+---
+
+**7. Technical risks**
+
+Table 4 lists the main technical risks and what is being done about each.
+
+**Table 4**
+
+*Technical Risk Register*
+
+| No. | Risk | Effect | Response |
+| :---: | --- | --- | --- |
+| 1 | pH readings too noisy | The pH limit and end-of-reaction check cannot be trusted | Add the external converter, buffer calibration, and temperature correction |
+| 2 | Finished pH near or below 5.20 | A good batch may not be releasable | Measure it in commissioning; the chemist and adviser review the limit if complete batches fall below it |
+| 3 | Evaporation or dissolved carbon dioxide not corrected well | The calcium estimate misses the 10% target | Blank runs and correction R; same lid, vent, and room conditions |
+| 4 | Load cell not proven at full weight | Wrong mass loss | Test from 0 to 5 kg and for 30 hours; use a 10 kg cell if supported parts exceed 4.5 kg |
+| 5 | Unstirred batches too slow | Batches reach the 55.56-hour limit, and the schedule slips | Measure real batch times first; ask for approval of a stirring method if needed |
+| 6 | End-of-reaction limit too loose | A batch is marked finished too early | Set the limit from measured rates |
+| 7 | Movement not detected automatically | Bad readings enter the filter | Mix once at the start and leave the batch still; connect the motion signal later |
+| 8 | Motor stall, valve blockage, or relay fault | Damage or an unsafe drain | Actuators stay locked; 60-second crusher limit, 15-second pump limit, filter before the drain, and hardware emergency stop to be added |
+| 9 | Long power outage | Batch stops; later uploads may be blocked | Backup power, restart-safe record numbering, and a tested recovery procedure |
 
 ---
 
 **8. Acceptance criteria**
 
-| **Objective** | **Acceptance criterion** |
-| --- | --- |
-| **1. Instrumented telemetry** | Mass resolution <= 0.5 g across 0–5 kg span; uninterrupted 60 s microSD FIFO logging (4,096 records) with non-volatile sequence/batch IDs, durable PostgreSQL ingestion, and 0.5 Hz (2 s) HMI updates. |
-| **2. Live concentration estimate** | Target g Ca/L estimate once settling, blank-run evaporation calibration, and nuisance bounds are satisfied, reporting explicit inventory uncertainty intervals. |
-| **3. Prediction and endpoint gating** | Mean absolute percentage error of the forecast total time (counted from the start of the reaction) within 15% at the 6 h checkpoint (2 h and 12 h also reported) on the 22 batches planned to run to completion, with no more than 2 that cannot be scored, timeouts included, once kinetics (Arrhenius, recursive least squares) are calibrated (proposed); Kalman rate limit set from measured end-of-reaction and blank-run rates; 7-state FSM enters candidate review under monitoring-only lockout, a safety hold at T >= 45.0 °C, and the pH >= 5.20 drain interlock until all hardware, ATC, validation, HMI, sequence, and power gates close. |
-| **4. Accuracy against titration** | **<= 10% MAPE** against triplicate **Patton-Reeder (CAS 3737-95-9, pH >= 12)** EDTA titration over 30 paired batches (blanks, matrix spikes), with 95% Bland-Altman limits of agreement within ±15%. At least 27 usable pairs are needed for a verdict and more than 3 failed estimates is a fail (proposed). The 10% target is a project choice; for scale, Cho et al. (2023) reported a 10.6 ± 8.0% error when controlling, not estimating, calcium in a nutrient solution. Plus empirical kσ dilution check. |
-| **5. Comparison to manual method** | Pilot comparison with an adapted manual WCA method on five split lots (same vinegar and recipe in both arms): calcium concentration, recovered calcium mass, cycle time, labor, and variance reported with paired methods (Pitman-Morgan test, proposed). Five pairs can detect only a very large difference in variance. |
-| **6. Interfaces** | Network-independent On-Device HMI operational (runtime calibration and recorded-completion command wired); React 19 + Vite web admin portal and target React Native mobile client serving officer/gardener roles (authenticated BLE telemetry, emergency-hold, acknowledgment, and batch-start relay). |
-| **7. Agronomic evidence** | Replicated four-week **50-pot RCBD** tomato seedling test (*Solanum lycopersicum* cv. Super Pope, 5 treatments × 10 replicates; 40 pots if T2 is dropped): T1 water control, T2 NutriHydro CalBor Supreme leaf spray (~60.0 mg Ca/L at 2 mL/L, contains boron), T3 Eggsfert leaf spray at 1:500 (25.47 mg Ca/L), **T4 Eggsfert leaf spray at the strength chosen in the leaf-injury pre-test**, and **T5 the same volume and strength applied to the soil**. Success is a blinded leaf-injury score of 0 or 1 on every scored plant of the Eggsfert leaf treatments (T3 and T4, or T4 only when the test strength is 1:500 or weaker), with at least eight plants scored per treatment, and a reported leaf-versus-soil growth comparison, with CC BY 4.0 dataset release. Fruit yield, blossom-end rot, and the VR thresholds (>= 54.9% / >= 56.3% / >= 58.0%) belong to a future full-season trial. |
+**The design will be judged by the planned targets in Table 5.** None has been tested yet.
 
-**Pre-Commissioning Conclusion:** initial-baseline software architecture (CWNA Kalman mass-loss filter, 7-state monitoring FSM, 21 calculation primitives, microSD-primary FIFO, and durable PostgreSQL ingestion) and DualNode hardware partitioning (Ledger 1 A1 PHP 12,246.00; deployed unit CAPEX PHP 14,588.00; zero pin collisions) are verified directly against source code. Physical, chemical, and agronomic feasibility remains **unexecuted Phase 2 work**, gated on closing the five DualNode hardware gates (ADS1115 + 2:1 divider, 0–5 kg span and 30 h creep, stall/E-stop), DS18B20 ATC, Kalman rate-limit retuning, HMI calibration/completion wiring, non-volatile sequence/batch persistence, 500 VA UPS recovery, and the 30-batch EDTA validation plus the four-week 50-pot seedling test.
+**Table 5**
+
+*Targets for Each Objective*
+
+| Objective | Target |
+| --- | --- |
+| **1. Measurement and recording** | Mass resolution of 0.5 g or better from 0 to 5 kg; one stored record per minute without gaps; screen update every 2 seconds |
+| **2. Live calcium estimate** | An estimate in g Ca/L with its uncertainty, shown only after the evaporation and R corrections are in place |
+| **3. Forecast and end of reaction** | Average error of the forecast total time within 15% at the 6-hour checkpoint, on the 22 batches planned to run to completion, with no more than 2 that cannot be scored (proposed) |
+| **4. Accuracy** | Mean absolute percentage error of 10% or less against triplicate EDTA titration over 30 batches, with 95% limits of agreement within ±15%. At least 27 usable pairs are needed, and more than 3 failed estimates is a fail (proposed) |
+| **5. Comparison with the manual method** | Calcium concentration, calcium recovered, time, labor, and variation reported for five paired batches. Five pairs can show only a very large difference in variation |
+| **6. Screens and applications** | On-device screen that works without a network; web dashboard; mobile application for officers and gardeners |
+| **7. Seedling test** | A four-week test with 50 potted tomato seedlings in five treatments. A leaf-injury score of 0 or 1 is needed on every scored plant sprayed with Eggsfert, with at least eight plants scored per treatment. Growth from leaf and soil application is also compared |
+
+*Note.* The 10% target is a project choice. For scale, Cho et al. (2023) reported an error of 10.6 ± 8.0% when controlling calcium in a nutrient solution, which is a different task. The five treatments are described in Chapters 1 to 3, Section 3.2.2.
+
+**Conclusion.** Eggsfert can be built with available parts, and its basic software already works in software checks. Its accuracy, batch time, finished pH, and plant safety are still unknown. The bench checks, commissioning runs, 30-batch accuracy test, and seedling test will answer these questions. Fruit yield and value to growers need a later full-season trial.
+
+---
+
 
 ---
 
 **References**
-
-*Bibliographic Note:* Contemporary primary studies and technical datasheets (2021–2026) are listed alphabetically below; foundational pre-2021 studies are separated under *Other Supporting / Foundational Studies (Pre-2021)*. On Mopera et al. (2021), the published PDF lists six authors including Sumague, M. J. V., whereas the Crossref metadata record omits Sumague, M. J. V. (five indexed authors); on İkiz et al. (2024), Öz, B. C. follows the published PDF (Can Öz, Burak in Crossref).
 
 Beard, A., Joseph, D., Schmidt, S., & Galster, H. (2023). pH measurement and control. In *Ullmann's Encyclopedia of Industrial Chemistry* (pp. 1–39). Wiley-VCH. https://doi.org/10.1002/14356007.e19_e01.pub2
 
@@ -265,35 +275,19 @@ Fishta, M., & Fiori, F. (2024). On the robustness of discrete-time and continuou
 
 Fratz-Berilla, E. J., Kohnhorst, C., Trunfio, N., Bush, X., Gyorgypal, A., & Agarabi, C. (2024). Evaluation of single-use optical and electrochemical pH sensors in upstream bioprocessing. *Heliyon*, *10*(3), Article e25512. https://doi.org/10.1016/j.heliyon.2024.e25512
 
-Fu, K., Zheng, D., Xiao, Z., Chen, Y., Wang, L., Lian, S., Li, A., & Wu, X. (2023). Correlations between organic matrix and eggshell properties of 3 kinds of eggshells in Muscovy duck (*Cairina moschata*). *Poultry Science*, *102*(9), Article 102836. https://doi.org/10.1016/j.psj.2023.102836
-
 Guo, C., Yang, S., & Thiede, S. (2024). An autonomous edge box system architecture for industrial IoT applications. In *2024 IEEE 22nd International Conference on Industrial Informatics (INDIN)* (pp. 1–6). IEEE. https://doi.org/10.1109/indin58382.2024.10774355
 
 Hsieh, C.-J., Hamid, U., Wu, H., Valentino, L., Urgun-Demirtas, M., & Chen, C.-C. (2026). Thermodynamic modeling of aqueous acetic acid, butyric acid, and lactic acid solutions. *Fluid Phase Equilibria*, *600*, Article 114546. https://doi.org/10.1016/j.fluid.2025.114546
 
 İkiz, B., Daşgan, H. Y., & Öz, B. C. (2024). Mitigating tipburn through foliar calcium application in indoor hydroponically grown mini Cos lettuce. *BIO Web of Conferences*, *85*, Article 01003. https://doi.org/10.1051/bioconf/20248501003
 
-Kalaycı, T., Türköz Altuğ, D., Kaya Kınaytürk, N., & Tunalı, B. (2025). Characterization and potential usage of selected eggshell species. *Scientific Reports*, *15*(1), Article 6241. https://doi.org/10.1038/s41598-025-87786-y
-
-Kalbarczyk, M., Szcześ, A., Kantor, I., May, Z., & Sternik, D. (2022). Synthesis and characterization of calcium phosphate materials derived from eggshells from different poultry with and without the eggshell membrane. *Materials*, *15*(3), Article 934. https://doi.org/10.3390/ma15030934
-
 Kok, C. L., Ho, C. K., Dai, Y., Lee, T. K., Koh, Y. Y., & Chai, J. P. (2024). A novel and self-calibrating weighing sensor with intelligent peristaltic pump control for real-time closed-loop infusion monitoring in IoT-enabled sustainable medical devices. *Electronics*, *13*(9), Article 1724. https://doi.org/10.3390/electronics13091724
-
-Kulshreshtha, G., Benavides-Reyes, C., Rodriguez-Navarro, A. B., Diep, T., & Hincke, M. T. (2021). Impact of different layer housing systems on eggshell cuticle quality and *Salmonella* adherence in table eggs. *Foods*, *10*(11), Article 2559. https://doi.org/10.3390/foods10112559
-
-Li, X., Chen, S., Yao, Y., Wu, N., Xu, M., Zhao, Y., & Tu, Y. (2022). The quality characteristics formation and control of salted eggs: A review. *Foods*, *11*(19), Article 2949. https://doi.org/10.3390/foods11192949
 
 Liu, D., Liao, X., Ouyang, S., & Li, C. (2022). Combined EEMD with a novel flexible wavelet threshold function for weighing signal denoising approach. *Journal of Sensors*, *2022*, Article 5314532. https://doi.org/10.1155/2022/5314532
 
 Liu, Q. A., & McAuley, K. B. (2025). Simultaneous state-estimator tuning and parameter estimation for systems with nonstationary disturbances, multi-rate data, and measurement delays. *The Canadian Journal of Chemical Engineering*, *103*(1), 323–338. https://doi.org/10.1002/cjce.25386
 
-Mahato, P. L., Weatherby, T., Ewell, K., Jha, R., & Mishra, B. (2024). Scanning electron microscope-based evaluation of eggshell quality. *Poultry Science*, *103*(3), Article 103428. https://doi.org/10.1016/j.psj.2024.103428
-
-Mopera, L. E., Saludo, P. M., Flores, F. P., Sumague, M. J. V., Oliveros, B. R. R., & Tan, W. T. (2021). Physicochemical, nutritional and sensory qualities of salted Philippine mallard duck (*Anas platyrhynchos* L.) eggs. *Food Research*, *5*(4), 279–287. https://doi.org/10.26656/fr.2017.5(4).025
-
 Muche, G., Tagele, A., Belay Abera, B., & Mulugeta, A. (2025). Influence of foliar-applied calcium concentrations on growth, yield, and quality of tomato (*Solanum lycopersicum* L.) varieties in Fogera District, Northwest Ethiopia. *International Journal of Agronomy*, *2025*(1), Article 6407796. https://doi.org/10.1155/ioa/6407796
-
-Nowaczewski, S., Grzegrzółka, B., Gruszczyńska, J., Szablewski, T., Stuper-Szablewska, K., Cegielska-Radziejewska, R., Tomczyk, Ł., Biadała, A., Lewko, L., Szulc, K., Kaczmarek, S., Racewicz, P., Jarosz, Ł., & Hejdysz, M. (2025). Physical and biochemical characteristics of Japanese quail (*Coturnix japonica*) eggs based on shell color. *Animal Science Papers and Reports*, *43*(2), 203–214. https://doi.org/10.2478/aspr-2025-0014
 
 Pawłowski, E., Szlachta, A., & Otomański, P. (2023). The influence of noise level on the value of uncertainty in a measurement system containing an analog-to-digital converter. *Energies*, *16*(3), Article 1060. https://doi.org/10.3390/en16031060
 
@@ -311,22 +305,9 @@ Varma N, M. K., Muppalla, K., Kim, J., Reddy Muli, V. K., & Reddy Pathakunta, L.
 
 Wang, C., Qiao, J., Huang, X., Song, S., Hou, H., Jiang, T., Rui, L., Wang, J., & Sun, J. (2023). Apache IoTDB: A time series database for IoT applications. *Proceedings of the ACM on Management of Data*, *1*(2), 1–27. https://doi.org/10.1145/3589775
 
-Wang, L., Liu, H., Yu, S., Lu, M., Zhang, Y., Wang, S., & Hou, S. (2025). Transcriptome-based analysis reveals relationship between duck eggshell color and eggshell strength. *BMC Genomics*, *26*(1), Article 410. https://doi.org/10.1186/s12864-025-11452-w
-
 Wang, X., Zhang, J., Vidyarthi, S. K., Xu, M., Liu, Z., Zhang, C., & Xiao, H. (2024). A comprehensive review on salted eggs: Quality formation mechanisms, innovative pickling technologies and value-added applications. *Sustainable Food Technology*, *2*(5), 1409–1427. https://doi.org/10.1039/d4fb00129j
-
-Wongnen, C., Panpipat, W., Saelee, N., Rawdkuen, S., Grossmann, L., & Chaijan, M. (2023). A novel approach for the production of mildly salted duck egg using ozonized brine salting. *Foods*, *12*(11), Article 2261. https://doi.org/10.3390/foods12112261
 
 Wu, C., Xia, N., & Wang, W. (2025). Exogenous calcium on calcium accumulation, uptake and utilization in tomato. *Horticulturae*, *11*(8), Article 986. https://doi.org/10.3390/horticulturae11080986
 
-Zhang, Y., Deng, Y., Jin, Y., Wang, S., Huang, X., Li, K., Xia, W., Ruan, D., Wang, S., Chen, W., & Zheng, C. (2022). Age-related changes in eggshell physical properties, ultrastructure, calcium metabolism-related serum indices, and gene expression in eggshell gland during eggshell formation in commercial laying ducks. *Poultry Science*, *101*(2), Article 101573. https://doi.org/10.1016/j.psj.2021.101573
-
 Zhuang, S., Yang, W., Zhou, Y., Zou, Y., Liu, C., Zhang, L., Tong, M., & Ma, J. (2024). Temperature field analysis and compensation improvement of load cell. *Scientific Reports*, *14*(1), Article 26213. https://doi.org/10.1038/s41598-024-76688-0
 
-### Other Supporting / Foundational Studies (Pre-2021)
-
-Kaewmanee, T., Benjakul, S., & Visessanguan, W. (2009). Effect of salting processes on chemical composition, textural properties and microstructure of duck egg. *Journal of the Science of Food and Agriculture*, *89*(4), 625–633. https://doi.org/10.1002/jsfa.3492
-
-Wellman-Labadie, O., Lemaire, S., Mann, K., Picman, J., & Hincke, M. T. (2010). Antimicrobial activity of lipophilic avian eggshell surface extracts. *Journal of Agricultural and Food Chemistry*, *58*(18), 10156–10161. https://doi.org/10.1021/jf101954g
-
-Wellman-Labadie, O., Picman, J., & Hincke, M. T. (2008). Antimicrobial activity of the Anseriform outer eggshell and cuticle. *Comparative Biochemistry and Physiology Part B: Biochemistry and Molecular Biology*, *149*(4), 640–649. https://doi.org/10.1016/j.cbpb.2008.01.001
