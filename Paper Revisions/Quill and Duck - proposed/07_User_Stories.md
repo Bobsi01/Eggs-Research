@@ -26,7 +26,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 | --- | --- | --- |
 | **Access Mode** | Officer / Mobile HMI Mode | Gardener Mode (public / resident access). |
 | **Operational Context** | Operates the physical Eggsfert tabletop reactor at the barangay hall, community nursery, or agricultural station. | Backyard growers, container gardeners, and community plot caretakers in the barangay. |
-| **Core Responsibilities** | Loads raw eggshells and acetic acid, zeroes the load cell, monitors real-time telemetry curves (mass-loss, pH, temperature), views the estimated time remaining once that model is calibrated, drains the vessel by hand through the bypass valve after candidate review, and logs EDTA laboratory titration values. | Receives mobile push notifications when fertilizer batches are harvested, scans bottle QR codes to view verified calcium concentration (g/L), and uses the dilution calculator to mix exact, safe dosages for target crops. |
+| **Core Responsibilities** | Loads raw eggshells and acetic acid, zeroes the load cell, monitors real-time telemetry curves (mass-loss, pH, temperature), views the estimated time remaining once that model is calibrated, drains the vessel by hand through the bypass valve after candidate review, and logs EDTA laboratory titration values. | Receives mobile push notifications when fertilizer batches are harvested, scans bottle QR codes to view the calcium concentration (g Ca/L, marked as estimated or titrated), and uses the dilution calculator to measure consistent doses for supported crops. |
 
 
 
@@ -37,7 +37,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 | **SO** | **Proposal Specific Objective (Summary)** |
 | --- | --- |
 | **1** | Tabletop reactor (ESP32, load cell, pH probe, temperature sensor) producing a timestamped telemetry stream. |
-| **2** | Soft-sensor model converting cumulative  loss to fractional conversion and live . |
+| **2** | Soft-sensor model converting cumulative CO2 mass loss to fractional conversion and a live calcium concentration estimate (g Ca/L). |
 | **3** | Kalman-filter rate estimation, kinetic completion forecast, and 7-state monitoring endpoint review (automatic drain gated behind hardware and empirical safety sign-off). |
 | **4** | Thirty paired batches validated against EDTA complexometric titration (triplicate) to quantify accuracy. |
 | **5** | Manual vs. Eggsfert comparison of cycle time, calcium yield, and batch-to-batch variance. |
@@ -100,7 +100,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **I want to** view live estimates of calcium concentration in grams per liter (g/L) and fractional conversion (α),
     - **So that** I can track current fertilizer strength while the reaction is underway.
 - **Acceptance Criteria (Gherkin):**
-    - **AC-OFC-03.1:** Given timestamped mass-loss data, when processed through the stoichiometric soft-sensor equation, then the mobile HMI displays the instantaneous calcium concentration in  with model confidence bounds.
+    - **AC-OFC-03.1:** Given timestamped mass-loss data, when processed through the stoichiometric soft-sensor equation, then the mobile HMI displays the estimated calcium concentration in g Ca/L with model confidence bounds.
     - **AC-OFC-03.2:** Given fractional conversion (α) calculations, the app displays an animated progress ring from 0% to 100% of theoretical yield.
 
 ### **US-OFC-04: Shrinking-Core Predictive Time-to-Completion**
@@ -110,10 +110,10 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 - **Linked Objective / Scope:** Specific Objective 3 & Scope 3
 - **User Story:**
     - **As an** Operator,
-    - **I want to** view a dynamic completion countdown predicted by the calibrated depleted-slab kinetic model,
+    - **I want to** view a dynamic completion countdown predicted by the calibrated depleted-slab kinetic model (used for thin shell flakes in place of the earlier shrinking-core form),
     - **So that** I can prepare collection containers and schedule distribution before the reaction ends.
 - **Acceptance Criteria (Gherkin):**
-    - **AC-OFC-04.1:** Given the reaction reaches 15% conversion, when early telemetry is fitted to the kinetic curve, then the mobile app displays an estimated time remaining countdown (e.g., "Est. Completion: 45 minutes").
+    - **AC-OFC-04.1:** Given a calibrated kinetic model and at least 2 hours of valid telemetry, when the data are fitted to the kinetic curve, then the mobile app displays an estimated time remaining (e.g., "Est. completion: about 18 hours"). Forecasts at 2, 6, and 12 hours are saved unchanged so they can be scored later.
     - **AC-OFC-04.2:** Given temperature shifts affect the reaction rate, then the model re-estimates parameters and dynamically updates the countdown.
 
 ### **US-OFC-05: Candidate Endpoint Review & Supervised Drain Gate**
@@ -128,6 +128,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 - **Acceptance Criteria (Gherkin):**
     - **AC-OFC-05.1:** Given the onboard 7-state monitoring state machine (safe startup, safe idle, active monitoring, candidate review, safety hold review, latched fault, and recorded completion) satisfies configured rate-stability and pH-window criteria, then the system enters the candidate review state, notifies the operator, keeps automatic actuation disabled in monitoring-only mode until hardware and empirical safety sign-off, and records completion only after explicit operator/laboratory disposition.
     - **AC-OFC-05.2:** Given an emergency or abnormal sensor reading (e.g., thermal warning or sensor fault), then the state machine latches a safety hold review or fault state, disables dependent estimates, and requires physical hardware E-stop/inspection and explicit acknowledgement before returning to safe idle.
+    - **AC-OFC-05.3:** Given a batch that will be drained by hand, when the calibrated pH reading is below 5.20, the temperature is 45.0 °C or higher, a reading is invalid, the dwell period has not passed, or the batch log is incomplete, then the app shows "Hold: do not drain" and the batch is kept for laboratory review.
 
 ### **US-OFC-06: EDTA Titration Data Entry & CSV Dataset Export**
 
@@ -139,7 +140,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **I want to** enter laboratory EDTA complexometric titration results into the mobile app and export batch logs,
     - **So that** soft-sensor accuracy is verified against the laboratory reference method and exported.
 - **Acceptance Criteria (Gherkin):**
-    - **AC-OFC-06.1:** Given a completed batch, when the user inputs 3 EDTA titration measurements, then the app calculates the average reference concentration and Mean Absolute Percentage Error (MAPE) against the soft-sensor.
+    - **AC-OFC-06.1:** Given a completed batch, when the user inputs 3 EDTA titration measurements, then the app calculates the average reference concentration and the absolute percentage error of the soft-sensor estimate for that batch. The Mean Absolute Percentage Error (MAPE) is calculated across batches.
     - **AC-OFC-06.2:** Given batch logs, when the user taps "Share / Export Batch Data", then the mobile app exports a .CSV file containing timestamped sensor data, soft-sensor estimates, and reference titration results.
 
 ## **4. Mobile User Stories: Community Urban Gardener (Gardener Mode)**
@@ -154,7 +155,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **I want to** receive a push notification on my smartphone when a batch has been harvested, bottled, and marked ready,
     - **So that** I can collect fresh fertilizer from the barangay station promptly.
 - **Acceptance Criteria (Gherkin):**
-    - **AC-GAR-01.1:** Given a batch has completed draining and the officer confirms bottling in the app, when the batch status is toggled to "Ready for Distribution", then registered gardeners receive a push notification: "Eggsfert Batch \#\[ID\] Ready! Strength: \[X\] g Ca/L".
+    - **AC-GAR-01.1:** Given a batch has passed the release checks, has completed draining, and the officer confirms bottling in the app, when the batch status is toggled to "Ready for Distribution", then registered gardeners receive a push notification: "Eggsfert Batch \#\[ID\] Ready! Strength: \[X\] g Ca/L (\[estimated or titrated\])". This feature is for use after the thesis; no batch is given to the public before the required FPA clearance.
     - **AC-GAR-01.2:** Given the gardener opens the app, the home tab shows the latest available batches and current distribution inventory at the barangay hall.
 
 ### **US-GAR-02: Bottle QR Code Scanner & Strength Verification**
@@ -165,9 +166,9 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 - **User Story:**
     - **As a** Community Urban Gardener,
     - **I want to** scan the QR code printed on the fertilizer bottle using my phone camera,
-    - **So that** the app automatically loads that specific bottle's verified calcium concentration.
+    - **So that** the app automatically loads that specific bottle's calcium concentration and shows whether it was estimated or titrated.
 - **Acceptance Criteria (Gherkin):**
-    - **AC-GAR-02.1:** Given a bottle with an Eggsfert QR code label, when scanned using the mobile app camera, then the app displays the batch ID, verified calcium concentration in , and production date.
+    - **AC-GAR-02.1:** Given a bottle with an Eggsfert QR code label, when scanned using the mobile app camera, then the app displays the batch ID, the calcium concentration in g Ca/L marked as estimated or titrated, and the production date.
     - **AC-GAR-02.2:** Given camera permissions are unavailable, the gardener can manually type the 6-character batch code printed on the label to retrieve the same specifications.
 
 ### **US-GAR-03: Smart Crop Dilution Calculator**
@@ -180,8 +181,9 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **I want to** select my target crop and input my watering container volume,
     - **So that** the app calculates the exact milliliters of fertilizer to add, so that dilution is consistent and the risk of leaf burn is reduced.
 - **Acceptance Criteria (Gherkin):**
-    - **AC-GAR-03.1:** Given a loaded batch concentration (e.g., 12.76 g/L), when the gardener selects "Tomato (research trial dilution 1:500)" and enters "1.5 Liters of water", then the app computes and outputs: "Add 3 mL of Eggsfert liquid to 1.5 L of water (1:500, about 25 mg Ca/L)" and shows that this dilution is untested. No crop recommendation is displayed until a target concentration has been supported by trials.
-    - **AC-GAR-03.2:** The calculation must be derived from target foliar PPM equations rather than static unverified ratios.
+    - **AC-GAR-03.1:** Given a titrated batch concentration (e.g., 12.76 g Ca/L), when the gardener selects "Tomato (research trial dilution 1:500)" and enters "1.5 Liters of water", then the app computes and outputs: "Add 3 mL of Eggsfert liquid to 1.5 L of water (1:500, about 25 mg Ca/L)" and shows that this dilution is untested. No crop recommendation is displayed until a target concentration has been supported by trials.
+    - **AC-GAR-03.1a:** Given a batch with only a soft-sensor estimate (e.g., 12.76 g Ca/L), when the same target is selected, then the app first raises the estimate by the 15% safety margin and rounds the dose down to the dispenser step, giving 2.6 mL in 1.5 L of water for a 0.1 mL step, and shows that the concentration is an estimate.
+    - **AC-GAR-03.2:** The calculation must be derived from the target foliar concentration (mg Ca/L) rather than static unverified ratios.
 
 ### **US-GAR-04: Foliar Application Guide & Deficiency Symptoms**
 
@@ -215,11 +217,11 @@ Each Specific Objective in the Eggsfert project proposal is mapped to the scope 
 
 | **Proposal Specific Objective** | **Scope Item** | **Subsystem / Module** | **Mapped User Stories** | **Defense Verification Benchmark** |
 | --- | --- | --- | --- | --- |
-| **Objective 1:** Gravimetric tracking of , pH, and temp telemetry via ESP32. | Scope 1, 2 | ESP32 Firmware + Sensors + Mobile HMI Screen | US-OFC-01, US-OFC-02 | End-to-end telemetry streaming; update interval ; zero-tare check. |
-| **Objective 2:** Soft-sensor model for fractional conversion & . | Scope 3 | Python Kinetic Engine + Mobile HMI View | US-OFC-03 | Real-time calculation accuracy vs. gravimetric mass-loss steps. |
+| **Objective 1:** Gravimetric tracking of CO2 mass loss, pH, and temp telemetry via ESP32. | Scope 1, 2 | ESP32 Firmware + Sensors + Mobile HMI Screen | US-OFC-01, US-OFC-02 | End-to-end telemetry streaming; screen update at least once every 5 seconds; zero-tare check. |
+| **Objective 2:** Soft-sensor model for fractional conversion & calcium concentration (g Ca/L). | Scope 3 | Python Kinetic Engine + Mobile HMI View | US-OFC-03 | Calculation check against known mass-loss steps; accuracy against titration is tested under Objective 4. |
 | **Objective 3:** Kalman filter rate estimation, completion forecast, and supervised endpoint gating. | Scope 3, 4 | Kalman Module + Kinetic Model + 7-State Monitoring FSM | US-OFC-04, US-OFC-05 | Completion forecast verification; candidate review gating with automatic physical actuation disabled in monitoring-only mode. |
-| **Objectives 4 & 5:** 30-batch EDTA titration comparison and variance reduction. | Scope 6, 10 | Mobile Titration Input Form + CSV Exporter | US-OFC-06 | Triplicate titration entry; automatic MAPE computation and .CSV export. |
-| **Objective 6:** Cross-platform mobile app with notifications & calculated dilution ratios. | Scope 7, 8 | Mobile Push Service + QR Scanner + Dilution Engine | US-GAR-01, US-GAR-02, US-GAR-03, US-GAR-04, US-GAR-05 | Push alert delivery test; mathematical dilution verification (g/L → mL/L). |
+| **Objectives 4 & 5:** 30-batch EDTA titration comparison and five-pair manual comparison. | Scope 6, 10 | Mobile Titration Input Form + CSV Exporter | US-OFC-06 | Triplicate titration entry; automatic MAPE computation and .CSV export. |
+| **Objective 6:** Cross-platform mobile app with notifications & calculated dilution ratios. | Scope 7, 8 | Mobile Push Service + QR Scanner + Dilution Engine | US-GAR-01, US-GAR-02, US-GAR-03, US-GAR-04, US-GAR-05 | Push alert delivery test; mathematical dilution verification (g Ca/L to mL of stock per L of water). |
 | **Objective 7:** Seedling-test evidence and public release of the reaction-curve dataset. | Scope 9, 10 | CSV Exporter + Crop Guidance Content | US-OFC-06, US-GAR-04 | Exported dataset ready for public release; application guidance reflects seedling-test findings and states that no yield benefit has been shown. |
 
 
@@ -232,9 +234,9 @@ The proposal's stated limitations shape what the software can promise. They are 
 
 | **Area** | **Constraint** |
 | --- | --- |
-| **Power dependency** | No battery backup: a power outage ruins the batch's data. Edge buffering (US-OFC-02) covers network loss only, not power loss. |
-| **Batch size** | Small laboratory-scale batches of about 1 to 5 liters. Large-scale or continuous production is out of scope. |
-| **Materials** | Only the eggshell and acetic acid mixture is tested. The software is built to accept other materials later, but they are not verified. |
+| **Power dependency** | The reactor has no built-in battery. A separate 500 VA uninterruptible power supply is planned and covers about 2 to 4 hours; a longer outage stops the batch, which is then held and not used. Edge buffering (US-OFC-02) covers network loss only, not power loss. |
+| **Batch size** | Small laboratory-scale batches of 4.0 L of vinegar in a 5.0 L vessel. Large-scale or continuous production is out of scope. |
+| **Materials** | Only chicken eggshell with cane vinegar will be tested. The software is built to accept other materials later, but they are not verified. |
 | **Product type** | A calcium fertilizer to feed plants, not a liming agent for neutralizing acidic soil. The app's dilution guidance is foliar/feeding oriented. |
 | **Agronomic testing** | Single crop, controlled screenhouse, four-week seedling test; no fruit yield or blossom-end rot data. Crop presets in the app beyond the tested crop are reference content only. |
 | **Hardware status** | Indoor academic prototype: not weatherproofed, ruggedized, or certified for commercial fertilizer production. |
