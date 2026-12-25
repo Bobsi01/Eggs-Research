@@ -40,7 +40,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 | **2** | Soft-sensor model converting cumulative CO2 mass loss to fractional conversion and a live calcium concentration estimate (g Ca/L). |
 | **3** | Kalman-filter rate estimation, kinetic completion forecast, and 7-state monitoring endpoint review (automatic drain gated behind hardware and empirical safety sign-off). |
 | **4** | Thirty paired batches validated against EDTA complexometric titration (triplicate) to quantify accuracy. |
-| **5** | Manual vs. Eggsfert comparison of cycle time, calcium yield, and batch-to-batch variance. |
+| **5** | Adapted manual method vs. Eggsfert comparison of cycle time, labor, calcium concentration, recovered calcium mass, and batch-to-batch variance. |
 | **6** | FastAPI/REST backend and cross-platform mobile application (officer HMI mode and gardener mode) with concentration label and dilution ratio. |
 | **7** | Four-week, 50-pot tomato seedling test of leaf safety and early growth, comparing leaf spray with soil application against a water control and a commercial calcium leaf spray; open reaction-curve dataset. |
 
@@ -73,7 +73,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **So that** gravimetric carbon dioxide tracking begins from an accurate, calibrated baseline.
 - **Acceptance Criteria (Gherkin):**
     - **AC-OFC-01.0:** Given the mobile app is opened, when accessing the Reactor HMI section, then the app prompts for an authorized Operator PIN/credentials, ensuring Community Gardeners cannot access reactor controls or trigger solenoid valves.
-    - **AC-OFC-01.1:** Given the reactor is powered on and connected via WiFi/Bluetooth, when the officer opens "New Batch" in the mobile app, selects the validated feedstock profile (chicken baseline; supplementary clean quail or clean unsalted duck profiles remain locked behind multi-species empirical validation, with an explicit intake checklist rejecting salted *itlog na maalat*, pidan, and *balut* shells), inputs eggshell mass (g) and acid volume (mL), and taps "Tare & Start", then the load cell records the baseline and a unique batch identifier and baseline record are created in active monitoring state.
+    - **AC-OFC-01.1:** Given the reactor is powered on and connected via WiFi/Bluetooth, when the officer opens "New Batch" in the mobile app, selects the baseline feedstock profile (chicken, validation pending; supplementary clean quail or clean unsalted duck profiles remain locked behind multi-species empirical validation, with an explicit intake checklist rejecting salted *itlog na maalat*, pidan, and *balut* shells), inputs eggshell mass (g) and acid volume (mL), and taps "Tare & Start", then the load cell records the baseline and a unique batch identifier and baseline record are created in active monitoring state.
     - **AC-OFC-01.2:** Given the load cell reading is unstable or drifting before start, then the mobile screen displays a calibration warning before allowing the operator to proceed.
 
 
@@ -113,7 +113,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **I want to** view a dynamic completion countdown predicted by the calibrated depleted-slab kinetic model (used for thin shell flakes in place of the earlier shrinking-core form),
     - **So that** I can prepare collection containers and schedule distribution before the reaction ends.
 - **Acceptance Criteria (Gherkin):**
-    - **AC-OFC-04.1:** Given a calibrated kinetic model and at least 2 hours of valid telemetry, when the data are fitted to the kinetic curve, then the mobile app displays an estimated time remaining (e.g., "Est. completion: about 18 hours"). Forecasts at 2, 6, and 12 hours are saved unchanged so they can be scored later.
+    - **AC-OFC-04.1:** Given a calibrated kinetic model and at least 2 hours of valid telemetry, when the data are fitted to the kinetic curve, then the mobile app displays an estimated time remaining (e.g., "Est. completion: about 18 hours"). Forecasts at 2, 6, and 12 hours are saved unchanged as total time from the start of the reaction (elapsed time plus time remaining) so they can be scored later.
     - **AC-OFC-04.2:** Given temperature shifts affect the reaction rate, then the model re-estimates parameters and dynamically updates the countdown.
 
 ### **US-OFC-05: Candidate Endpoint Review & Supervised Drain Gate**
@@ -128,7 +128,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 - **Acceptance Criteria (Gherkin):**
     - **AC-OFC-05.1:** Given the onboard 7-state monitoring state machine (safe startup, safe idle, active monitoring, candidate review, safety hold review, latched fault, and recorded completion) satisfies configured rate-stability and pH-window criteria, then the system enters the candidate review state, notifies the operator, keeps automatic actuation disabled in monitoring-only mode until hardware and empirical safety sign-off, and records completion only after explicit operator/laboratory disposition.
     - **AC-OFC-05.2:** Given an emergency or abnormal sensor reading (e.g., thermal warning or sensor fault), then the state machine latches a safety hold review or fault state, disables dependent estimates, and requires physical hardware E-stop/inspection and explicit acknowledgement before returning to safe idle.
-    - **AC-OFC-05.3:** Given a batch that will be drained by hand, when the calibrated pH reading is below 5.20, the temperature is 45.0 °C or higher, a reading is invalid, the dwell period has not passed, or the batch log is incomplete, then the app shows "Hold: do not drain" and the batch is kept for laboratory review.
+    - **AC-OFC-05.3:** Given a batch that will be drained by hand, when the calibrated pH reading is below 5.20, the temperature is 45.0 °C or higher, a reading is invalid, the dwell period has not passed, or the batch log is incomplete, then the app shows "Hold: do not drain" and the batch is kept for laboratory review. If the reviewer decides to discard it, a supervised disposal record is kept and the batch is not marked as a completed product.
 
 ### **US-OFC-06: EDTA Titration Data Entry & CSV Dataset Export**
 
@@ -140,7 +140,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **I want to** enter laboratory EDTA complexometric titration results into the mobile app and export batch logs,
     - **So that** soft-sensor accuracy is verified against the laboratory reference method and exported.
 - **Acceptance Criteria (Gherkin):**
-    - **AC-OFC-06.1:** Given a completed batch, when the user inputs 3 EDTA titration measurements, then the app calculates the average reference concentration and the absolute percentage error of the soft-sensor estimate for that batch. The Mean Absolute Percentage Error (MAPE) is calculated across batches.
+    - **AC-OFC-06.1:** Given a completed batch, when the user inputs 3 EDTA titration measurements, then the app calculates the average reference concentration and the absolute percentage error of the soft-sensor estimate for that batch. If the estimate or a valid reference is missing, no percentage error is shown and the batch is listed with the reason. The Mean Absolute Percentage Error (MAPE) is calculated across batches.
     - **AC-OFC-06.2:** Given batch logs, when the user taps "Share / Export Batch Data", then the mobile app exports a .CSV file containing timestamped sensor data, soft-sensor estimates, and reference titration results.
 
 ## **4. Mobile User Stories: Community Urban Gardener (Gardener Mode)**
@@ -182,7 +182,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **So that** the app calculates the exact milliliters of fertilizer to add, so that dilution is consistent and the risk of leaf burn is reduced.
 - **Acceptance Criteria (Gherkin):**
     - **AC-GAR-03.1:** Given a titrated batch concentration (e.g., 12.76 g Ca/L), when the gardener selects "Tomato (research trial dilution 1:500)" and enters "1.5 Liters of water", then the app computes and outputs: "Add 3 mL of Eggsfert liquid to 1.5 L of water (1:500, about 25 mg Ca/L)" and shows that this dilution is untested. No crop recommendation is displayed until a target concentration has been supported by trials.
-    - **AC-GAR-03.1a:** Given a batch with only a soft-sensor estimate (e.g., 12.76 g Ca/L), when the same target is selected, then the app first raises the estimate by the 15% safety margin and rounds the dose down to the dispenser step, giving 2.6 mL in 1.5 L of water for a 0.1 mL step, and shows that the concentration is an estimate.
+    - **AC-GAR-03.1a:** Given a batch with only a soft-sensor estimate (e.g., 12.76 g Ca/L), when the same target is selected, then the app first raises the estimate by the 15% safety margin and rounds the dose down to the dispenser step, giving 2.6 mL of liquid in a final volume of about 1.5 L for a 0.1 mL step, and shows that the concentration is an estimate.
     - **AC-GAR-03.2:** The calculation must be derived from the target foliar concentration (mg Ca/L) rather than static unverified ratios.
 
 ### **US-GAR-04: Foliar Application Guide & Deficiency Symptoms**

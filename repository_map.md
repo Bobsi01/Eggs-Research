@@ -44,7 +44,8 @@ Note: the existing folder name uses the spelling `Quill`; biological feedstock d
 - `13_Remaining_Unresolved_Findings_Report.md`: register of findings left open after the earlier audits.
 - `14_Independent_Research_QA_Report.md`: independent research QA (2026-12-24) with findings, fixes applied, and items still open.
 - `15_Independent_Pre_Testing_QA_Report.md`: independent pre-testing QA (2026-12-24) of the revised protocol, with blockers and major findings.
-- `16_Research_QA_and_Fix_Report.md`: research QA and fix report (2026-12-25) with the verdict on each report 15 finding, the full source table, recalculated numbers, and decisions still needed.
+- `16_Research_QA_and_Fix_Report.md`: research QA and fix report (2026-12-25) with the verdict on each report 15 finding, the full source table, recalculated numbers, decisions still needed, and the response to each report 17 finding.
+- `17_Independent_QA_of_Research_Fixes.md`: independent QA of the report 16 changes at commit 78c5806, with 20 findings (kept unchanged).
 
 ## Optional multi-repo cross-examination inputs
 
