@@ -151,20 +151,18 @@ The research budget covers one reactor, its calibration, laboratory testing, a s
 *How the Research Budget Adds Up*
 
 ```mermaid
-flowchart LR
-    A1["A1 Hardware: PHP 12,246.00"] --> SUB["Subtotal: PHP 30,074.32"]
-    A2["A2 Calibration: PHP 2,342.00"] --> SUB
-    A3["A3 Validation: PHP 7,450.00"] --> SUB
-    A4["A4 Seedling test: PHP 2,470.00"] --> SUB
-    A5["A5 Vinegar: PHP 5,566.32"] --> SUB
-    A6["A6 Software: PHP 0.00"] --> SUB
-    SUB --> A7["Plus A7 contingency: PHP 2,757.43"]
-    A7 --> TOT["Total cost: PHP 32,831.75"]
-    TOT --> INK["Less loaned glassware: PHP 2,500.00"]
-    INK --> CASH["Net cash needed: PHP 30,331.75"]
-    FUND["Planned funding: PHP 32,500.00"] --> HEAD["Cash left over: PHP 2,168.25"]
-    CASH --> HEAD
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24", "xyChart": {"backgroundColor": "#FFFFFF", "plotColorPalette": "#1F6B3A,#D9803F,#FFFFFF,#FFFFFF", "xAxisLabelColor": "#1F2D24", "yAxisLabelColor": "#4A5A50", "xAxisTitleColor": "#1F2D24", "yAxisTitleColor": "#4A5A50", "xAxisLineColor": "#B8C4BB", "yAxisLineColor": "#B8C4BB", "xAxisTickColor": "#B8C4BB", "yAxisTickColor": "#B8C4BB"}}, "xyChart": {"width": 760, "height": 520, "xAxis": {"labelFontSize": 14}, "yAxis": {"labelFontSize": 13, "titleFontSize": 14}}}}%%
+xychart-beta horizontal
+    x-axis ["A1 Hardware: 12,246.00", "A2 Calibration: 2,342.00", "A3 Validation: 7,450.00", "A4 Seedling test: 2,470.00", "A5 Vinegar: 5,566.32", "A6 Software: 0.00", "A7 Contingency: 2,757.43", "Total cost: 32,831.75", "Loaned glassware: -2,500.00", "Net cash needed: 30,331.75", "Planned funding: 32,500.00", "Cash left over: 2,168.25"]
+    y-axis "Pesos (₱)" 0 --> 35000
+    %% Totals are drawn in green and single amounts in orange. The white bars hide the part below each start point.
+    bar [0, 0, 0, 0, 0, 0, 0, 32831.75, 0, 30331.75, 32500, 0]
+    bar [12246, 14588, 22038, 24508, 30074.32, 0, 32831.75, 0, 32831.75, 0, 0, 32500]
+    bar [0, 12246, 14588, 22038, 24508, 0, 30074.32, 0, 30331.75, 0, 0, 30331.75]
+    bar [0, 12246, 14588, 22038, 24508, 0, 30074.32, 0, 30331.75, 0, 0, 30331.75]
 ```
+
+In Figure 1, orange bars are single amounts and green bars are totals.
 
 **2.2 Funding Buffer and Changes from the Proposal**
 
@@ -296,14 +294,18 @@ In the base case, break-even is 46.9%. A level is met only if the unrounded NPV 
 *Cost and Value per Gram of Calcium*
 
 ```mermaid
-xychart-beta
-    title "Cost and Value per Gram of Calcium (PHP)"
-    x-axis ["Eggsfert cash", "Eggsfert variable", "Eggsfert 5-year", "Eggsfert value at 60%", "NutriHydro (assumed)"]
-    y-axis "PHP per gram of calcium" 0 --> 35
-    bar [4.79, 7.56, 14.26, 19.20, 32.00]
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24", "xyChart": {"backgroundColor": "#FFFFFF", "plotColorPalette": "#1F6B3A,#D9803F,#FFFFFF,#FFFFFF", "xAxisLabelColor": "#1F2D24", "yAxisLabelColor": "#4A5A50", "xAxisTitleColor": "#1F2D24", "yAxisTitleColor": "#4A5A50", "xAxisLineColor": "#B8C4BB", "yAxisLineColor": "#B8C4BB", "xAxisTickColor": "#B8C4BB", "yAxisTickColor": "#B8C4BB"}}, "xyChart": {"width": 760, "height": 300, "xAxis": {"labelFontSize": 14}, "yAxis": {"labelFontSize": 13, "titleFontSize": 14}}}}%%
+xychart-beta horizontal
+    x-axis ["Eggsfert cash: 4.79", "Eggsfert variable: 7.56", "Eggsfert five-year: 14.26", "Eggsfert value at 60%: 19.20", "NutriHydro (assumed): 32.00"]
+    y-axis "Pesos per gram of calcium (₱)" 0 --> 35
+    %% Costs are drawn in green and prices or values in orange. The white bars trim the axis margin.
+    bar [4.79, 7.56, 14.26, 0, 0]
+    bar [0, 0, 0, 19.2, 32.0]
+    bar [0, 0, 0, 0, 0]
+    bar [0, 0, 0, 0, 0]
 ```
 
-Figure 2 shows that the five-year cost lies below the assumed 60% value, which is why the base case gives a gain.
+In Figure 2, green bars are costs and orange bars are values or prices. The figure shows that the five-year cost lies below the assumed 60% value, which is why the base case gives a gain.
 
 ---
 
@@ -367,14 +369,19 @@ Figure 2 shows that the five-year cost lies below the assumed 60% value, which i
 
 **Figure 3**
 
-*Five-Year NPV Across Cases (PHP)*
+*Five-Year NPV Across Cases (₱)*
 
 ```mermaid
-xychart-beta
-    title "Five-Year NPV Across Cases (PHP)"
-    x-axis ["Bulk nitrate", "Barangay cash", "Conservative", "Base at 15%", "Base at 10%", "Base at 8%", "Six units, each", "Optimistic"]
-    y-axis "NPV (PHP)" -65000 --> 140000
-    bar [-58982, -56880, -22477, 15492, 19424, 21235, 30741, 132955]
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24", "xyChart": {"backgroundColor": "#FFFFFF", "plotColorPalette": "#1F6B3A,#D9803F,#FFFFFF,#FFFFFF,#4A5A50", "xAxisLabelColor": "#1F2D24", "yAxisLabelColor": "#4A5A50", "xAxisTitleColor": "#1F2D24", "yAxisTitleColor": "#4A5A50", "xAxisLineColor": "#B8C4BB", "yAxisLineColor": "#B8C4BB", "xAxisTickColor": "#B8C4BB", "yAxisTickColor": "#B8C4BB"}}, "xyChart": {"width": 760, "height": 420, "xAxis": {"labelFontSize": 14}, "yAxis": {"labelFontSize": 13, "titleFontSize": 14}}}}%%
+xychart-beta horizontal
+    x-axis ["Bulk nitrate: -58,982", "Barangay cash: -56,880", "Conservative: -22,477", "Base at 15%: 15,492", "Base at 10%: 19,424", "Base at 8%: 21,235", "Six units, each: 30,741", "Optimistic: 132,955"]
+    y-axis "Five-year NPV (₱)" -80000 --> 140000
+    %% Gains are drawn in green and losses in brown. The white bars hide the part below each start point.
+    bar [-80000, -80000, -80000, 15492, 19424, 21235, 30741, 132955]
+    bar [0, 0, 0, -80000, -80000, -80000, -80000, -80000]
+    bar [-58982, -56880, -22477, 0, 0, 0, 0, 0]
+    bar [-58982, -56880, -22477, 0, 0, 0, 0, 0]
+    line [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
 Figure 3 shows how widely the result varies. "Bulk nitrate" is the case where the output is worth only as much as bulk calcium nitrate (Section 5.3).
@@ -519,17 +526,21 @@ The harder problem is demand. Six units would make 288,000 L of spray per year (
 
 **Figure 4**
 
-*One Unit Compared with a Six-Unit Cluster, per Unit (PHP)*
+*One Unit Compared with a Six-Unit Cluster, per Unit (₱)*
 
 ```mermaid
-xychart-beta
-    title "One Unit vs. Six-Unit Cluster, per Unit (PHP)"
-    x-axis ["1: fixed/yr", "6: fixed/yr", "1: OPEX/yr", "6: OPEX/yr", "1: NPV", "6: NPV", "1: TCO", "6: TCO"]
-    y-axis "PHP per unit" 0 --> 90000
-    bar [5209, 2739, 14471, 12000, 19424, 30741, 87361, 73058]
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24", "xyChart": {"backgroundColor": "#FFFFFF", "plotColorPalette": "#1F6B3A,#D9803F,#FFFFFF,#FFFFFF", "xAxisLabelColor": "#1F2D24", "yAxisLabelColor": "#4A5A50", "xAxisTitleColor": "#1F2D24", "yAxisTitleColor": "#4A5A50", "xAxisLineColor": "#B8C4BB", "yAxisLineColor": "#B8C4BB", "xAxisTickColor": "#B8C4BB", "yAxisTickColor": "#B8C4BB"}}, "xyChart": {"width": 760, "height": 420, "xAxis": {"labelFontSize": 14}, "yAxis": {"labelFontSize": 13, "titleFontSize": 14}}}}%%
+xychart-beta horizontal
+    x-axis ["Fixed cost per year, 1 unit: 5,209", "Fixed cost per year, 6 units: 2,739", "OPEX per year, 1 unit: 14,471", "OPEX per year, 6 units: 12,000", "NPV, 1 unit: 19,424", "NPV, 6 units: 30,741", "TCO, 1 unit: 87,361", "TCO, 6 units: 73,058"]
+    y-axis "Pesos per unit (₱)" 0 --> 90000
+    %% One unit is drawn in green and one unit within the six-unit cluster in orange. The white bars trim the axis margin.
+    bar [5209, 0, 14471, 0, 19424, 0, 87361, 0]
+    bar [0, 2739, 0, 12000, 0, 30741, 0, 73058]
+    bar [0, 0, 0, 0, 0, 0, 0, 0]
+    bar [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-In Figure 4, "1" is one unit and "6" is one unit within the cluster.
+In Figure 4, "1 unit" is a single unit (green) and "6 units" is one unit within the cluster (orange).
 
 ---
 

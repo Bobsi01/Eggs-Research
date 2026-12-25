@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 466" width="800" height="466" role="img" aria-labelledby="t d">
+<title id="t">Power supply and liquid path</title>
+<desc id="d">A 12 V supply feeds the locked motors, pump, and valve directly and feeds the boards and sensors through 5 V step-down converters. The liquid flows from the vessel through a filter to a manual valve.</desc>
+<style>
+text{font-family:"Segoe UI",Inter,Arial,sans-serif;fill:#1F2D24;font-size:14px}
+.b{font-weight:700}.s{font-size:12.5px}.m{fill:#4A5A50}.w{fill:#fff}.h{font-size:16px;font-weight:700}
+.lead{stroke:#7A8A80;stroke-width:1;fill:none}.halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.e{stroke:#4A5A50;stroke-width:1.6;fill:none}.pl{stroke-dasharray:5 4}
+.wire{stroke:#3B7DB8;stroke-width:1.8;fill:none}
+.lock{stroke:#7A8A80;stroke-width:1.6;stroke-dasharray:5 4;fill:#fff}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5A50"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F6B3A"/></marker><marker id="o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2683A"/></marker>
+<linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBD9"/><stop offset="1" stop-color="#B9D9BF"/></linearGradient></defs>
+<rect width="800" height="466" fill="#fff"/>
+<rect x="12" y="118" width="384" height="186" rx="10" fill="#F8FAF8" stroke="#C9D6CC" stroke-width="1.6" />
+<text x="44" y="140" class="b m" text-anchor="start">12 V side: motors and valve (locked)</text>
+<rect x="412" y="12" width="376" height="442" rx="10" fill="#F8FAF8" stroke="#C9D6CC" stroke-width="1.6" />
+<text x="426" y="34" class="b m" text-anchor="start">5 V and 3.3 V side: boards and sensors</text>
+<rect x="12" y="318" width="384" height="136" rx="10" fill="#F8FAF8" stroke="#C9D6CC" stroke-width="1.6" />
+<text x="26" y="340" class="b m" text-anchor="start">Liquid path</text>
+<rect x="12" y="46" width="150" height="50" rx="8" fill="#FBEFE6" stroke="#C2683A" stroke-width="1.6" /><text x="87.0" y="67.5" class="b" text-anchor="middle">220 V AC</text>
+<text x="87.0" y="84.5" class="s" text-anchor="middle">through a 500 VA UPS</text>
+<rect x="200" y="46" width="160" height="50" rx="8" fill="#1F6B3A" stroke="#14502A" stroke-width="1.6" /><text x="280.0" y="67.5" class="b w" text-anchor="middle">12 V 15 A</text>
+<text x="280.0" y="84.5" class="b w" text-anchor="middle">power supply</text>
+<rect x="50" y="154" width="146" height="46" rx="8" fill="#fff" stroke="#7A8A80" stroke-width="1.6" stroke-dasharray="5 4"/><text x="123.0" y="182.0" class="b" text-anchor="middle">Motor driver</text>
+<rect x="236" y="154" width="146" height="46" rx="8" fill="#fff" stroke="#7A8A80" stroke-width="1.6" stroke-dasharray="5 4"/><text x="309.0" y="182.0" class="b" text-anchor="middle">Crusher motor</text>
+<rect x="50" y="226" width="146" height="56" rx="8" fill="#fff" stroke="#7A8A80" stroke-width="1.6" stroke-dasharray="5 4"/><text x="123.0" y="250.5" class="b" text-anchor="middle">4-channel</text>
+<text x="123.0" y="267.5" class="b" text-anchor="middle">isolated relays</text>
+<rect x="236" y="212" width="146" height="36" rx="8" fill="#fff" stroke="#7A8A80" stroke-width="1.6" stroke-dasharray="5 4"/><text x="309.0" y="235.0" class="b" text-anchor="middle">Dosing pump</text>
+<rect x="236" y="256" width="146" height="40" rx="8" fill="#fff" stroke="#7A8A80" stroke-width="1.6" stroke-dasharray="5 4"/><text x="309.0" y="272.5" class="b" text-anchor="middle">Drain valve</text>
+<text x="309.0" y="289.5" class="s" text-anchor="middle">normally closed</text>
+<rect x="430" y="50" width="150" height="50" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="505.0" y="71.5" class="b" text-anchor="middle">5 V step-down</text>
+<text x="505.0" y="88.5" class="b" text-anchor="middle">converters</text>
+<rect x="630" y="50" width="140" height="384" rx="8" fill="#1F6B3A" stroke="#14502A" stroke-width="1.6" /><text x="700.0" y="238.5" class="b w" text-anchor="middle">Controller</text>
+<text x="700.0" y="255.5" class="b w" text-anchor="middle">boards</text>
+<rect x="430" y="128" width="150" height="44" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="505.0" y="155.0" class="b" text-anchor="middle">pH probe board</text>
+<rect x="430" y="196" width="150" height="44" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="505.0" y="223.0" class="b" text-anchor="middle">2:1 voltage divider</text>
+<rect x="430" y="264" width="150" height="50" rx="8" fill="#fff" stroke="#7A8A80" stroke-width="1.6" stroke-dasharray="5 4"/><text x="505.0" y="285.5" class="b" text-anchor="middle">16-bit pH converter</text>
+<text x="505.0" y="302.5" class="s" text-anchor="middle">External (planned)</text>
+<rect x="430" y="334" width="150" height="44" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="505.0" y="352.5" class="b" text-anchor="middle">Load-cell converter</text>
+<text x="505.0" y="369.5" class="s" text-anchor="middle">and 5 kg load cell</text>
+<rect x="430" y="394" width="150" height="40" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="505.0" y="419.0" class="b" text-anchor="middle">Temperature probe</text>
+<rect x="26" y="360" width="104" height="56" rx="8" fill="#E8F1F9" stroke="#3B7DB8" stroke-width="1.6" /><text x="78.0" y="384.5" class="b" text-anchor="middle">5.0 L vessel</text>
+<text x="78.0" y="401.5" class="s" text-anchor="middle">4.0 L of liquid</text>
+<rect x="154" y="360" width="92" height="56" rx="8" fill="#E8F1F9" stroke="#3B7DB8" stroke-width="1.6" /><text x="200.0" y="384.5" class="b" text-anchor="middle">80-mesh</text>
+<text x="200.0" y="401.5" class="b" text-anchor="middle">steel filter</text>
+<rect x="274" y="342" width="108" height="44" rx="8" fill="#fff" stroke="#7A8A80" stroke-width="1.6" stroke-dasharray="5 4"/><text x="328.0" y="360.5" class="b" text-anchor="middle">Drain valve</text>
+<text x="328.0" y="377.5" class="s" text-anchor="middle">(locked)</text>
+<rect x="274" y="398" width="108" height="46" rx="8" fill="#E8F1F9" stroke="#3B7DB8" stroke-width="1.6" /><text x="328.0" y="417.5" class="b" text-anchor="middle">Manual valve</text>
+<text x="328.0" y="434.5" class="s" text-anchor="middle">(used now)</text>
+<path d="M162 71H198" class="e" marker-end="url(#a)"/>
+<path d="M360 71H428" class="e" marker-end="url(#a)"/>
+<text x="386" y="64" class="s halo" text-anchor="middle">12 V</text>
+<path d="M280 96V108H30V177H48" class="e" marker-end="url(#a)"/>
+<path d="M30 177V254H48" class="e" marker-end="url(#a)"/>
+<path d="M196 177H234" class="e" marker-end="url(#a)"/>
+<path d="M196 254H216V230H234" class="e" marker-end="url(#a)"/>
+<path d="M216 254V276H234" class="e" marker-end="url(#a)"/>
+<path d="M580 75H628" class="e" marker-end="url(#a)"/>
+<text x="604" y="68" class="s halo" text-anchor="middle">5 V</text>
+<path d="M505 100V126" class="e" marker-end="url(#a)"/>
+<path d="M505 172V194" class="e" marker-end="url(#a)"/>
+<path d="M505 240V262" class="e" marker-end="url(#a)"/>
+<path d="M580 289H628" class="e" marker-end="url(#a)"/>
+<path d="M580 356H628" class="e" marker-end="url(#a)"/>
+<path d="M580 414H628" class="e" marker-end="url(#a)"/>
+<path d="M130 388H152" class="e" marker-end="url(#a)"/>
+<path d="M246 388H260V364H272" class="e" marker-end="url(#a)"/>
+<path d="M260 388V421H272" class="e" marker-end="url(#a)"/>
+</svg>

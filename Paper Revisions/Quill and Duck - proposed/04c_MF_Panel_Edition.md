@@ -82,12 +82,25 @@ Caloocan was screened in three groups:
 *From All Barangays to the Caloocan Milestones*
 
 ```mermaid
-flowchart TD
-    TAM["Total market: 42,011 barangays nationwide"] --> SAM["Reachable market: 1,715 barangays in NCR"]
-    SAM --> CAL["Caloocan City: 193 barangays and 89 public schools"]
-    CAL --> SOM1["Year 1: 6 units (Barangay 173 and 5 in Bagong Silang)"]
-    SOM1 --> SOM3["Year 3: 29 units (as many as North Caloocan's barangays)"]
-    SOM3 --> SOM5["Year 5: 58 units (adds 29 schools or southern gardens)"]
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 22, "padding": 10, "wrappingWidth": 140, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart LR
+    subgraph TAM["Total market: 42,011 barangays nationwide"]
+        subgraph SAM["Reachable market: 1,715 barangays in NCR"]
+            subgraph CAL["Caloocan City: 193 barangays and 89 public schools"]
+                Y1("<b>Year 1: 6 units</b><br/>Barangay 173 and 5 in Bagong Silang"):::main --> Y3("<b>Year 3: 29 units</b><br/>As many as North Caloocan's barangays"):::main --> Y5("<b>Year 5: 58 units</b><br/>Adds 29 schools or southern gardens"):::strong
+            end
+        end
+    end
+    style TAM fill:#FBEFE6,stroke:#C2683A
+    style SAM fill:#FFFFFF,stroke:#C2683A
+    style CAL fill:#F8FAF8,stroke:#1F6B3A
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
 ```
 
 Figure 1 shows how the numbers narrow. Table 3 gives the cost at each level.
@@ -177,7 +190,29 @@ The Financial Feasibility Study gives the stress tests (Section 5.4) and the sav
 
 **4. The Buyer Is Not the User**
 
-**The barangay council pays, but the gardener uses the product.** Each has different needs, so a successful plan must serve both (Table 6).
+**The barangay council pays, but the gardener uses the product.** Each has different needs, so a successful plan must serve both (Figure 2 and Table 6).
+
+**Figure 2**
+
+*Who Pays and Who Uses the Product*
+
+```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 60, "padding": 14, "wrappingWidth": 190, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart LR
+    CO("<b>Barangay council</b><br/>Buyer"):::ext
+    RX("<b>Eggsfert reactor</b><br/>Run by the barangay"):::strong
+    GA("<b>Community gardener</b><br/>User; does not pay"):::main
+    CO -->|"20% Development Fund:<br/>equipment"| RX
+    CO -->|"General Fund (MOOE):<br/>₱11,073.17 per year"| RX
+    RX -->|"Labeled liquid and<br/>dosing card"| GA
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
+```
 
 **Table 6**
 

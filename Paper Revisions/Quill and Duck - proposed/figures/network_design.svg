@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 418" width="800" height="418" role="img" aria-labelledby="t d">
+<title id="t">Network design</title>
+<desc id="d">At the site, the sensor controller connects by wire to the screen and network controller, which uploads over Wi-Fi to the server in the cloud. The server stores data and serves the web dashboard and mobile application.</desc>
+<style>
+text{font-family:"Segoe UI",Inter,Arial,sans-serif;fill:#1F2D24;font-size:14px}
+.b{font-weight:700}.s{font-size:12.5px}.m{fill:#4A5A50}.w{fill:#fff}.h{font-size:16px;font-weight:700}
+.lead{stroke:#7A8A80;stroke-width:1;fill:none}.halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.e{stroke:#4A5A50;stroke-width:1.6;fill:none}.pl{stroke-dasharray:5 4}
+.wire{stroke:#3B7DB8;stroke-width:1.8;fill:none}
+.lock{stroke:#7A8A80;stroke-width:1.6;stroke-dasharray:5 4;fill:#fff}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5A50"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F6B3A"/></marker><marker id="o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2683A"/></marker>
+<linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBD9"/><stop offset="1" stop-color="#B9D9BF"/></linearGradient></defs>
+<rect width="800" height="418" fill="#fff"/>
+<rect x="14" y="16" width="390" height="262" rx="10" fill="#F8FAF8" stroke="#C9D6CC" stroke-width="1.6" />
+<text x="28" y="38" class="b m" text-anchor="start">Reactor site</text>
+<rect x="474" y="16" width="312" height="262" rx="10" fill="#F8FAF8" stroke="#C9D6CC" stroke-width="1.6" />
+<text x="488" y="38" class="b m" text-anchor="start">Cloud application</text>
+<rect x="32" y="56" width="160" height="72" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="112.0" y="80.0" class="b" text-anchor="middle">Sensor controller</text>
+<text x="112.0" y="97.0" class="s" text-anchor="middle">with memory card</text>
+<text x="112.0" y="114.0" class="s" text-anchor="middle">(actuators locked)</text>
+<rect x="226" y="56" width="160" height="72" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="306.0" y="88.5" class="b" text-anchor="middle">Screen and</text>
+<text x="306.0" y="105.5" class="b" text-anchor="middle">network controller</text>
+<rect x="226" y="192" width="160" height="56" rx="8" fill="#FBEFE6" stroke="#C2683A" stroke-width="1.6" /><text x="306.0" y="216.5" class="b" text-anchor="middle">2.4 GHz Wi-Fi</text>
+<text x="306.0" y="233.5" class="b" text-anchor="middle">access point</text>
+<rect x="32" y="192" width="160" height="56" rx="8" fill="#fff" stroke="#7A8A80" stroke-width="1.6" stroke-dasharray="5 4"/><text x="112.0" y="208.0" class="b" text-anchor="middle">Printed labels and</text>
+<text x="112.0" y="225.0" class="s" text-anchor="middle">dosing cards</text>
+<text x="112.0" y="242.0" class="s" text-anchor="middle">(planned)</text>
+<rect x="500" y="192" width="260" height="56" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="630.0" y="216.5" class="b" text-anchor="middle">FastAPI server</text>
+<text x="630.0" y="233.5" class="s" text-anchor="middle">Login and roles</text>
+<path d="M540 60V122A90.0 10 0 0 0 720 122V60" fill="#E8F1F9" stroke="#3B7DB8" stroke-width="1.6"/><ellipse cx="630.0" cy="60" rx="90.0" ry="10" fill="#D6E6F4" stroke="#3B7DB8" stroke-width="1.6"/><text x="630.0" y="95.0" class="b" text-anchor="middle">PostgreSQL</text>
+<text x="630.0" y="112.0" class="s" text-anchor="middle">database and job queue</text>
+<rect x="494" y="346" width="134" height="56" rx="8" fill="#fff" stroke="#7A8A80" stroke-width="1.6" stroke-dasharray="5 4"/><text x="561.0" y="370.5" class="b" text-anchor="middle">Mobile application</text>
+<text x="561.0" y="387.5" class="s" text-anchor="middle">(planned)</text>
+<rect x="646" y="346" width="134" height="56" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="713.0" y="379.0" class="b" text-anchor="middle">Web dashboard</text>
+<rect x="32" y="346" width="160" height="56" rx="0" fill="#FBEFE6" stroke="#C2683A" stroke-width="1.6" /><text x="112.0" y="370.5" class="b" text-anchor="middle">Community</text>
+<text x="112.0" y="387.5" class="b" text-anchor="middle">gardeners</text>
+<path d="M196 92H222" class="e" marker-end="url(#a)" marker-start='url(#a)'/>
+<text x="209" y="148" class="s halo" text-anchor="middle">Wired link with error checking</text>
+<path d="M306 128V190" class="e" marker-end="url(#a)"/>
+<text x="314" y="154" class="s halo" text-anchor="start">Encrypted</text>
+<text x="314" y="170" class="s halo" text-anchor="start">HTTPS</text>
+<path d="M386 220H498" class="e" marker-end="url(#a)"/>
+<text x="446" y="197" class="s halo" text-anchor="middle">Internet</text>
+<text x="446" y="213" class="s halo" text-anchor="middle">(HTTPS)</text>
+<path d="M630 136V188" class="e" marker-end="url(#a)" marker-start='url(#a)'/>
+<path d="M112 248V344" class="e" marker-end="url(#a)"/>
+<path d="M713 248V344" class="e" marker-end="url(#a)"/>
+<text x="721" y="312" class="s halo" text-anchor="start">HTTPS</text>
+<path d="M561 248V344" class="e pl" marker-end="url(#a)"/>
+<text x="569" y="304" class="s halo" text-anchor="start">HTTPS (planned</text>
+<text x="569" y="320" class="s halo" text-anchor="start">live data)</text>
+<path d="M386 80H414V374H492" class="e pl" marker-end="url(#a)"/>
+<text x="406" y="336" class="s halo" text-anchor="end">Local Bluetooth</text>
+</svg>

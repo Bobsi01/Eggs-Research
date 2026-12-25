@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 578" width="800" height="578" role="img" aria-labelledby="t d">
+<title id="t">States of the reactor monitor</title>
+<desc id="d">The monitor moves from Safe Startup to Safe Idle, Active Monitoring, Candidate Review, and Recorded Completion. Doubtful readings lead to Safety Hold Review and faults lead to Latched Fault.</desc>
+<style>
+text{font-family:"Segoe UI",Inter,Arial,sans-serif;fill:#1F2D24;font-size:14px}
+.b{font-weight:700}.s{font-size:12.5px}.m{fill:#4A5A50}.w{fill:#fff}.h{font-size:16px;font-weight:700}
+.lead{stroke:#7A8A80;stroke-width:1;fill:none}.halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.e{stroke:#4A5A50;stroke-width:1.6;fill:none}.pl{stroke-dasharray:5 4}
+.wire{stroke:#3B7DB8;stroke-width:1.8;fill:none}
+.lock{stroke:#7A8A80;stroke-width:1.6;stroke-dasharray:5 4;fill:#fff}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5A50"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F6B3A"/></marker><marker id="o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2683A"/></marker>
+<linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBD9"/><stop offset="1" stop-color="#B9D9BF"/></linearGradient></defs>
+<rect width="800" height="578" fill="#fff"/>
+<rect x="250" y="232" width="300" height="218" rx="10" fill="#F8FAF8" stroke="#C9D6CC" stroke-width="1.6" />
+<text x="262" y="252" class="s m" text-anchor="start">Batch in progress</text>
+<circle cx="400" cy="12" r="7" fill="#1F2D24"/>
+<path d="M400 19V36" class="e" marker-end="url(#a)"/>
+<rect x="320" y="38" width="160" height="44" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="400.0" y="65.0" class="b" text-anchor="middle">Safe Startup</text>
+<rect x="320" y="143" width="160" height="44" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="400.0" y="170.0" class="b" text-anchor="middle">Safe Idle</text>
+<rect x="320" y="262" width="160" height="44" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="400.0" y="289.0" class="b" text-anchor="middle">Active Monitoring</text>
+<rect x="320" y="386" width="160" height="44" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="400.0" y="413.0" class="b" text-anchor="middle">Candidate Review</text>
+<rect x="310" y="518" width="180" height="44" rx="8" fill="#1F6B3A" stroke="#14502A" stroke-width="1.6" /><text x="400.0" y="545.0" class="b w" text-anchor="middle">Recorded Completion</text>
+<rect x="30" y="300" width="170" height="60" rx="8" fill="#FFF6DB" stroke="#C79A1B" stroke-width="1.6" /><text x="115.0" y="335.0" class="b" text-anchor="middle">Safety Hold Review</text>
+<rect x="600" y="300" width="160" height="60" rx="8" fill="#FCEAEA" stroke="#B83A3A" stroke-width="1.6" /><text x="680.0" y="335.0" class="b" text-anchor="middle">Latched Fault</text>
+<path d="M400 82V141" class="e" marker-end="url(#a)"/>
+<path d="M400 187V260" class="e" marker-end="url(#a)"/>
+<text x="408" y="212" class="s halo" text-anchor="start">New batch</text>
+<path d="M370 306V384" class="e" marker-end="url(#a)"/>
+<text x="362" y="332" class="s halo" text-anchor="end">Loss rate and pH</text>
+<text x="362" y="348" class="s halo" text-anchor="end">change stay low,</text>
+<text x="362" y="364" class="s halo" text-anchor="end">below 45.0 °C</text>
+<path d="M430 386V308" class="e" marker-end="url(#a)"/>
+<text x="438" y="348" class="s halo" text-anchor="start">Condition lost</text>
+<text x="438" y="364" class="s halo" text-anchor="start">before completion</text>
+<path d="M400 430V516" class="e" marker-end="url(#a)"/>
+<text x="408" y="474" class="s halo" text-anchor="start">Operator confirms</text>
+<text x="408" y="490" class="s halo" text-anchor="start">(pH 5.20 or higher applies to release)</text>
+<text x="408" y="104" class="s halo" text-anchor="start">Valid settings,</text>
+<text x="408" y="120" class="s halo" text-anchor="start">safe sensors</text>
+<path d="M320 60H62V298" class="e" marker-end="url(#a)"/>
+<text x="70" y="52" class="s halo" text-anchor="start">Missing or invalid settings, data gap</text>
+<path d="M165 300V176H318" class="e" marker-end="url(#a)"/>
+<text x="173" y="193" class="s halo" text-anchor="start">Operator acknowledges,</text>
+<text x="173" y="209" class="s halo" text-anchor="start">below 45.0 °C</text>
+<path d="M250 400H150V362" class="e" marker-end="url(#a)"/>
+<text x="150" y="418" class="s halo" text-anchor="middle">Data gap, motion, invalid</text>
+<text x="150" y="434" class="s halo" text-anchor="middle">reading, 45.0 °C or higher,</text>
+<text x="150" y="450" class="s halo" text-anchor="middle">or transfer (Active</text>
+<text x="150" y="466" class="s halo" text-anchor="middle">Monitoring only)</text>
+<path d="M680 300V176H482" class="e" marker-end="url(#a)"/>
+<text x="498" y="193" class="s halo" text-anchor="start">Operator acknowledges,</text>
+<text x="498" y="209" class="s halo" text-anchor="start">emergency stop clear,</text>
+<text x="498" y="225" class="s halo" text-anchor="start">valid sensors</text>
+<path d="M490 540H782V155H482" class="e" marker-end="url(#a)"/>
+<text x="520" y="532" class="s halo" text-anchor="start">Operator acknowledges</text>
+<path d="M480 60H730V298" class="e" marker-end="url(#a)"/>
+<text x="490" y="52" class="s halo" text-anchor="start">Hard fault, invalid time</text>
+<path d="M550 400H680V362" class="e" marker-end="url(#a)"/>
+<text x="562" y="418" class="s halo" text-anchor="start">Hard, record, or</text>
+<text x="562" y="434" class="s halo" text-anchor="start">calculation fault</text>
+</svg>

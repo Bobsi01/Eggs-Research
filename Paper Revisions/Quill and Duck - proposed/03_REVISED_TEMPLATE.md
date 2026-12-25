@@ -394,7 +394,7 @@ The system requirements came from four sources:
 
 **A. Four-Tier Layered Architecture**
 
-Eggsfert has four layers:
+Eggsfert has four layers, as shown in Figure 3.1.1:
 
 1. **Physical layer.** This is the reactor with its sensors, controller, and screen.
     - *Vessel:* 5.0 L polypropylene, with a 4.0 L working volume and 20 percent free space for foam. A 15-degree conical base and an 80-mesh (177 micrometer) stainless-steel filter keep shell fragments out of the drain.
@@ -412,7 +412,51 @@ Eggsfert has four layers:
 4. **User-facing layer.** Administrators and laboratory staff use the web dashboard. Officers and gardeners will use the planned mobile application or the printed labels and dosing cards.
 
 
+![Four-layer architecture of Eggsfert](figures/layered_architecture.svg)
+
+**Figure 3.1.1.** Four-Layer System Architecture
+
+
 **B. System Actor Specifications**
+
+Figure 3.1.2 shows what each actor does with the system.
+
+```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 14, "rankSpacing": 70, "padding": 14, "wrappingWidth": 290, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart LR
+    OFF["<b>Barangay officer<br/>or site operator</b>"]:::ext
+    ADM["<b>Administrator or<br/>laboratory analyst</b>"]:::ext
+    GAR["<b>Community<br/>gardener</b>"]:::ext
+    subgraph SYS["Eggsfert System"]
+        direction TB
+        U1(["Load and configure a batch"]):::main
+        U2(["Watch the reactor screen"]):::main
+        U3(["Calibrate, or stop in an emergency"]):::main
+        U4(["Label the containers"]):::main
+        U5(["Register devices"]):::main
+        U6(["Enter titration results"]):::main
+        U7(["Review the accuracy report"]):::main
+        U8(["Receive a batch-ready notice"]):::main
+        U9(["View the label and dilution guide"]):::main
+        U10(["Filter readings and track the batch"]):::main
+        U11(["Update the screen"]):::main
+        U12(["Store data during a network outage"]):::main
+    end
+    RC["<b>Reactor<br/>controller</b>"]:::store
+    OFF --- U1 & U2 & U3 & U4
+    ADM --- U5 & U6 & U7
+    GAR --- U8 & U9
+    U10 & U11 & U12 --- RC
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
+```
+
+**Figure 3.1.2.** Use Case Diagram
 
 - **Barangay Agricultural Officer or Site Operator:** loads and configures batches, watches the reactor screen, performs calibration and emergency stops, and labels the containers.
 - **System Administrator or Laboratory Analyst:** registers devices, enters titration results, and reviews the accuracy report.
@@ -423,6 +467,12 @@ Eggsfert has four layers:
 **C. Operational Activity Workflow and Governing Mathematical Equations**
 
 A batch passes through the seven steps below. The equations needed to explain the method are given here. The supporting equations are in Appendix A with their original numbers.
+
+Figure 3.1.3 shows the main idea. The vessel loses weight as carbon dioxide leaves, and the loss is converted into dissolved calcium. The amounts shown are calculated for a complete batch.
+
+![How weight loss becomes a calcium estimate](figures/calcium_from_weight_loss.svg)
+
+**Figure 3.1.3.** How Weight Loss Becomes a Calcium Estimate
 
 1. **Prepare and load.** The shells are cleaned with boiling water, stripped of the inner membrane (Zhang et al., 2026), oven-dried, crushed, and weighed. The full recipe is 134.2 g of dry shell and 4.0 L of cane vinegar at 4.5% w/v. The operator pours and mixes by hand at the start, and the batch then stands without stirring.
 
@@ -469,7 +519,26 @@ A batch passes through the seven steps below. The equations needed to explain th
 
 **3.1.3 Conceptual Framework (Input-Process-Output Model)**
 
-The study follows an Input-Process-Output (IPO) model with a feedback loop, as shown in Table 3.1.1. The conditions that must be met before each activity are in Table 3.7.2.
+The study follows an Input-Process-Output (IPO) model with a feedback loop, as shown in Figure 3.1.4 and described in Table 3.1.1. The conditions that must be met before each activity are in Table 3.7.2.
+
+```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 40, "padding": 14, "wrappingWidth": 260, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart LR
+    IN("<b>INPUT</b><br/><br/><b>Knowledge</b><br/>Programming, chemistry,<br/>signal filtering, web and<br/>mobile development<br/><br/><b>Software</b><br/>Development tools, server,<br/>database, dashboard,<br/>mobile software<br/><br/><b>Hardware and materials</b><br/>Reactor parts, reagents,<br/>chicken eggshell,<br/>cane vinegar"):::ext
+    PR("<b>PROCESS</b><br/><br/>1. System planning<br/><br/>2. Analysis and design<br/><br/>3. System building<br/><br/>4. Testing and validation"):::main
+    OUT("<b>OUTPUT</b><br/><br/>Monitoring-only reactor<br/><br/>Server and<br/>web dashboard<br/><br/>Mobile application<br/><br/>Printed dosing cards<br/><br/>Open dataset"):::strong
+    IN ==> PR ==> OUT
+    OUT -. "Feedback:<br/>refine settings<br/>and interface" .-> PR
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
+```
+
+**Figure 3.1.4.** Conceptual Framework
 
 **Table 3.1.1.** Conceptual Framework Element Breakdown
 
@@ -577,6 +646,29 @@ The verdict (proposed) is decided in this order:
 
 There is one exception. The limits of agreement assume that the differences are roughly normal, and if the backup check in Appendix B gives a different verdict, the result is inconclusive.
 
+Figure 3.2.1 shows the order of the decision without this exception.
+
+```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 50, "rankSpacing": 40, "padding": 14, "wrappingWidth": 210, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart TD
+    A("30 validation batches scored"):::main --> Q1{"More than 3<br/>failed estimates?"}:::ask
+    Q1 -- "Yes" --> NO("<b>Not met</b>"):::stop
+    Q1 -- "No" --> Q2{"Fewer than 27<br/>usable pairs?"}:::ask
+    Q2 -- "Yes" --> INC("<b>Inconclusive</b>"):::plan
+    Q2 -- "No" --> Q3{"MAPE 10% or lower, and<br/>limits of agreement<br/>within ±15%?"}:::ask
+    Q3 -- "No" --> NO
+    Q3 -- "Yes" --> YES("<b>Met</b>"):::strong
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
+```
+
+**Figure 3.2.1.** Deciding the Accuracy Verdict (Proposed)
+
 The soft sensor is also compared with a recipe-only estimate, which uses the assayed shell and acid and assumes a complete reaction. The sensor is called useful only if its MAPE is lower. This is reported separately from the two targets.
 
 A batch lost to an outside fault, such as a power failure or a spill, is repeated once. A fault of the measuring system itself that leaves no valid estimate counts as a failed estimate and is not repeated. No batch is dropped because its error is large. Unless the criterion is met, the estimate is not used for dosing, and a changed model must be tested on new batches.
@@ -641,6 +733,30 @@ This four-week test asks two questions. Does the Eggsfert solution injure leaves
 3. Choose as the *test strength* the strongest one that passes together with every weaker strength.
 4. If 1:500 fails, review the cause with the adviser and chemist, and pre-test a weaker dilution such as 1:1,000. If that also fails, the leaf-spray test does not start.
 
+Figure 3.2.2 shows how the pre-test leads to the main test.
+
+```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 40, "rankSpacing": 30, "padding": 14, "wrappingWidth": 290, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart TD
+    B("One finished commissioning batch, titrated in triplicate"):::ext --> P("<b>Leaf-injury pre-test</b><br/>1:500, 1:100, 1:50, 1:20, 1:10, and water"):::main
+    P --> Q{"Does 1:500<br/>pass?"}:::ask
+    Q -- "No" --> R("Review the cause, then pre-test a weaker dilution"):::main
+    R --> Q2{"Does it<br/>pass?"}:::ask
+    Q2 -- "No" --> X("The leaf-spray test does not start"):::stop
+    Q2 -- "Yes" --> T
+    Q -- "Yes" --> T("<b>Choose the test strength</b><br/>The strongest one that passes, along with every weaker one"):::main
+    T --> M("<b>Main test: 50 pots</b><br/>5 treatments in 10 blocks, four weekly applications, final measurements on day 28"):::strong
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
+```
+
+**Figure 3.2.2.** From the Pre-Test to the Main Test
+
 **Main test.** The design is a Randomized Complete Block Design with five treatments in 10 blocks, or 50 pots with one plant each. Each block holds one pot of every treatment. Table 3.2.4 lists the treatments.
 
 **Table 3.2.4.** Treatments in the Seedling Test
@@ -654,6 +770,12 @@ This four-week test asks two questions. Does the Eggsfert solution injure leaves
 | T5, Eggsfert soil application | Water | Same volume and strength as T4 |
 
 T4 and T5 therefore receive the same calcium per plant. If the label of the commercial spray does not allow use on seedlings, the adviser chooses another one or drops T2, which leaves 40 pots. If the test strength is 1:500, T3 becomes a second water control, because it would otherwise repeat T4. Table E.1 in Appendix E gives the design for every other outcome.
+
+Figure 3.2.3 shows an example layout. The order of the pots in each block is only an illustration.
+
+![Layout of the seedling test](figures/seedling_test_layout.svg)
+
+**Figure 3.2.3.** Example Layout of the 50-Pot Seedling Test
 
 **Procedure.**
 
@@ -697,15 +819,7 @@ This section presents the development method, the logo, and the process, data, a
 
 The project uses the Agile (Scrum) method, as shown in Figure 3.3.1. Weekly sprints and daily check-ins let the team build, test, and adjust the hardware and software together.
 
-```mermaid
-flowchart LR
-    PB["Product Backlog (Hardware, Soft Sensor, Server, Screens)"] --> SP["Sprint Planning & Sprint Backlog"]
-    SP --> SE["Weekly Sprint Execution & Daily Scrum"]
-    SE --> PI["Testable Product Increment"]
-    PI --> SR["Sprint Review (Adviser & Barangay Feedback)"]
-    SR --> RET["Sprint Retrospective & Backlog Refinement"]
-    RET --> PB
-```
+![Agile Scrum cycle of the project](figures/scrum_cycle.svg)
 
 **Figure 3.3.1.** Project Methodology: Agile (Scrum) Framework
 
@@ -743,19 +857,25 @@ Agile was chosen for reasons specific to this study. The Waterfall model needs f
 Figure 3.3.2 presents the parts of the Eggsfert logo and where it is used.
 
 ```mermaid
-flowchart TB
-    ROOT["Eggsfert Brand Logo"] --> SYM["Symbol"]
-    ROOT --> WMK["Wordmark"]
-    ROOT --> SURFACES["Where It Is Used"]
-
-    SYM --> SHELL["Cracked Brown Eggshell (Waste Input)"]
-    SYM --> SPROUT["Three-Leaf Green Sprout (Plant Growth)"]
-    WMK --> TYPE["Flowing Green 'eggsfert' Lettering and Leaves (Liquid Product)"]
-    WMK --> STROKE["Brown and Green Palette with White and Dark-Green Outline"]
-
-    SURFACES --> WEB["Web Dashboard"]
-    SURFACES --> HMI["On-Device Screen"]
-    SURFACES --> MOB["Planned Mobile Application and Printed Dosing Cards"]
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 14, "rankSpacing": 50, "padding": 14, "wrappingWidth": 290, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart LR
+    ROOT("<b>Eggsfert<br/>brand logo</b>"):::strong --> SYM("<b>Symbol</b>"):::main
+    ROOT --> WMK("<b>Wordmark</b>"):::main
+    ROOT --> USE("<b>Where it is used</b>"):::main
+    SYM --> A1("Cracked brown eggshell: waste input"):::ext
+    SYM --> A2("Three-leaf green sprout: plant growth"):::ext
+    WMK --> B1("Flowing green 'eggsfert' lettering and leaves: liquid product"):::ext
+    WMK --> B2("Brown and green palette with white and dark green outline"):::ext
+    USE --> C1("Web dashboard"):::store
+    USE --> C2("On-device screen"):::store
+    USE --> C3("Mobile application and printed dosing cards (planned)"):::plan
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
 ```
 
 **Figure 3.3.2.** Eggsfert Logo Design
@@ -772,19 +892,7 @@ Data Flow Diagrams at the context, zero, and child levels show how data move thr
 
 Figure 3.3.3.1 shows the whole system as one process that exchanges data with five external entities.
 
-```mermaid
-flowchart LR
-    BAO["Barangay Agricultural Officer"] -->|"Batch settings & credentials"| SYS(("0.0 Eggsfert System"))
-    SYS -->|"Live readings, yield & consumption reports"| BAO
-    CG["Community Gardener"] -->|"Registration & collection confirmation (planned)"| SYS
-    SYS -->|"Alerts, g Ca/L label & dilution ratio"| CG
-    RX["Eggsfert Reactor Unit (External Hardware)"] -->|"Mass, pH, temperature readings"| SYS
-    SYS -->|"Batch recipe & operator-authorized commands (actuators locked)"| RX
-    LAB["Laboratory Analyst"] -->|"Triplicate EDTA titration values"| SYS
-    SYS -->|"Accuracy report"| LAB
-    ADM["System Administrator"] -->|"User approvals, device registration & roles"| SYS
-    SYS -->|"Audit logs & diagnostics"| ADM
-```
+![Context diagram of the Eggsfert System](figures/context_diagram.svg)
 
 **Figure 3.3.3.1.** Data Flow Diagram: Context Diagram
 
@@ -797,27 +905,34 @@ The Barangay Agricultural Officer supplies batch settings and receives live read
 Figure 3.3.3.2 breaks the system into seven processes and five data stores.
 
 ```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 16, "rankSpacing": 34, "padding": 14, "wrappingWidth": 135, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
 flowchart TD
-    BAO["Barangay Agricultural Officer"] --> P1["1.0 Manage User Access & Roles"]
-    ADM["System Administrator"] --> P1
-    P1 <--> D1[("D1 Users")]
-    RX["Reactor Unit"] -->|"Encrypted upload over HTTPS"| P2["2.0 Receive & Store Readings"]
-    P2 --> D2[("D2 Readings")]
-    D2 --> P3["3.0 Estimate Calcium Concentration"]
-    P3 --> P4["4.0 Check End of Reaction & Safety"]
-    P4 --> D3[("D3 Batches")]
-    P4 --> P5["5.0 Record Batch & Generate Label"]
-    LAB["Laboratory Analyst"] -->|"EDTA references"| D4[("D4 Titration References")]
-    D4 --> P5
+    RX["Reactor Unit"]:::ext -->|"Encrypted upload<br/>over HTTPS"| P2("<b>2.0</b> Receive and Store Readings"):::main
+    P2 --> D2[("D2 Readings")]:::store --> P3("<b>3.0</b> Estimate Calcium Concentration"):::main
+    P3 --> P4("<b>4.0</b> Check End of Reaction and Safety"):::main
+    P4 --> P5("<b>5.0</b> Record Batch and Generate Label"):::main
+    P4 --> D3[("D3 Batches")]:::store
     P5 --> D3
-    P5 --> P6["6.0 Notify Community Users"]
-    D1 --> P6
-    P6 --> D5[("D5 Notifications")]
-    P6 --> CG["Community Gardener"]
-    D3 --> P7["7.0 Generate Analytics & Reports"]
+    LAB["Laboratory Analyst"]:::ext -->|"EDTA references"| D4[("D4 Titration References")]:::store
+    D4 --> P5
+    BAO["Barangay Agricultural Officer"]:::ext --> P1("<b>1.0</b> Manage User Access and Roles"):::main
+    ADM["System Administrator"]:::ext --> P1
+    P1 <--> D1[("D1 Users")]:::store
+    D1 --> P6("<b>6.0</b> Notify Community Users"):::main
+    P5 --> P6
+    P6 --> D5[("D5 Notifications")]:::store
+    P6 --> CG["Community Gardener"]:::ext
+    D3 --> P7("<b>7.0</b> Generate Analytics and Reports"):::main
     D4 --> P7
-    P7 --> BAO
-    P7 --> LAB
+    P7 --> BAO2["Barangay Agricultural Officer"]:::ext
+    P7 --> LAB2["Laboratory Analyst"]:::ext
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
 ```
 
 **Figure 3.3.3.2.** Data Flow Diagram: Level 0 Diagram
@@ -841,17 +956,25 @@ The five data stores hold user accounts, sensor readings, batch records, titrati
 Figure 3.3.3.3 breaks down Process 3.0 and shows which steps already work and which are planned.
 
 ```mermaid
-flowchart LR
-    RAW["Raw Mass, pH & Temperature Readings"] --> P31["3.1 Set Aside Motion Readings & Apply Median Filter"]
-    P31 --> P32["3.2 Compute Mass Loss L(t)"]
-    CAL[("Calibration & Blank-Run Data")] --> P33
-    P32 --> P33["3.3 Subtract Evaporation E(t) (planned)"]
-    P33 --> P34["3.4 Add Correction R & Compute Reacted Share (planned)"]
-    P34 --> P35["3.5 Estimate Calcium Concentration (planned)"]
-    P32 --> P36["3.6 Kalman Filter: Loss Rate & Uncertainty"]
-    P34 --> P37["3.7 Forecast Completion Time (planned)"]
-    P36 --> OUT4["To Process 4.0"]
-    P37 --> OUT4
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 42, "padding": 14, "wrappingWidth": 210, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart TD
+    RAW["Raw mass, pH, and temperature readings"]:::ext --> P31("<b>3.1</b> Set aside motion readings and apply median filter"):::main
+    P31 --> P32("<b>3.2</b> Compute mass loss L(t)"):::main
+    P32 --> P36("<b>3.6</b> Kalman filter: loss rate and uncertainty"):::main
+    P32 --> P33("<b>3.3</b> Subtract evaporation E(t) (planned)"):::plan
+    CAL[("Calibration and blank-run data")]:::store --> P33
+    P33 --> P34("<b>3.4</b> Add correction R and compute reacted share (planned)"):::plan
+    P34 --> P37("<b>3.7</b> Forecast completion time (planned)"):::plan
+    P34 --> P35("<b>3.5</b> Estimate calcium concentration (planned)"):::plan
+    P36 --> OUT["To Process 4.0"]:::ext
+    P37 --> OUT
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
 ```
 
 **Figure 3.3.3.3.** Data Flow Diagram: Child Diagram of Process 3.0
@@ -865,26 +988,22 @@ Processes 3.1, 3.2, and 3.6 are implemented, although the automatic motion signa
 Figure 3.3.3.4 presents the planned workflow of the client application.
 
 ```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 16, "rankSpacing": 34, "padding": 14, "wrappingWidth": 130, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
 flowchart TD
-    START(["Launch Client App"]) --> REG{"Registered Account?"}
-    REG -- "No" --> SUBMIT["Submit Registration Request"]
-    SUBMIT --> WAIT["Await Admin Approval"]
-    WAIT --> LOGIN
-    REG -- "Yes" --> LOGIN["Enter Credentials"]
-    LOGIN --> AUTH{"Valid Credentials?"}
-    AUTH -- "No" --> ERR["Display Error & Retry"]
-    ERR --> LOGIN
-    AUTH -- "Yes" --> HOME["Home Dashboard for the User's Role"]
-    HOME --> F1["View Live Batch Status"]
-    HOME --> F2["View Concentration Label & Dilution Ratio (15% Margin)"]
-    HOME --> F3["View Nearest Barangay Collection Point"]
-    HOME --> F4["View Batch-Ready Alerts (or Printed Dosing Card)"]
-    HOME --> F5["View Profile & Contribution History"]
-    F1 --> OUT["Logout / End Session"]
-    F2 --> OUT
-    F3 --> OUT
-    F4 --> OUT
-    F5 --> OUT
+    START(["Launch client app"]):::strong --> REG{"Registered<br/>account?"}:::ask
+    REG -- "No" --> SUBMIT("Submit registration request"):::main --> WAIT("Await admin approval"):::main --> LOGIN
+    REG -- "Yes" --> LOGIN("Enter credentials"):::main --> AUTH{"Valid<br/>credentials?"}:::ask
+    AUTH -- "No" --> ERR("Display error and retry"):::stop --> LOGIN
+    AUTH -- "Yes" --> HOME("<b>Home dashboard</b> for the user's role"):::strong
+    HOME --> F1("Live batch status"):::main & F2("Concentration label and dilution ratio (15% margin)"):::main & F3("Nearest barangay collection point"):::main & F4("Batch-ready alerts (or printed dosing card)"):::main & F5("Profile and contribution history"):::main
+    F1 & F2 & F3 & F4 & F5 --> OUT(["Logout / end session"]):::strong
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
 ```
 
 **Figure 3.3.3.4.** System Flowchart: Client Application Workflow
@@ -896,31 +1015,7 @@ A new user submits a registration request and waits for approval. A registered u
 
 Figure 3.3.3.5 shows the seven states through which the controller tracks a batch. The controller only monitors, and all actuators are locked.
 
-```mermaid
-stateDiagram-v2
-    state "Safe Startup" as SafeStartup
-    state "Safe Idle" as SafeIdle
-    state "Active Monitoring" as ActiveMonitoring
-    state "Candidate Review" as CandidateReview
-    state "Safety Hold Review" as SafetyHold
-    state "Latched Fault" as LatchedFault
-    state "Recorded Completion" as RecordedCompletion
-    [*] --> SafeStartup
-    SafeStartup --> SafeIdle : "Valid settings & safe sensors"
-    SafeStartup --> SafetyHold : "Missing or invalid settings, or data gap"
-    SafeStartup --> LatchedFault : "Hard fault or invalid time"
-    SafeIdle --> ActiveMonitoring : "New batch"
-    ActiveMonitoring --> CandidateReview : "Loss rate & pH change stay low (T < 45.0 C)"
-    ActiveMonitoring --> SafetyHold : "Data gap, motion, transfer, T >= 45.0 C, or invalid reading"
-    ActiveMonitoring --> LatchedFault : "Hard, record, or calculation fault"
-    CandidateReview --> RecordedCompletion : "Operator confirms completion (pH >= 5.20 applies to release)"
-    CandidateReview --> ActiveMonitoring : "Condition lost before completion"
-    CandidateReview --> SafetyHold : "Data gap, motion, T >= 45.0 C, or invalid reading"
-    CandidateReview --> LatchedFault : "Hard, record, or calculation fault"
-    SafetyHold --> SafeIdle : "Operator acknowledges & T < 45.0 C"
-    LatchedFault --> SafeIdle : "Operator acknowledges, emergency stop clear & valid sensors"
-    RecordedCompletion --> SafeIdle : "Operator acknowledges"
-```
+![States of the reactor monitor](figures/reactor_states.svg)
 
 **Figure 3.3.3.5.** System Flowchart / State Machine: IoT Reactor Monitoring
 
@@ -933,29 +1028,9 @@ A data gap, movement, invalid reading, or temperature of 45.0 °C or higher plac
 
 **3.3.4 Database Design**
 
-Figure 3.3.4 presents the main tables of the PostgreSQL database and their relationships. Relationships marked as planned do not exist yet.
+Figure 3.3.4 presents the main tables of the PostgreSQL database and their relationships. Tables and relationships with dashed lines are planned and do not exist yet.
 
-```mermaid
-erDiagram
-    ORGANIZATIONS ||--o{ MEMBERSHIPS : contains
-    USERS ||--o{ MEMBERSHIPS : holds
-    ORGANIZATIONS ||--o{ DEVICES : owns
-    ORGANIZATIONS ||--o{ COLLECTION_POINTS : "hosts (planned)"
-    DEVICES ||--o| DEVICE_CREDENTIALS : authenticates
-    DEVICES ||--o{ DEVICE_READINGS : stores
-    DEVICES ||--o{ BATCHES : executes
-    USERS ||--o{ BATCHES : "initiates (planned)"
-    USERS ||--o{ SHELL_CONTRIBUTIONS : "logs (planned)"
-    COLLECTION_POINTS ||--o{ SHELL_CONTRIBUTIONS : "receives (planned)"
-    BATCHES ||--o{ MEASUREMENTS : records
-    BATCHES ||--o{ CONCENTRATION_ESTIMATES : "produces (planned)"
-    BATCHES ||--o{ TITRATION_REFERENCES : "validated_by (planned)"
-    BATCHES ||--o| BATCH_LABELS : "issues (planned)"
-    BATCHES ||--o{ NOTIFICATIONS : "triggers (planned)"
-    USERS ||--o{ NOTIFICATIONS : creates
-    NOTIFICATIONS ||--o{ NOTIFICATION_RECIPIENTS : targets
-    USERS ||--o{ NOTIFICATION_RECIPIENTS : receives
-```
+![Entity relationship diagram](figures/entity_relationships.svg)
 
 **Figure 3.3.4.** Database Design: Entity Relationship Diagram
 
@@ -968,26 +1043,7 @@ erDiagram
 
 Figure 3.3.5 presents the network design, with one part at the site and one part in the cloud.
 
-```mermaid
-flowchart LR
-    subgraph SITE["Reactor Site"]
-        N1["Sensor Controller with Memory Card (Actuators Locked)"]
-        N2["Screen & Network Controller"]
-        AP["2.4 GHz Wi-Fi Access Point"]
-        N1 <-->|"Wired link with error checking"| N2
-        N2 -->|"Encrypted HTTPS upload"| AP
-    end
-    subgraph CLOUD["Cloud Application"]
-        API["FastAPI Server (Login & Roles)"]
-        DB[("PostgreSQL Database & Job Queue")]
-        API <--> DB
-    end
-    AP -->|"Internet (HTTPS)"| API
-    API -->|"HTTPS"| WEB["Web Dashboard"]
-    API -.->|"HTTPS (planned live data)"| MOB["Mobile Application"]
-    N2 -.->|"Local Bluetooth"| MOB
-    SITE -->|"Printed Labels & Dosing Cards"| GARD["Community Gardeners"]
-```
+![Network design](figures/network_design.svg)
 
 **Figure 3.3.5.** Network Design
 
@@ -1159,31 +1215,42 @@ Table 3.5.1 lists the feature tests and their pass criteria.
 Eggsfert has four parts built around one reactor, as shown in Figure 3.5.1.
 
 ```mermaid
-flowchart TD
-    ROOT["Eggsfert System"] --> RX["Reactor Unit"]
-    ROOT --> BE["Server and Database"]
-    ROOT --> WEB["Web Dashboard"]
-    ROOT --> MOB["Mobile Application & Printed Cards"]
-
-    RX --> RX1["Load Cell, pH Probe, Temperature Probe"]
-    RX --> RX2["Filtering, Batch Monitoring & Safety Limits (Actuators Locked)"]
-    RX --> RX3["Memory Card, Touchscreen & Encrypted Upload"]
-
-    BE --> BE1["Accounts & Roles"]
-    BE --> BE2["Storage of Readings"]
-    BE --> BE3["Notifications, Titration & Dilution Services"]
-
-    WEB --> WEB1["Device Setup & Calculation Checks"]
-    WEB --> WEB2["Batch Review"]
-
-    MOB --> MOB1["Mobile Application (Live Data Planned)"]
-    MOB --> MOB2["Printed Bottle Labels & Dosing Cards"]
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 14, "rankSpacing": 50, "padding": 14, "wrappingWidth": 290, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart LR
+    ROOT("<b>Eggsfert<br/>System</b>"):::strong --> RX("<b>Reactor unit</b>"):::main
+    ROOT --> BE("<b>Server and database</b>"):::main
+    ROOT --> WEB("<b>Web dashboard</b>"):::main
+    ROOT --> MOB("<b>Mobile application and printed cards</b>"):::main
+    RX --> RX1("Load cell, pH probe, temperature probe"):::store
+    RX --> RX2("Filtering, batch monitoring, and safety limits (actuators locked)"):::store
+    RX --> RX3("Memory card, touchscreen, and encrypted upload"):::store
+    BE --> BE1("Accounts and roles"):::store
+    BE --> BE2("Storage of readings"):::store
+    BE --> BE3("Notifications, titration, and dilution services"):::store
+    WEB --> WEB1("Device setup and calculation checks"):::store
+    WEB --> WEB2("Batch review"):::store
+    MOB --> MOB1("Mobile application (live data planned)"):::plan
+    MOB --> MOB2("Printed bottle labels and dosing cards"):::store
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
 ```
 
 **Figure 3.5.1.** System Hierarchy Chart
 
 
 The reactor unit measures the reaction, filters the readings, tracks the batch, and stores the records. The server manages accounts, devices, and data. The web dashboard serves administrators and laboratory staff. The mobile application and printed cards will bring batch alerts, concentrations, and dilution ratios to officers and gardeners. The reactor settings apply only to chicken eggshell and cane vinegar.
+
+Figure 3.5.2 shows the planned layout of the reactor. It is not drawn to scale. The agitator and dosing pump, which are also locked, are left out.
+
+![Cutaway view of the Eggsfert reactor](figures/reactor_cutaway.svg)
+
+**Figure 3.5.2.** Cutaway View of the Reactor (Planned Layout)
+
 
 **3.6 Implementation Plan**
 
@@ -1265,6 +1332,37 @@ Table 3.7.1 gives the proposed schedule, subject to adviser confirmation.
 | March 8 to 14 | Seedling-test analysis; drafting of methods and tables, with no accuracy verdict yet | Day 28 data |
 | March 15 to 21 | Final analysis and writing; the dataset is released after the final corrections | Last accepted validation and manual results |
 | No date set | Installation and field use at the barangay site; may follow the defense | Conditions in Table 3.7.2 |
+
+Figure 3.7.1 shows the same schedule as a chart.
+
+```mermaid
+%%{init: {"theme": "base", "themeCSS": ".grid .tick line{stroke:#D5DED8} .grid path{stroke:none}", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24", "sectionBkgColor": "#F1F7F2", "altSectionBkgColor": "#FFFFFF", "sectionBkgColor2": "#F1F7F2", "taskBkgColor": "#CFE5D5", "taskBorderColor": "#1F6B3A", "taskTextColor": "#1F2D24", "taskTextDarkColor": "#1F2D24", "taskTextOutsideColor": "#1F2D24", "activeTaskBkgColor": "#FBE3D0", "activeTaskBorderColor": "#D9803F", "critBkgColor": "#1F6B3A", "critBorderColor": "#1F6B3A", "gridColor": "#D5DED8", "todayLineColor": "transparent"}, "gantt": {"barHeight": 24, "barGap": 7, "fontSize": 13, "sectionFontSize": 14, "leftPadding": 125, "rightPadding": 20, "topPadding": 46, "gridLineStartPadding": 40, "useWidth": 800}}}%%
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    tickInterval 2week
+    weekday monday
+    inclusiveEndDates
+    todayMarker off
+    section Bench
+    Assembly, checks, and reviews :a1, 2027-01-04, 2027-01-17
+    Five commissioning runs :a2, 2027-01-18, 2027-01-31
+    Settings lock :milestone, m1, 2027-01-31, 0d
+    30 validation and 5 manual batches :a3, 2027-02-01, 2027-03-14
+    section Seedling test
+    Seeds sown :milestone, m2, 2027-01-11, 0d
+    Leaf-injury pre-test :active, b1, 2027-02-01, 2027-02-08
+    Transplanting :milestone, m3, 2027-02-08, 0d
+    Four weekly applications :active, b2, 2027-02-11, 2027-03-04
+    Day 28 harvest :milestone, m4, 2027-03-08, 0d
+    Seedling-test analysis :active, b3, 2027-03-08, 2027-03-14
+    section Users
+    Interviews, survey, and acceptance :c1, 2027-02-15, 2027-02-28
+    section Writing
+    Final analysis and writing :d1, 2027-03-15, 2027-03-21
+```
+
+**Figure 3.7.1.** Proposed Schedule, January to March 2027
 
 **Table 3.7.2.** Conditions That Must Be Met Before Each Activity (Proposed)
 

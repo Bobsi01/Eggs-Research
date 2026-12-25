@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 488" width="800" height="488" role="img" aria-labelledby="t d">
+<title id="t">Four-layer architecture of Eggsfert</title>
+<desc id="d">The reactor measures and stores data, sends it over an encrypted Wi-Fi connection to a server and database, and users see it through a web dashboard, a planned mobile application, and planned printed labels and cards.</desc>
+<style>
+text{font-family:"Segoe UI",Inter,Arial,sans-serif;fill:#1F2D24;font-size:14px}
+.b{font-weight:700}.s{font-size:12.5px}.m{fill:#4A5A50}.w{fill:#fff}.h{font-size:16px;font-weight:700}
+.lead{stroke:#7A8A80;stroke-width:1;fill:none}.halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.e{stroke:#4A5A50;stroke-width:1.6;fill:none}.pl{stroke-dasharray:5 4}
+.wire{stroke:#3B7DB8;stroke-width:1.8;fill:none}
+.lock{stroke:#7A8A80;stroke-width:1.6;stroke-dasharray:5 4;fill:#fff}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5A50"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F6B3A"/></marker><marker id="o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2683A"/></marker>
+<linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBD9"/><stop offset="1" stop-color="#B9D9BF"/></linearGradient></defs>
+<rect width="800" height="488" fill="#fff"/>
+<rect x="12" y="12" width="776" height="190" rx="10" fill="#F8FAF8" stroke="#C9D6CC" stroke-width="1.6" />
+<path d="M22 12H122V202H22A10 10 0 0 1 12 192V22A10 10 0 0 1 22 12Z" fill="#1F6B3A"/>
+<text x="67" y="103.5" class="b w" text-anchor="middle">Physical</text>
+<text x="67" y="120.5" class="b w" text-anchor="middle">layer</text>
+<rect x="12" y="212" width="776" height="66" rx="10" fill="#F8FAF8" stroke="#C9D6CC" stroke-width="1.6" />
+<path d="M22 212H122V278H22A10 10 0 0 1 12 268V222A10 10 0 0 1 22 212Z" fill="#1F6B3A"/>
+<text x="67" y="241.5" class="b w" text-anchor="middle">Network</text>
+<text x="67" y="258.5" class="b w" text-anchor="middle">layer</text>
+<rect x="12" y="288" width="776" height="92" rx="10" fill="#F8FAF8" stroke="#C9D6CC" stroke-width="1.6" />
+<path d="M22 288H122V380H22A10 10 0 0 1 12 370V298A10 10 0 0 1 22 288Z" fill="#1F6B3A"/>
+<text x="67" y="322.0" class="b w" text-anchor="middle">Cloud</text>
+<text x="67" y="339.0" class="b w" text-anchor="middle">application</text>
+<text x="67" y="356.0" class="b w" text-anchor="middle">layer</text>
+<rect x="12" y="390" width="776" height="86" rx="10" fill="#F8FAF8" stroke="#C9D6CC" stroke-width="1.6" />
+<path d="M22 390H122V476H22A10 10 0 0 1 12 466V400A10 10 0 0 1 22 390Z" fill="#1F6B3A"/>
+<text x="67" y="429.5" class="b w" text-anchor="middle">User-facing</text>
+<text x="67" y="446.5" class="b w" text-anchor="middle">layer</text>
+<rect x="146" y="30" width="170" height="64" rx="8" fill="#FBEFE6" stroke="#C2683A" stroke-width="1.6" /><text x="231.0" y="58.5" class="b" text-anchor="middle">Sensors</text>
+<text x="231.0" y="75.5" class="s" text-anchor="middle">Load cell, pH, temperature</text>
+<rect x="368" y="30" width="170" height="64" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="453.0" y="58.5" class="b" text-anchor="middle">Sensor controller</text>
+<text x="453.0" y="75.5" class="s" text-anchor="middle">Filters, checks, and stores</text>
+<path d="M378 132V180A75.0 10 0 0 0 528 180V132" fill="#E8F1F9" stroke="#3B7DB8" stroke-width="1.6"/><ellipse cx="453.0" cy="132" rx="75.0" ry="10" fill="#D6E6F4" stroke="#3B7DB8" stroke-width="1.6"/><text x="453.0" y="160.0" class="b" text-anchor="middle">Memory card</text>
+<text x="453.0" y="177.0" class="s" text-anchor="middle">one record a minute</text>
+<rect x="590" y="30" width="170" height="64" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="675.0" y="58.5" class="b" text-anchor="middle">Display controller</text>
+<text x="675.0" y="75.5" class="s" text-anchor="middle">Screen and network</text>
+<rect x="590" y="222" width="170" height="46" rx="8" fill="#E8F1F9" stroke="#3B7DB8" stroke-width="1.6" /><text x="675.0" y="250.0" class="b" text-anchor="middle">HTTPS over Wi-Fi</text>
+<rect x="590" y="302" width="170" height="64" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="675.0" y="330.5" class="b" text-anchor="middle">Server</text>
+<text x="675.0" y="347.5" class="s" text-anchor="middle">FastAPI</text>
+<path d="M368 310V358A85.0 10 0 0 0 538 358V310" fill="#E8F1F9" stroke="#3B7DB8" stroke-width="1.6"/><ellipse cx="453.0" cy="310" rx="85.0" ry="10" fill="#D6E6F4" stroke="#3B7DB8" stroke-width="1.6"/><text x="453.0" y="338.0" class="b" text-anchor="middle">Database</text>
+<text x="453.0" y="355.0" class="s" text-anchor="middle">PostgreSQL</text>
+<rect x="590" y="404" width="170" height="58" rx="8" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="675.0" y="438.0" class="b" text-anchor="middle">Web dashboard</text>
+<rect x="368" y="404" width="170" height="58" rx="8" fill="#fff" stroke="#7A8A80" stroke-width="1.6" stroke-dasharray="5 4"/><text x="453.0" y="429.5" class="b" text-anchor="middle">Mobile application</text>
+<text x="453.0" y="446.5" class="s" text-anchor="middle">(planned)</text>
+<rect x="146" y="404" width="170" height="58" rx="8" fill="#fff" stroke="#7A8A80" stroke-width="1.6" stroke-dasharray="5 4"/><text x="231.0" y="429.5" class="b" text-anchor="middle">Printed labels and</text>
+<text x="231.0" y="446.5" class="b s" text-anchor="middle">dosing cards (planned)</text>
+<path d="M316 62H366" class="e" marker-end="url(#a)"/>
+<path d="M542 62H586" class="e" marker-end="url(#a)" marker-start='url(#a)'/>
+<path d="M453 94V120" class="e" marker-end="url(#a)"/>
+<path d="M675 94V220" class="e" marker-end="url(#a)"/>
+<path d="M675 268V300" class="e" marker-end="url(#a)"/>
+<path d="M542 334H586" class="e" marker-end="url(#a)" marker-start='url(#a)'/>
+<path d="M675 366V402" class="e" marker-end="url(#a)"/>
+<path d="M620 366V385H453V402" class="e" marker-end="url(#a)"/>
+<path d="M453 385H231V402" class="e" marker-end="url(#a)"/>
+<path d="M760 334H776V62H763" class="e pl" marker-end="url(#a)"/>
+<text x="146" y="240" class="s halo" text-anchor="start">The server confirms every saved record,</text>
+<text x="146" y="256" class="s halo" text-anchor="start">as the dashed line on the right shows.</text>
+</svg>

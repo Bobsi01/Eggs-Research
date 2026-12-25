@@ -16,30 +16,7 @@ This document shows how the Eggsfert reactor is wired: its power supply, liquid 
 
 *Power Supply and Liquid Path*
 
-```mermaid
-flowchart LR
-    AC["220 V AC, through a 500 VA UPS"] --> SMPS["12 V 15 A power supply"]
-
-    subgraph PowerBus["12 V side: motors and valve (locked)"]
-        SMPS --> L298N["Motor driver"] --> CRUSHER["Crusher motor"]
-        SMPS --> RELAY["4-channel isolated relays"]
-        RELAY --> PUMP["Dosing pump"]
-        RELAY --> VALVE["Drain valve, normally closed"]
-    end
-
-    subgraph LogicRail["5 V and 3.3 V side: boards and sensors"]
-        SMPS --> BUCK["5 V step-down converters"] --> MCU["Controller boards"]
-        BUCK --> PHMOD["pH probe board"] --> DIV["2:1 voltage divider"] --> ADS["External 16-bit pH converter (planned)"] --> MCU
-        MCU --- HX["Load-cell converter and 5 kg load cell"]
-        MCU --- TEMP["Temperature probe"]
-    end
-
-    subgraph FluidPath["Liquid path"]
-        VESSEL["5.0 L vessel, 4.0 L of liquid"] --> FILTER["80-mesh steel filter"]
-        FILTER --> VALVE2["Drain valve (locked)"]
-        FILTER --> BYPASS["Manual valve (used in this version)"]
-    end
-```
+![Power supply and liquid path](figures/power_and_liquid_path.svg)
 
 *Note.* The drain valve appears twice: once on the power side and once on the liquid side.
 
@@ -62,18 +39,26 @@ The wiring has these protections:
 *Two-Board Wiring*
 
 ```mermaid
-flowchart LR
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 42, "padding": 14, "wrappingWidth": 210, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart TB
     subgraph Node1["Board 1: sensors, safety, and storage"]
-        IN["Load cell, pH probe, temperature probe, emergency stop (planned)"] --> C1["ESP32-S3"]
-        C1 --> CARD["Memory card"]
-        C1 --> ACT["Relays and motor signals (locked)"]
+        IN("Load cell, pH probe, temperature probe, emergency stop (planned)"):::ext --> C1("<b>ESP32-S3</b>"):::strong
+        C1 --> CARD[("Memory card")]:::store
+        C1 --> ACT("Relays and motor signals (locked)"):::plan
     end
     subgraph Node2["Board 2: screen and network"]
-        C2["ESP32-S3"] --> TFT["4.0-inch touch screen"]
-        C2 --> NET["Wi-Fi and Bluetooth"]
+        C2("<b>ESP32-S3</b>"):::strong --> TFT("4.0-inch touch screen"):::main
+        C2 --> NET("Wi-Fi and Bluetooth"):::main
     end
     C1 <-->|"Serial cable"| C2
-    NET <-->|"Encrypted upload; server confirms each saved record"| SRV["Server and database"]
+    NET <-->|"Encrypted upload; server<br/>confirms each saved record"| SRV[("Server and database")]:::store
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
 ```
 
 ### **2.1 Board 1 Pins**

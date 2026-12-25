@@ -298,22 +298,43 @@ Table 9 shows how the NPV is reached. Under Joint Memorandum Circular No. 1, s. 
 
 *Note.* Year 3 includes ₱420.00 for the drain valve. Totals can differ by a few centavos because of rounding.
 
+Figure 1 shows the running totals. The economic view (upper line) passes zero in Year 2. The barangay's cash view (lower line) keeps falling because the barangay earns nothing.
+
+**Figure 1**
+
+*Running Total of Present Value Over Five Years (₱)*
+
+```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24", "xyChart": {"backgroundColor": "#FFFFFF", "plotColorPalette": "#1F6B3A,#D9803F,#B8C4BB", "xAxisLabelColor": "#1F2D24", "yAxisLabelColor": "#4A5A50", "xAxisTitleColor": "#1F2D24", "yAxisTitleColor": "#4A5A50", "xAxisLineColor": "#B8C4BB", "yAxisLineColor": "#B8C4BB", "xAxisTickColor": "#B8C4BB", "yAxisTickColor": "#B8C4BB"}}, "xyChart": {"width": 760, "height": 360, "xAxis": {"labelFontSize": 14}, "yAxis": {"labelFontSize": 13, "titleFontSize": 14}}}}%%
+xychart-beta
+    x-axis "Year" ["0", "1", "2", "3", "4", "5"]
+    y-axis "Running total of present value (₱)" -60000 --> 30000
+    line [-14588, -6355.66, 1128.28, 7616.31, 13801.39, 19424.19]
+    line [-14588, -24654.51, -33805.89, -42440.88, -50004.00, -56879.56]
+    line [0, 0, 0, 0, 0, 0]
+```
+
 **Six units.** If six units shared one cloud service and one calibration kit, NPV would rise to ₱30,740.61 per unit (₱184,443.69 in total). This is only an illustration; the study builds one reactor. Six units would make 288,000 L of spray per year, enough for about 5,500 to 11,000 mature tomato plants. That needs a citywide network of about 19 of the largest or 222 of the smallest gardens. The Financial Feasibility Study, Section 6, gives the full comparison.
 
 **7.4 Effect of the Discount Rate**
 
-The economic result stays positive at every rate tested. NPV is ₱21,234.86 at 8%, ₱19,424.19 at 10%, and ₱15,491.52 at 15%. The barangay cash result is -₱59,133.35, -₱56,879.56, and -₱51,983.13. Figure 1 compares these with the other main cases.
+The economic result stays positive at every rate tested. NPV is ₱21,234.86 at 8%, ₱19,424.19 at 10%, and ₱15,491.52 at 15%. The barangay cash result is -₱59,133.35, -₱56,879.56, and -₱51,983.13. Figure 2 compares these with the other main cases.
 
-**Figure 1**
+**Figure 2**
 
-*Five-Year NPV Across Cases (PHP)*
+*Five-Year NPV Across Cases (₱)*
 
 ```mermaid
-xychart-beta
-    title "Five-Year NPV Across Cases (PHP)"
-    x-axis ["Bulk nitrate", "Barangay cash", "Conservative", "Base at 15%", "Base at 10%", "Base at 8%", "Six units, each", "Optimistic"]
-    y-axis "NPV (PHP)" -65000 --> 140000
-    bar [-58982, -56880, -22477, 15492, 19424, 21235, 30741, 132955]
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24", "xyChart": {"backgroundColor": "#FFFFFF", "plotColorPalette": "#1F6B3A,#D9803F,#FFFFFF,#FFFFFF,#4A5A50", "xAxisLabelColor": "#1F2D24", "yAxisLabelColor": "#4A5A50", "xAxisTitleColor": "#1F2D24", "yAxisTitleColor": "#4A5A50", "xAxisLineColor": "#B8C4BB", "yAxisLineColor": "#B8C4BB", "xAxisTickColor": "#B8C4BB", "yAxisTickColor": "#B8C4BB"}}, "xyChart": {"width": 760, "height": 420, "xAxis": {"labelFontSize": 14}, "yAxis": {"labelFontSize": 13, "titleFontSize": 14}}}}%%
+xychart-beta horizontal
+    x-axis ["Bulk nitrate: -58,982", "Barangay cash: -56,880", "Conservative: -22,477", "Base at 15%: 15,492", "Base at 10%: 19,424", "Base at 8%: 21,235", "Six units, each: 30,741", "Optimistic: 132,955"]
+    y-axis "Five-year NPV (₱)" -80000 --> 140000
+    %% Gains are drawn in green and losses in brown. The white bars hide the part below each start point.
+    bar [-80000, -80000, -80000, 15492, 19424, 21235, 30741, 132955]
+    bar [0, 0, 0, -80000, -80000, -80000, -80000, -80000]
+    bar [-58982, -56880, -22477, 0, 0, 0, 0, 0]
+    bar [-58982, -56880, -22477, 0, 0, 0, 0, 0]
+    line [0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
 ---

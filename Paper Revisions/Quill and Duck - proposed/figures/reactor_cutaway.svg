@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 548" width="800" height="548" role="img" aria-labelledby="t d">
+<title id="t">Cutaway view of the Eggsfert reactor</title>
+<desc id="d">A 5.0 L vessel with a conical base stands on a load cell. A pH probe and a temperature probe enter through the lid. The liquid drains through a filter to a manual valve. Two controller boards read, store, and show the data. Locked parts have dashed outlines.</desc>
+<style>
+text{font-family:"Segoe UI",Inter,Arial,sans-serif;fill:#1F2D24;font-size:14px}
+.b{font-weight:700}.s{font-size:12.5px}.m{fill:#4A5A50}.w{fill:#fff}.h{font-size:16px;font-weight:700}
+.lead{stroke:#7A8A80;stroke-width:1;fill:none}.halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.e{stroke:#4A5A50;stroke-width:1.6;fill:none}.pl{stroke-dasharray:5 4}
+.wire{stroke:#3B7DB8;stroke-width:1.8;fill:none}
+.lock{stroke:#7A8A80;stroke-width:1.6;stroke-dasharray:5 4;fill:#fff}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5A50"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F6B3A"/></marker><marker id="o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2683A"/></marker>
+<linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBD9"/><stop offset="1" stop-color="#B9D9BF"/></linearGradient></defs>
+<rect width="800" height="548" fill="#fff"/>
+<path d="M260 176H440V352L350 376L260 352Z" fill="url(#lq)"/>
+<polygon points="321.4,345.6 317.0,348.2 312.5,347.8 312.3,343.6 319.0,342.4" fill="#EFCDAE" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="351.5,346.9 348.2,350.4 341.0,348.9 343.8,344.2 349.3,344.1" fill="#E3AE84" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="398.4,341.8 393.0,345.8 387.2,343.8 387.5,338.7 393.8,338.8" fill="#E3AE84" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="310.5,341.0 303.8,344.1 297.5,342.7 298.8,338.5 305.1,337.0" fill="#EFCDAE" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="409.2,338.4 405.2,342.2 399.5,340.2 399.5,336.5 406.5,334.9" fill="#EFCDAE" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="325.6,339.7 320.7,342.9 316.1,342.0 316.8,337.4 321.9,337.2" fill="#EFCDAE" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="371.8,338.6 366.2,343.0 359.7,340.9 361.1,336.8 367.3,336.3" fill="#E3AE84" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="416.3,342.1 412.6,345.2 406.6,343.5 405.9,339.8 414.1,339.1" fill="#EFCDAE" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="381.4,339.4 374.4,343.1 367.6,341.7 369.4,337.4 375.5,336.5" fill="#D28A58" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="418.9,342.4 414.1,346.1 408.8,344.1 407.8,339.9 415.3,339.2" fill="#EFCDAE" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="300.7,347.5 293.9,351.1 288.4,349.1 289.1,345.2 295.3,344.6" fill="#D28A58" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="306.5,349.4 299.4,352.8 293.0,350.9 294.8,346.7 301.1,346.9" fill="#EFCDAE" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="334.2,342.7 328.1,345.5 322.3,344.6 321.4,340.3 328.7,340.1" fill="#EFCDAE" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="416.8,342.4 410.8,345.5 403.2,343.8 404.8,339.9 411.6,339.1" fill="#D28A58" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="350.6,346.9 346.1,350.2 341.3,348.7 340.1,344.3 347.7,343.5" fill="#EFCDAE" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="321.2,348.4 314.9,351.5 309.3,350.0 310.8,345.9 315.8,344.6" fill="#E3AE84" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="295.6,349.2 290.8,352.6 286.0,351.0 286.3,346.8 291.4,346.9" fill="#EFCDAE" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="345.2,351.1 339.6,355.3 333.7,353.2 334.9,349.2 341.1,347.3" fill="#E3AE84" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="323.7,341.8 317.4,345.3 310.7,343.5 311.0,339.8 318.6,338.6" fill="#E3AE84" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="350.5,348.9 347.2,351.6 342.8,351.2 341.1,347.0 348.7,346.0" fill="#D28A58" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="299.9,343.4 295.2,347.8 289.4,344.8 291.4,340.7 297.0,340.0" fill="#E3AE84" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="340.7,346.5 334.8,350.2 328.6,348.1 329.2,343.8 335.7,342.9" fill="#D28A58" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="292.4,341.1 288.6,344.0 283.5,342.4 283.5,338.0 289.7,337.1" fill="#E3AE84" stroke="#8A4B25" stroke-width=".7"/>
+<polygon points="352.6,339.7 346.6,343.7 339.6,341.8 340.8,337.9 347.7,337.4" fill="#E3AE84" stroke="#8A4B25" stroke-width=".7"/>
+<circle cx="310.4" cy="247.5" r="3.3" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="359.6" cy="284.0" r="2.9" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="397.9" cy="241.1" r="4.2" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="278.8" cy="210.5" r="3.1" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="379.5" cy="233.4" r="2.6" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="288.3" cy="329.5" r="3.4" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="354.4" cy="227.2" r="3.4" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="290.0" cy="269.7" r="3.3" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="405.4" cy="219.4" r="2.0" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="424.8" cy="282.2" r="3.1" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="380.0" cy="322.3" r="2.5" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="364.9" cy="321.7" r="3.4" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="419.9" cy="245.7" r="2.5" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="414.4" cy="308.9" r="4.5" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="337.3" cy="271.7" r="3.4" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="413.6" cy="287.6" r="2.2" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="335.2" cy="314.8" r="2.3" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="349.7" cy="260.3" r="3.8" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="417.6" cy="274.2" r="4.2" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<circle cx="295.4" cy="296.5" r="2.2" fill="#fff" fill-opacity=".75" stroke="#1F6B3A" stroke-width=".9"/>
+<path d="M258 122V352L340 374V392H360V374L442 352V122" fill="none" stroke="#1F2D24" stroke-width="3" stroke-linejoin="round"/>
+<line x1="260" y1="176" x2="440" y2="176" stroke="#1F6B3A" stroke-width="1.5" stroke-dasharray="6 3"/>
+<rect x="248" y="108" width="204" height="14" rx="3" fill="#DDE5DF" stroke="#1F2D24" stroke-width="1.6" />
+<path d="M345 108V90H355V108" fill="#fff" stroke="#1F2D24" stroke-width="1.6"/>
+<path d="M350 84V62" class="lead" marker-end="url(#a)" style="stroke:#4A5A50;stroke-width:1.8"/>
+<rect x="292" y="84" width="16" height="206" rx="5" fill="#F3D9C6" stroke="#C2683A" stroke-width="1.6" />
+<circle cx="300" cy="290" r="9" fill="#F3D9C6" stroke="#C2683A" stroke-width="1.6"/>
+<rect x="397" y="84" width="9" height="216" rx="4" fill="#CFE0EF" stroke="#3B7DB8" stroke-width="1.6" />
+<rect x="336" y="390" width="28" height="13" rx="1" fill="#C9CFCB" stroke="#1F2D24" stroke-width="1.6" />
+<path d="M337 390L344 403" stroke="#1F2D24" stroke-width=".8"/><path d="M342 390L349 403" stroke="#1F2D24" stroke-width=".8"/><path d="M347 390L354 403" stroke="#1F2D24" stroke-width=".8"/><path d="M352 390L359 403" stroke="#1F2D24" stroke-width=".8"/><path d="M357 390L364 403" stroke="#1F2D24" stroke-width=".8"/>
+<path d="M350 403V424H214M350 424H486" fill="none" stroke="#1F2D24" stroke-width="5"/>
+<path d="M196 412L220 436V412L196 436Z" fill="#1F6B3A" stroke="#1F2D24" stroke-width="1.4"/><path d="M208 424V404M198 404H218" stroke="#1F2D24" stroke-width="2.4"/>
+<path d="M480 412L504 436V412L480 436Z" class="lock"/><rect x="483" y="394" width="18" height="15" class="lock"/><path d="M492 409V424" stroke="#7A8A80" stroke-width="1.6"/>
+<path d="M258 340H244V466M442 340H456V466" fill="none" stroke="#4A5A50" stroke-width="5"/>
+<rect x="232" y="464" width="236" height="12" rx="2" fill="#DDE5DF" stroke="#1F2D24" stroke-width="1.6" />
+<rect x="300" y="477" width="100" height="24" rx="3" fill="#CFE0EF" stroke="#3B7DB8" stroke-width="1.6" />
+<circle cx="335" cy="489" r="6" fill="#fff" stroke="#3B7DB8"/><circle cx="365" cy="489" r="6" fill="#fff" stroke="#3B7DB8"/><path d="M335 483H365M335 495H365" stroke="#3B7DB8"/>
+<rect x="170" y="502" width="360" height="12" rx="2" fill="#B8C4BB" stroke="#1F2D24" stroke-width="1.6" />
+<path d="M42 214H132L108 254H66Z" class="lock"/>
+<rect x="62" y="254" width="50" height="34" rx="4" class="lock"/>
+<circle cx="78" cy="271" r="9" class="lock"/><circle cx="96" cy="271" r="9" class="lock"/>
+<path d="M66 288V502M108 288V502M66 400H108" class="lock"/>
+<rect x="40" y="502" width="94" height="12" rx="2" fill="#B8C4BB" stroke="#1F2D24" stroke-width="1.6" />
+<rect x="596" y="96" width="188" height="330" rx="10" fill="#F8FAF8" stroke="#C9D6CC" stroke-width="1.6" />
+<text x="690" y="118" class="b" text-anchor="middle">Electronics</text>
+<rect x="612" y="132" width="156" height="84" rx="6" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" />
+<text x="690" y="156" class="b" text-anchor="middle">Board 1</text>
+<text x="690" y="173" class="s" text-anchor="middle">Sensors, safety,</text>
+<text x="690" y="190" class="s" text-anchor="middle">and storage</text>
+<rect x="650" y="232" width="80" height="34" rx="4" fill="#E8F1F9" stroke="#3B7DB8" stroke-width="1.6" />
+<text x="690" y="254" class="s" text-anchor="middle">Memory card</text>
+<rect x="612" y="290" width="156" height="122" rx="6" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" />
+<text x="690" y="310" class="b" text-anchor="middle">Board 2: network</text>
+<rect x="630" y="320" width="120" height="80" rx="5" fill="#1F2D24" stroke="#1F2D24" stroke-width="1.6" />
+<path d="M640 384L664 372L690 354L716 344L740 341" fill="none" stroke="#9BD3AB" stroke-width="2.4"/>
+<text x="640" y="338" class="s w" text-anchor="start">Touch screen</text>
+<path d="M690 216V230" class="lead" marker-end="url(#a)"/>
+<path d="M612 200H604V345H612" class="wire" />
+<path d="M300 84V46H560V158H612" class="wire" />
+<path d="M402 84V56H550V174H612" class="wire" />
+<path d="M400 489H560V190H612" class="wire" />
+<text x="350" y="30" class="s" text-anchor="middle">Vent for carbon dioxide</text>
+<text x="190" y="96" class="b" text-anchor="end">pH probe</text>
+<path d="M194 92H290" class="lead" />
+<text x="470" y="82" class="b s" text-anchor="start">Temperature</text>
+<text x="470" y="98" class="b s" text-anchor="start">probe</text>
+<path d="M466 84H407" class="lead" />
+<text x="236" y="146" class="s" text-anchor="end">20% free space</text>
+<text x="236" y="163" class="s" text-anchor="end">for foam</text>
+<path d="M240 146H274" class="lead" />
+<text x="236" y="204" class="b" text-anchor="end">4.0 L of</text>
+<text x="236" y="221" class="b" text-anchor="end">cane vinegar</text>
+<path d="M240 204H276" class="lead" />
+<text x="236" y="300" class="b" text-anchor="end">Crushed</text>
+<text x="236" y="317" class="b" text-anchor="end">chicken eggshell</text>
+<path d="M240 312L288 344" class="lead" />
+<text x="466" y="232" class="b" text-anchor="start">5.0 L vessel</text>
+<path d="M462 228H443" class="lead" />
+<text x="466" y="352" class="s" text-anchor="start">15-degree cone</text>
+<path d="M462 350L420 360" class="lead" />
+<text x="466" y="376" class="s" text-anchor="start">80-mesh filter</text>
+<path d="M462 374L366 396" class="lead" />
+<text x="190" y="458" class="b" text-anchor="middle">Manual valve</text>
+<text x="190" y="475" class="s" text-anchor="middle">(used)</text>
+<text x="506" y="458" class="b" text-anchor="middle">Drain valve</text>
+<text x="506" y="475" class="s" text-anchor="middle">(locked)</text>
+<text x="350" y="532" class="b" text-anchor="middle">5 kg load cell weighs the vessel and its contents</text>
+<text x="87" y="176" class="b" text-anchor="middle">Crusher (locked)</text>
+<text x="87" y="193" class="s" text-anchor="middle">on its own stand</text>
+</svg>

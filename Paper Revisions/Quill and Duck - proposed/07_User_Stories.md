@@ -63,6 +63,42 @@ Table 3 lists all stories by user and priority.
 | **US-GAR-04** | Read how to apply the product | 6, 7 | Should have; **photo guide is a future feature** |
 | **US-GAR-05** | Use the calculator offline | 6 | Should have |
 
+Figure 1 shows the same stories by user.
+
+**Figure 1**
+
+*Use Case Diagram of the Mobile Application*
+
+```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 14, "rankSpacing": 60, "padding": 14, "wrappingWidth": 330, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart LR
+    OFF["<b>Barangay<br/>Agricultural<br/>Officer</b>"]:::ext
+    subgraph APP["Eggsfert mobile application (planned)"]
+        direction TB
+        O1(["Start a batch and zero the scale"]):::main
+        O2(["Watch live readings"]):::main
+        O3(["See the calcium estimate"]):::main
+        O4(["See the forecast completion time"]):::main
+        O5(["Review a finished batch and hold unsafe ones"]):::main
+        O6(["Enter titration results and export data"]):::main
+        G1(["Receive a notice when a batch is ready"]):::store
+        G2(["Check the strength of a bottle"]):::store
+        G3(["Calculate a dose"]):::store
+        G4(["Read how to apply the product"]):::store
+        G5(["Use the calculator offline"]):::store
+    end
+    GAR["<b>Community<br/>Gardener</b>"]:::ext
+    OFF --- O1 & O2 & O3 & O4 & O5 & O6
+    G1 & G2 & G3 & G4 & G5 --- GAR
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
+```
+
 ---
 
 ## **3. Stories for the Barangay Agricultural Officer**
@@ -147,6 +183,27 @@ Table 3 lists all stories by user and priority.
 - **Estimated batch.** For the same target, the application first raises the estimate by 15% and then rounds the dose down. The result is 2.6 mL in a final volume of about 1.5 L, for a measuring step of 0.1 mL.
 - For an estimated batch, the dose is calculated from the target calcium concentration. A titrated batch uses the fixed 1:500 recipe.
 - The application states that the dilution is untested. It shows no crop recommendation until trials support one.
+
+Figure 2 shows the two ways a dose is found.
+
+**Figure 2**
+
+*How a Dose Is Found*
+
+```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 60, "rankSpacing": 32, "padding": 14, "wrappingWidth": 230, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart TD
+    A("Gardener enters the batch and water volume"):::ext --> Q{"How is the<br/>batch marked?"}:::ask
+    Q -- "Titrated" --> T("Use the fixed 1:500 recipe"):::main --> T2("<b>Example</b><br/>3 mL in 1.5 L of water"):::strong
+    Q -- "Estimated" --> E("Raise the estimate by 15%"):::main --> R("Calculate from the target concentration and round down"):::main --> E2("<b>Example</b><br/>2.6 mL in about 1.5 L"):::strong
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
+```
 
 ### **US-GAR-04: Read How to Apply the Product**
 

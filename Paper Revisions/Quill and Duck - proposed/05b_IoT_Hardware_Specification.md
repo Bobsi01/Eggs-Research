@@ -8,6 +8,14 @@ This document lists the parts of the Eggsfert reactor, explains why each is need
 
 **The reactor weighs a batch as it reacts and uses the weight lost to estimate calcium.** Crushed chicken eggshell and 4.5% w/v cane vinegar react in a 5.0 L vessel that rests on a load cell. A standard batch uses 134.2 g of dried shell and 4.0 L of vinegar. A pH probe and a temperature probe check progress and safety.
 
+Figure 1 shows the planned layout. It is not drawn to scale. The agitator and dosing pump, which are also locked, are left out.
+
+**Figure 1**
+
+*Cutaway View of the Reactor (Planned Layout)*
+
+![Cutaway view of the Eggsfert reactor](figures/reactor_cutaway.svg)
+
 Silva et al. (2026) report about 29 hours for this reaction when stirred at 1,000 rpm. Eggsfert batches are left still after mixing, so their duration must be measured.
 
 **Two controller boards share the work.** The first reads the sensors, checks safety, and stores the data. The second runs the touch screen and the network connection. Together with the other reactor parts, they cost ₱12,246.00 (Financial Feasibility Study, Table 2).

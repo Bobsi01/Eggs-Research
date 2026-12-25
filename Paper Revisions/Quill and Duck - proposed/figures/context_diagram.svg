@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 552" width="800" height="552" role="img" aria-labelledby="t d">
+<title id="t">Context diagram of the Eggsfert System</title>
+<desc id="d">One process, the Eggsfert System, exchanges data with the Barangay Agricultural Officer, Community Gardener, Reactor Unit, Laboratory Analyst, and System Administrator.</desc>
+<style>
+text{font-family:"Segoe UI",Inter,Arial,sans-serif;fill:#1F2D24;font-size:14px}
+.b{font-weight:700}.s{font-size:12.5px}.m{fill:#4A5A50}.w{fill:#fff}.h{font-size:16px;font-weight:700}
+.lead{stroke:#7A8A80;stroke-width:1;fill:none}.halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.e{stroke:#4A5A50;stroke-width:1.6;fill:none}.pl{stroke-dasharray:5 4}
+.wire{stroke:#3B7DB8;stroke-width:1.8;fill:none}
+.lock{stroke:#7A8A80;stroke-width:1.6;stroke-dasharray:5 4;fill:#fff}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5A50"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F6B3A"/></marker><marker id="o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2683A"/></marker>
+<linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBD9"/><stop offset="1" stop-color="#B9D9BF"/></linearGradient></defs>
+<rect width="800" height="552" fill="#fff"/>
+<circle cx="400" cy="280" r="62" fill="#1F6B3A" stroke="#14502A" stroke-width="1.6"/>
+<text x="400" y="266" class="b w" text-anchor="middle">0.0</text>
+<text x="400" y="285" class="b w" text-anchor="middle">Eggsfert</text>
+<text x="400" y="304" class="b w" text-anchor="middle">System</text>
+<rect x="20" y="30" width="170" height="56" rx="0" fill="#FBEFE6" stroke="#C2683A" stroke-width="1.6" /><text x="105.0" y="54.5" class="b" text-anchor="middle">Barangay</text>
+<text x="105.0" y="71.5" class="b" text-anchor="middle">Agricultural Officer</text>
+<rect x="20" y="474" width="170" height="56" rx="0" fill="#FBEFE6" stroke="#C2683A" stroke-width="1.6" /><text x="105.0" y="498.5" class="b" text-anchor="middle">Community</text>
+<text x="105.0" y="515.5" class="b" text-anchor="middle">Gardener</text>
+<rect x="610" y="30" width="170" height="56" rx="0" fill="#FBEFE6" stroke="#C2683A" stroke-width="1.6" /><text x="695.0" y="54.5" class="b" text-anchor="middle">Eggsfert Reactor Unit</text>
+<text x="695.0" y="71.5" class="s" text-anchor="middle">(external hardware)</text>
+<rect x="610" y="252" width="170" height="56" rx="0" fill="#FBEFE6" stroke="#C2683A" stroke-width="1.6" /><text x="695.0" y="276.5" class="b" text-anchor="middle">Laboratory</text>
+<text x="695.0" y="293.5" class="b" text-anchor="middle">Analyst</text>
+<rect x="610" y="474" width="170" height="56" rx="0" fill="#FBEFE6" stroke="#C2683A" stroke-width="1.6" /><text x="695.0" y="498.5" class="b" text-anchor="middle">System</text>
+<text x="695.0" y="515.5" class="b" text-anchor="middle">Administrator</text>
+<path d="M190 58H380V218" class="e" marker-end="url(#a)"/>
+<text x="200" y="50" class="s halo" text-anchor="start">Batch settings, credentials</text>
+<path d="M339 268H105V88" class="e" marker-end="url(#a)"/>
+<text x="116" y="240" class="s halo" text-anchor="start">Live readings, yield and</text>
+<text x="116" y="256" class="s halo" text-anchor="start">consumption reports</text>
+<path d="M105 474V292H337" class="e" marker-end="url(#a)"/>
+<text x="116" y="310" class="s halo" text-anchor="start">Registration, collection</text>
+<text x="116" y="326" class="s halo" text-anchor="start">confirmation (planned)</text>
+<path d="M380 341V502H192" class="e" marker-end="url(#a)"/>
+<text x="200" y="520" class="s halo" text-anchor="start">Alerts, g Ca/L label,</text>
+<text x="200" y="536" class="s halo" text-anchor="start">dilution ratio</text>
+<path d="M420 221V58H608" class="e" marker-end="url(#a)"/>
+<text x="430" y="34" class="s halo" text-anchor="start">Batch recipe, operator</text>
+<text x="430" y="50" class="s halo" text-anchor="start">commands (actuators locked)</text>
+<path d="M690 86V180H440V231" class="e" marker-end="url(#a)"/>
+<text x="454" y="156" class="s halo" text-anchor="start">Mass, pH, and</text>
+<text x="454" y="172" class="s halo" text-anchor="start">temperature readings</text>
+<path d="M461 270H608" class="e" marker-end="url(#a)"/>
+<text x="535" y="262" class="s halo" text-anchor="middle">Accuracy report</text>
+<path d="M610 292H463" class="e" marker-end="url(#a)"/>
+<text x="535" y="310" class="s halo" text-anchor="middle">Triplicate EDTA</text>
+<text x="535" y="326" class="s halo" text-anchor="middle">titration values</text>
+<path d="M690 474V376H440V329" class="e" marker-end="url(#a)"/>
+<text x="454" y="394" class="s halo" text-anchor="start">User approvals, device</text>
+<text x="454" y="410" class="s halo" text-anchor="start">registration, roles</text>
+<path d="M420 339V502H608" class="e" marker-end="url(#a)"/>
+<text x="430" y="520" class="s halo" text-anchor="start">Audit logs, diagnostics</text>
+</svg>

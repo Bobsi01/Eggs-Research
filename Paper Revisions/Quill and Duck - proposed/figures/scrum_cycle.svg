@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-labelledby="t d">
+<title id="t">Agile Scrum cycle of the project</title>
+<desc id="d">Six stages form a repeating cycle: Product Backlog, Sprint Planning, Sprint Execution, Product Increment, Sprint Review, and Sprint Retrospective.</desc>
+<style>
+text{font-family:"Segoe UI",Inter,Arial,sans-serif;fill:#1F2D24;font-size:14px}
+.b{font-weight:700}.s{font-size:12.5px}.m{fill:#4A5A50}.w{fill:#fff}.h{font-size:16px;font-weight:700}
+.lead{stroke:#7A8A80;stroke-width:1;fill:none}.halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.e{stroke:#4A5A50;stroke-width:1.6;fill:none}.pl{stroke-dasharray:5 4}
+.wire{stroke:#3B7DB8;stroke-width:1.8;fill:none}
+.lock{stroke:#7A8A80;stroke-width:1.6;stroke-dasharray:5 4;fill:#fff}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5A50"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F6B3A"/></marker><marker id="o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2683A"/></marker>
+<linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBD9"/><stop offset="1" stop-color="#B9D9BF"/></linearGradient></defs>
+<rect width="800" height="430" fill="#fff"/>
+<ellipse cx="400" cy="215" rx="285" ry="150" fill="none" stroke="#CFE5D5" stroke-width="16"/>
+<path d="M-9 -10L10 0L-9 10Z" fill="#1F6B3A" transform="translate(546.8 86.4) rotate(18.5)"/>
+<path d="M-9 -10L10 0L-9 10Z" fill="#1F6B3A" transform="translate(685.0 215.0) rotate(92.8)"/>
+<path d="M-9 -10L10 0L-9 10Z" fill="#1F6B3A" transform="translate(546.8 343.6) rotate(163.4)"/>
+<path d="M-9 -10L10 0L-9 10Z" fill="#1F6B3A" transform="translate(253.2 343.6) rotate(-161.5)"/>
+<path d="M-9 -10L10 0L-9 10Z" fill="#1F6B3A" transform="translate(115.0 215.0) rotate(-87.2)"/>
+<path d="M-9 -10L10 0L-9 10Z" fill="#1F6B3A" transform="translate(253.2 86.4) rotate(-16.6)"/>
+<rect x="312.0" y="29.0" width="176" height="72" rx="10" fill="#FBEFE6" stroke="#C2683A" stroke-width="1.6" />
+<text x="400.0" y="51.0" class="b" text-anchor="middle">Product Backlog</text>
+<text x="400.0" y="68.0" class="s" text-anchor="middle">Hardware, soft sensor,</text>
+<text x="400.0" y="85.0" class="s" text-anchor="middle">server, screens</text>
+<rect x="563.6400639647942" y="116.57926558211636" width="176" height="56" rx="10" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" />
+<text x="651.6400639647942" y="140.57926558211636" class="b" text-anchor="middle">Sprint Planning</text>
+<text x="651.6400639647942" y="157.57926558211636" class="s" text-anchor="middle">Sprint Backlog</text>
+<rect x="563.6400639647942" y="257.42073441788364" width="176" height="56" rx="10" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" />
+<text x="651.6400639647942" y="281.42073441788364" class="b" text-anchor="middle">Sprint Execution</text>
+<text x="651.6400639647942" y="298.42073441788364" class="s" text-anchor="middle">Daily Scrum</text>
+<rect x="312.0" y="337.0" width="176" height="56" rx="10" fill="#1F6B3A" stroke="#14502A" stroke-width="1.6" />
+<text x="400.0" y="361.0" class="b w" text-anchor="middle">Product Increment</text>
+<text x="400.0" y="378.0" class="s w" text-anchor="middle">Testable on the bench</text>
+<rect x="60.359936035205806" y="249.42073441788364" width="176" height="72" rx="10" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" />
+<text x="148.3599360352058" y="271.42073441788364" class="b" text-anchor="middle">Sprint Review</text>
+<text x="148.3599360352058" y="288.42073441788364" class="s" text-anchor="middle">Adviser and</text>
+<text x="148.3599360352058" y="305.42073441788364" class="s" text-anchor="middle">barangay feedback</text>
+<rect x="60.359936035205834" y="116.57926558211636" width="176" height="56" rx="10" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" />
+<text x="148.35993603520583" y="140.57926558211636" class="b" text-anchor="middle">Sprint Retrospective</text>
+<text x="148.35993603520583" y="157.57926558211636" class="s" text-anchor="middle">Backlog refinement</text>
+<path d="M340 215A60 60 0 1 1 384 273" fill="none" stroke="#C2683A" stroke-width="3" marker-end="url(#o)"/>
+<text x="400" y="211" class="h" text-anchor="middle">One-week</text>
+<text x="400" y="231" class="h" text-anchor="middle">sprint</text>
+</svg>

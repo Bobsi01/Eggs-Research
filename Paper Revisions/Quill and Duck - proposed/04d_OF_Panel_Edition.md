@@ -202,16 +202,24 @@ Figure 1 shows the eight steps and what happens when a check fails.
 *Eight-Step Workflow and Hold Points*
 
 ```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 40, "rankSpacing": 32, "padding": 14, "wrappingWidth": 240, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
 flowchart TD
-    S1["1. Collect, rinse, and sanitize with boiling water"] --> S2["2. Dry, weigh, and crush by hand"]
-    S2 --> S3["3. Check scale, calibrate pH, load, and mix once"]
-    S3 --> S4["4. Monitor without stirring"]
-    S4 --> S5{"5. pH at least 5.20, below 45.0 C, readings valid?"}
-    S4 -- "Outage longer than the UPS lasts" --> F1["Batch interrupted: hold, neutralize, and discard"]
-    S5 -- "No" --> F2["Hold for laboratory review; do not release"]
-    S5 -- "Yes" --> S6["6. Record completion and drain by the manual valve"]
-    S6 --> S7["7. Clean the reactor and store the pH probe wet"]
-    S7 --> S8["8. Bottle and label; use within 30 days"]
+    S1("<b>1.</b> Collect, rinse, and sanitize with boiling water"):::main --> S2("<b>2.</b> Dry, weigh, and crush by hand"):::main
+    S2 --> S3("<b>3.</b> Check scale, calibrate pH, load, and mix once"):::main
+    S3 --> S4("<b>4.</b> Monitor without stirring"):::main
+    S4 --> S5{"<b>5.</b> pH 5.20 or higher,<br/>below 45.0 °C,<br/>readings valid?"}:::ask
+    S4 -- "Outage longer than<br/>the UPS lasts" --> F1("Batch interrupted: hold, neutralize, and discard"):::stop
+    S5 -- "No" --> F2("Hold for laboratory review; do not release"):::stop
+    S5 -- "Yes" --> S6("<b>6.</b> Record completion and drain by the manual valve"):::main
+    S6 --> S7("<b>7.</b> Clean the reactor and store the pH probe wet"):::main
+    S7 --> S8("<b>8.</b> Bottle and label; use within 30 days"):::strong
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
 ```
 
 **The highest risks are a wrong pH reading, wet shells in the rainy season, and power loss.** Table 8 lists all nine.

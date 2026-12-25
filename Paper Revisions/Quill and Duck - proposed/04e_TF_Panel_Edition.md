@@ -28,28 +28,7 @@ The project is at the proposal stage. The basic software has been written and ch
 
 *Four-Layer Eggsfert Architecture*
 
-```mermaid
-flowchart TB
-    subgraph Physical["Physical layer: the reactor"]
-        S["Load cell, pH probe, temperature probe"] --> C["Controller board: filters readings, tracks the batch, checks safety"]
-        C --> SD["Memory card: one record per minute"]
-        C <--> H["Display board: touch screen and network connection"]
-    end
-    subgraph Net["Network layer"]
-        W["Encrypted Wi-Fi connection"]
-    end
-    subgraph Cloud["Cloud application layer"]
-        API["Server and database"]
-    end
-    subgraph UI["User-facing layer"]
-        WEB["Web dashboard"]
-        MOB["Planned mobile application, printed labels, dosing cards"]
-    end
-    H --> W --> API
-    API -.->|"Confirms each saved record"| H
-    API --> WEB
-    API --> MOB
-```
+![Four-layer architecture of Eggsfert](figures/layered_architecture.svg)
 
 The reactor has two controller boards. The first has no radio and handles only the sensors, safety checks, and memory card. The second runs the touch screen and the network connection. Separating them keeps screen and Wi-Fi work from disturbing the measurements.
 
@@ -113,6 +92,33 @@ A conductivity probe is not used to estimate calcium. It responds to all dissolv
 
 **A Kalman filter turns noisy weight readings into a smooth mass loss and a rate of loss.** At each reading, it predicts the next value from the last one, compares the prediction with the new weight, and settles between the two. It also reports how uncertain the rate is. Sudden spikes are removed first by taking the middle value of five readings.
 
+Figure 2 shows the path from a weight reading to the two results. Dashed boxes are planned.
+
+**Figure 2**
+
+*From a Weight Reading to the Calcium Estimate*
+
+```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24"}, "flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 42, "padding": 14, "wrappingWidth": 210, "subGraphTitleMargin": {"top": 6, "bottom": 12}}}}%%
+flowchart TD
+    W["Weight reading from the load cell"]:::ext --> F("Ignore readings during motion and remove spikes"):::main
+    F --> L("Weight lost so far"):::main
+    L --> K("Kalman filter: smooth loss and rate of loss"):::main
+    K --> END("End-of-reaction check"):::strong
+    L --> E("Subtract evaporation (planned)"):::plan
+    BL[("Blank and commissioning runs")]:::store --> E
+    E --> R("Add correction R (planned)"):::plan
+    BL --> R
+    R --> CA("Multiply by 0.9107 to get dissolved calcium (planned)"):::plan
+    classDef main fill:#E9F4EC,stroke:#1F6B3A,stroke-width:1.5px,color:#1F2D24
+    classDef strong fill:#1F6B3A,stroke:#1D5630,stroke-width:1.5px,color:#FFFFFF
+    classDef ext fill:#FBEFE6,stroke:#C2683A,stroke-width:1.5px,color:#3A2416
+    classDef store fill:#E8F1F9,stroke:#3B7DB8,stroke-width:1.5px,color:#16293A
+    classDef ask fill:#FFF6DB,stroke:#C79A1B,stroke-width:1.5px,color:#3A2E08
+    classDef stop fill:#FCEAEA,stroke:#B83A3A,stroke-width:1.5px,color:#3D1414
+    classDef plan fill:#FFFFFF,stroke:#7A8A80,stroke-width:1.5px,stroke-dasharray:5 4,color:#1F2D24
+```
+
 The filter will be tuned with commissioning data, following the general practice of matching such filters to measured results (Liu & McAuley, 2025; Schiemer et al., 2023). Two points remain open:
 
 - **The end-of-reaction limit is not yet tuned.** The present limit of 30 g per hour is far above the average loss of about 1.93 g per hour, so it cannot yet show that a reaction has ended. The final limit will come from measured end-of-reaction and blank-run rates.
@@ -124,30 +130,13 @@ The equations are in Chapters 1 to 3, Section 3.1.2 and Appendix A.
 
 **4. Monitoring and safety limits**
 
-**A seven-state monitor follows each batch, and any doubtful reading puts the batch on hold.** Figure 2 shows the states.
+**A seven-state monitor follows each batch, and any doubtful reading puts the batch on hold.** Figure 3 shows the states.
 
-**Figure 2**
+**Figure 3**
 
 *Seven-State Batch Monitor*
 
-```mermaid
-stateDiagram-v2
-    [*] --> Startup
-    Startup --> Idle: "Settings and sensors valid"
-    Idle --> Monitoring: "Operator starts batch"
-    Monitoring --> CandidateReview: "Mass loss and pH steady"
-    CandidateReview --> Monitoring: "No longer steady"
-    CandidateReview --> Completed: "Operator confirms"
-    Completed --> Idle: "Operator acknowledges"
-    Startup --> SafetyHold: "Invalid reading or high temperature"
-    Idle --> SafetyHold: "Invalid reading or high temperature"
-    Monitoring --> SafetyHold: "Invalid reading, movement, high temperature, or timeout"
-    CandidateReview --> SafetyHold: "Invalid reading, movement, high temperature, or timeout"
-    Completed --> SafetyHold: "Invalid reading, movement, or high temperature"
-    SafetyHold --> Idle: "Problem cleared and operator acknowledges"
-    SafetyHold --> Fault: "Serious fault"
-    Fault --> Idle: "Fault repaired and operator acknowledges"
-```
+![Seven-state batch monitor](figures/batch_monitor_states.svg)
 
 *Note.* A serious fault moves the monitor from any state to Fault. The arrows are left out to keep the figure readable. The completion screen is still to be connected.
 
@@ -175,6 +164,33 @@ Three limits protect the batch and the user:
 - **Network outage.** The card holds 4,096 records, or about 68 hours. Without a card, the reactor holds only about 50 minutes. Storing data locally first follows the data logger of Ďud’ák et al. (2023).
 - **Upload.** A record is cleared from the waiting list only after the server confirms that it was saved.
 - **Power outage.** A 500 VA uninterruptible power supply keeps the reactor running for about 2 to 4 hours.
+
+Figure 4 shows how a record is stored, sent, and confirmed.
+
+**Figure 4**
+
+*Storing and Uploading a Record*
+
+```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24", "actorBkg": "#E9F4EC", "actorBorder": "#1F6B3A", "actorTextColor": "#1F2D24", "actorLineColor": "#B8C4BB", "signalColor": "#4A5A50", "signalTextColor": "#1F2D24", "labelBoxBkgColor": "#FFF6DB", "labelBoxBorderColor": "#C79A1B", "labelTextColor": "#3A2E08", "loopTextColor": "#1F2D24", "noteBkgColor": "#FBEFE6", "noteBorderColor": "#C2683A", "noteTextColor": "#3A2416"}, "sequence": {"actorMargin": 36, "mirrorActors": false, "messageFontSize": 15, "width": 150, "boxMargin": 8}}}%%
+sequenceDiagram
+    participant C as Controller board
+    participant M as Memory card
+    participant D as Display board
+    participant S as Server
+    loop Every 60 seconds
+        C->>M: Store one record
+    end
+    alt Network available
+        C->>D: Pass the waiting record
+        D->>S: Encrypted upload
+        S-->>D: Confirm that it was saved
+        D-->>C: Pass on the confirmation
+        C->>M: Clear it from the waiting list
+    else Network outage
+        Note over C,M: Records wait on the card<br/>(4,096 records, or about 68 hours)
+    end
+```
 
 **One known problem must be fixed before field use.** After a full loss of power, record numbering starts again from the beginning. The server may then reject new records as duplicates, and uploads would stop. Numbering that survives a restart is part of the remaining software work.
 

@@ -63,6 +63,24 @@ A batch of duck shell at 91% purity would need 140.1 g of shell to match the cal
 
 *Note.* Scaling by thickness alone gives 10.67 hours for quail and 57.29 hours for duck. A formula without scaling gives only 0.41, 1.47, and 5.01 hours for quail, chicken, and duck, so it cannot be used without calibration.
 
+Figure 1 compares these times with the 55.56-hour batch limit, shown as the orange line.
+
+**Figure 1**
+
+*Calculated Reaction Times and the Batch Limit*
+
+```mermaid
+%%{init: {"theme": "base", "fontFamily": "Segoe UI, Inter, Arial, sans-serif", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#E9F4EC", "primaryBorderColor": "#1F6B3A", "primaryTextColor": "#1F2D24", "lineColor": "#5B6B61", "textColor": "#1F2D24", "clusterBkg": "#F8FAF8", "clusterBorder": "#C9D6CC", "edgeLabelBackground": "#FFFFFF", "titleColor": "#1F2D24", "xyChart": {"backgroundColor": "#FFFFFF", "plotColorPalette": "#1F6B3A,#FFFFFF,#FFFFFF,#D9803F", "xAxisLabelColor": "#1F2D24", "yAxisLabelColor": "#4A5A50", "xAxisTitleColor": "#1F2D24", "yAxisTitleColor": "#4A5A50", "xAxisLineColor": "#B8C4BB", "yAxisLineColor": "#B8C4BB", "xAxisTickColor": "#B8C4BB", "yAxisTickColor": "#B8C4BB"}}, "xyChart": {"width": 760, "height": 270, "xAxis": {"labelFontSize": 14}, "yAxis": {"labelFontSize": 13, "titleFontSize": 14}}}}%%
+xychart-beta horizontal
+    x-axis ["Quail: 7.29 h", "Chicken (assumed): 26 h", "Duck, washed: 63.05 h", "Duck, unwashed: 88.66 h"]
+    y-axis "Calculated reaction time (hours)" 0 --> 100
+    %% The orange line is the 55.56-hour batch limit. The white bars trim the axis margin.
+    bar [7.29, 26, 63.05, 88.66]
+    bar [0, 0, 0, 0]
+    bar [0, 0, 0, 0]
+    line [55.56, 55.56, 55.56, 55.56]
+```
+
 **The duck times are probably too long.** The 0.475 mm thickness is an assumption without a source. The cited duck studies measured about 0.31 to 0.36 mm, and Kalaycı et al. (2025) quote 0.36 to 0.42 mm from an earlier source. On the other hand, a starting point of 29 hours, as in the stirred batches of Silva et al. (2026), would make all the times about 12% longer.
 
 **The outer coating of the shell is also uncertain.** It has been described for chicken eggs (Kulshreshtha et al., 2021; Mahato et al., 2024) and studied in waterfowl for its effect on bacteria (Wellman-Labadie et al., 2008, 2010). None of these studies measured how it affects dissolving in acid.

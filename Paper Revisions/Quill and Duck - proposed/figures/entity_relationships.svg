@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 550" width="824" height="550" role="img" aria-labelledby="t d">
+<title id="t">Entity relationship diagram</title>
+<desc id="d">Main database tables and their relationships. Planned tables and relationships have dashed lines.</desc>
+<style>
+text{font-family:"Segoe UI",Inter,Arial,sans-serif;fill:#1F2D24;font-size:14px}
+.b{font-weight:700}.s{font-size:12.5px}.m{fill:#4A5A50}.w{fill:#fff}.h{font-size:16px;font-weight:700}
+.lead{stroke:#7A8A80;stroke-width:1;fill:none}.halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.e{stroke:#4A5A50;stroke-width:1.6;fill:none}.pl{stroke-dasharray:5 4}
+.wire{stroke:#3B7DB8;stroke-width:1.8;fill:none}
+.lock{stroke:#7A8A80;stroke-width:1.6;stroke-dasharray:5 4;fill:#fff}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5A50"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F6B3A"/></marker><marker id="o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2683A"/></marker>
+<linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBD9"/><stop offset="1" stop-color="#B9D9BF"/></linearGradient></defs>
+<rect width="824" height="550" fill="#fff"/>
+<path d="M369 60H433" class="e"/>
+<path d="M647 60H583" class="e"/>
+<path d="M294 80V150" class="e"/>
+<path d="M340 80V112H508V150" class="e pl"/>
+<path d="M219 162H155" class="e"/>
+<path d="M240 190V246H155" class="e"/>
+<path d="M294 190V330" class="e"/>
+<path d="M722 80V150" class="e pl"/>
+<path d="M583 170H647" class="e pl"/>
+<path d="M664 80V112H602V222H338V330" class="e pl"/>
+<path d="M690 80V124H626V262H508V330" class="e"/>
+<path d="M774 80V100H812V312H740V330" class="e"/>
+<path d="M369 350H433" class="e pl"/>
+<path d="M583 350H647" class="e"/>
+<path d="M240 370V404H80V452" class="e"/>
+<path d="M276 370V452" class="e pl"/>
+<path d="M312 370V424H508V452" class="e pl"/>
+<path d="M348 370V398H722V452" class="e pl"/>
+<rect x="219" y="40" width="150" height="40" rx="6" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="294" y="65" class="b s" text-anchor="middle">Organizations</text>
+<rect x="433" y="40" width="150" height="40" rx="6" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="508" y="65" class="b s" text-anchor="middle">Memberships</text>
+<rect x="647" y="40" width="150" height="40" rx="6" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="722" y="65" class="b s" text-anchor="middle">Users</text>
+<rect x="5" y="150" width="150" height="40" rx="6" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="80" y="175" class="b s" text-anchor="middle">Device credentials</text>
+<rect x="219" y="150" width="150" height="40" rx="6" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="294" y="175" class="b s" text-anchor="middle">Devices</text>
+<rect x="433" y="150" width="150" height="40" rx="6" fill="#fff" stroke="#C2683A" stroke-width="1.6" stroke-dasharray="5 4"/><text x="508" y="175" class="b s" text-anchor="middle">Collection points</text>
+<rect x="647" y="150" width="150" height="40" rx="6" fill="#fff" stroke="#C2683A" stroke-width="1.6" stroke-dasharray="5 4"/><text x="722" y="175" class="b s" text-anchor="middle">Shell contributions</text>
+<rect x="5" y="226" width="150" height="40" rx="6" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="80" y="251" class="b s" text-anchor="middle">Device readings</text>
+<rect x="219" y="330" width="150" height="40" rx="6" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="294" y="355" class="b s" text-anchor="middle">Batches</text>
+<rect x="433" y="330" width="150" height="40" rx="6" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="508" y="355" class="b s" text-anchor="middle">Notifications</text>
+<rect x="647" y="330" width="150" height="40" rx="6" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="722" y="355" class="b s" text-anchor="middle">Notification recipients</text>
+<rect x="5" y="452" width="150" height="40" rx="6" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" /><text x="80" y="477" class="b s" text-anchor="middle">Measurements</text>
+<rect x="219" y="452" width="150" height="40" rx="6" fill="#fff" stroke="#C2683A" stroke-width="1.6" stroke-dasharray="5 4"/><text x="294" y="477" class="b s" text-anchor="middle">Concentration estimates</text>
+<rect x="433" y="452" width="150" height="40" rx="6" fill="#fff" stroke="#C2683A" stroke-width="1.6" stroke-dasharray="5 4"/><text x="508" y="477" class="b s" text-anchor="middle">Titration references</text>
+<rect x="647" y="452" width="150" height="40" rx="6" fill="#fff" stroke="#C2683A" stroke-width="1.6" stroke-dasharray="5 4"/><text x="722" y="477" class="b s" text-anchor="middle">Batch labels</text>
+<rect x="190" y="520" width="26" height="16" rx="3" fill="#E9F4EC" stroke="#1F6B3A" stroke-width="1.6" />
+<text x="224" y="533" class="s" text-anchor="start">Existing table</text>
+<rect x="330" y="520" width="26" height="16" rx="3" fill="#fff" stroke="#C2683A" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="364" y="533" class="s" text-anchor="start">Planned table</text>
+<path d="M470 528H504" class="e pl"/>
+<text x="512" y="533" class="s" text-anchor="start">Planned relationship</text>
+<path d="M375 54L375 66M380 54L380 66" class="e"/>
+<path d="M422 60L433 67M422 60L433 53" class="e"/><circle cx="418" cy="60" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="401" y="48" class="s halo" text-anchor="middle">contain</text>
+<path d="M641 66L641 54M636 66L636 54" class="e"/>
+<path d="M594 60L583 53M594 60L583 67" class="e"/><circle cx="598" cy="60" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="615" y="48" class="s halo" text-anchor="middle">hold</text>
+<path d="M300 86L288 86M300 91L288 91" class="e"/>
+<path d="M294 139L287 150M294 139L301 150" class="e"/><circle cx="294" cy="135" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="286" y="118" class="s halo" text-anchor="end">own</text>
+<path d="M346 86L334 86M346 91L334 91" class="e"/>
+<path d="M508 139L501 150M508 139L515 150" class="e"/><circle cx="508" cy="135" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="430" y="107" class="s halo" text-anchor="middle">host</text>
+<path d="M213 168L213 156M208 168L208 156" class="e"/>
+<path d="M161 156L161 168" class="e"/><circle cx="168" cy="162" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="187" y="142" class="s halo" text-anchor="middle">authenticate</text>
+<path d="M246 196L234 196M246 201L234 201" class="e"/>
+<path d="M166 246L155 239M166 246L155 253" class="e"/><circle cx="170" cy="246" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="200" y="264" class="s halo" text-anchor="middle">store</text>
+<path d="M300 196L288 196M300 201L288 201" class="e"/>
+<path d="M294 319L287 330M294 319L301 330" class="e"/><circle cx="294" cy="315" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="286" y="300" class="s halo" text-anchor="end">execute</text>
+<path d="M728 86L716 86M728 91L716 91" class="e"/>
+<path d="M722 139L715 150M722 139L729 150" class="e"/><circle cx="722" cy="135" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="730" y="118" class="s halo" text-anchor="start">log</text>
+<path d="M589 164L589 176M594 164L594 176" class="e"/>
+<path d="M636 170L647 177M636 170L647 163" class="e"/><circle cx="632" cy="170" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="632" y="207" class="s halo" text-anchor="start">receive</text>
+<path d="M670 86L658 86M670 91L658 91" class="e"/>
+<path d="M338 319L331 330M338 319L345 330" class="e"/><circle cx="338" cy="315" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="420" y="216" class="s halo" text-anchor="middle">initiate</text>
+<path d="M696 86L684 86M696 91L684 91" class="e"/>
+<path d="M508 319L501 330M508 319L515 330" class="e"/><circle cx="508" cy="315" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="560" y="256" class="s halo" text-anchor="middle">create</text>
+<path d="M780 86L768 86M780 91L768 91" class="e"/>
+<path d="M740 319L733 330M740 319L747 330" class="e"/><circle cx="740" cy="315" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="776" y="306" class="s halo" text-anchor="middle">receive</text>
+<path d="M375 344L375 356M380 344L380 356" class="e"/>
+<path d="M422 350L433 357M422 350L433 343" class="e"/><circle cx="418" cy="350" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="401" y="336" class="s halo" text-anchor="middle">trigger</text>
+<path d="M589 344L589 356M594 344L594 356" class="e"/>
+<path d="M636 350L647 357M636 350L647 343" class="e"/><circle cx="632" cy="350" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="615" y="336" class="s halo" text-anchor="middle">target</text>
+<path d="M246 376L234 376M246 381L234 381" class="e"/>
+<path d="M80 441L73 452M80 441L87 452" class="e"/><circle cx="80" cy="437" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="130" y="398" class="s halo" text-anchor="middle">record</text>
+<path d="M282 376L270 376M282 381L270 381" class="e"/>
+<path d="M276 441L269 452M276 441L283 452" class="e"/><circle cx="276" cy="437" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="268" y="430" class="s halo" text-anchor="end">produce</text>
+<path d="M318 376L306 376M318 381L306 381" class="e"/>
+<path d="M508 441L501 452M508 441L515 452" class="e"/><circle cx="508" cy="437" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="440" y="440" class="s halo" text-anchor="middle">validated by</text>
+<path d="M354 376L342 376M354 381L342 381" class="e"/>
+<path d="M716 446L728 446" class="e"/><circle cx="722" cy="439" r="4" fill="#fff" stroke="#4A5A50" stroke-width="1.6"/>
+<text x="650" y="392" class="s halo" text-anchor="middle">issue</text>
+</svg>
