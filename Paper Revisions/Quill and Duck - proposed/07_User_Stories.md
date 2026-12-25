@@ -39,7 +39,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
 | **1** | Tabletop reactor (ESP32, load cell, pH probe, temperature sensor) producing a timestamped telemetry stream. |
 | **2** | Soft-sensor model converting cumulative CO2 mass loss to fractional conversion and a live calcium concentration estimate (g Ca/L). |
 | **3** | Kalman-filter rate estimation, kinetic completion forecast, and 7-state monitoring endpoint review (automatic drain gated behind hardware and empirical safety sign-off). |
-| **4** | Thirty paired batches validated against EDTA complexometric titration (triplicate) to quantify accuracy. |
+| **4** | Thirty batches, each compared with triplicate EDTA complexometric titration, to quantify accuracy (planned). |
 | **5** | Adapted manual method vs. Eggsfert comparison of cycle time, labor, calcium concentration, recovered calcium mass, and batch-to-batch variance. |
 | **6** | FastAPI/REST backend and cross-platform mobile application (officer HMI mode and gardener mode) with concentration label and dilution ratio. |
 | **7** | Four-week, 50-pot tomato seedling test of leaf safety and early growth, comparing leaf spray with soil application against a water control and a commercial calcium leaf spray; open reaction-curve dataset. |
@@ -113,7 +113,7 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **I want to** view a dynamic completion countdown predicted by the calibrated depleted-slab kinetic model (used for thin shell flakes in place of the earlier shrinking-core form),
     - **So that** I can prepare collection containers and schedule distribution before the reaction ends.
 - **Acceptance Criteria (Gherkin):**
-    - **AC-OFC-04.1:** Given a calibrated kinetic model and at least 2 hours of valid telemetry, when the data are fitted to the kinetic curve, then the mobile app displays an estimated time remaining (e.g., "Est. completion: about 18 hours"). Forecasts at 2, 6, and 12 hours are saved unchanged as total time from the start of the reaction (elapsed time plus time remaining) so they can be scored later.
+    - **AC-OFC-04.1:** Given a calibrated kinetic model and at least 2 hours of valid telemetry, when the data are fitted to the kinetic curve, then the mobile app displays an estimated time remaining (e.g., "Est. completion: about 18 hours"). Forecasts at 2, 6, and 12 hours are saved unchanged as total time from the start of the reaction (elapsed time plus time remaining) so they can be scored later. The proposed target is a mean absolute percentage error of no more than 15% at the 6-hour forecast, averaged over the batches planned to run to completion. It is not a limit for each batch.
     - **AC-OFC-04.2:** Given temperature shifts affect the reaction rate, then the model re-estimates parameters and dynamically updates the countdown.
 
 ### **US-OFC-05: Candidate Endpoint Review & Supervised Drain Gate**
@@ -140,8 +140,9 @@ The Eggsfert software ecosystem is built as a unified cross-platform mobile appl
     - **I want to** enter laboratory EDTA complexometric titration results into the mobile app and export batch logs,
     - **So that** soft-sensor accuracy is verified against the laboratory reference method and exported.
 - **Acceptance Criteria (Gherkin):**
-    - **AC-OFC-06.1:** Given a completed batch, when the user inputs 3 EDTA titration measurements, then the app calculates the average reference concentration and the absolute percentage error of the soft-sensor estimate for that batch. If the estimate or a valid reference is missing, no percentage error is shown and the batch is listed with the reason. The Mean Absolute Percentage Error (MAPE) is calculated across batches.
-    - **AC-OFC-06.2:** Given batch logs, when the user taps "Share / Export Batch Data", then the mobile app exports a .CSV file containing timestamped sensor data, soft-sensor estimates, and reference titration results.
+    - **AC-OFC-06.1:** Given a validation batch that ran to completion, was stopped early on purpose, or was sampled at the timeout, when the user inputs 3 EDTA titration measurements, then the app calculates the average reference concentration, with the background calcium of the vinegar and water subtracted, and the absolute percentage error of the soft-sensor estimate for that batch. If the estimate or a valid reference is missing, no percentage error is shown and the batch is listed with the reason. The Mean Absolute Percentage Error (MAPE) is calculated across batches. Entering a titration never marks a batch as completed or released as a product.
+    - **AC-OFC-06.2:** Given batch logs, when the user taps "Share / Export Batch Data", then the mobile app exports a .CSV file containing timestamped sensor data, soft-sensor estimates, reference titration results, and how the batch ended (completed, stopped early, or timed out).
+    - **AC-OFC-06.3:** Given the five-pair manual comparison, when the study data are gathered, then the shared lot number, labor time, cycle time, recovered volume, and any excluded pair with its reason are kept in a dated study worksheet outside the app. The app is not required to record or analyze them.
 
 ## **4. Mobile User Stories: Community Urban Gardener (Gardener Mode)**
 
@@ -219,8 +220,8 @@ Each Specific Objective in the Eggsfert project proposal is mapped to the scope 
 | --- | --- | --- | --- | --- |
 | **Objective 1:** Gravimetric tracking of CO2 mass loss, pH, and temp telemetry via ESP32. | Scope 1, 2 | ESP32 Firmware + Sensors + Mobile HMI Screen | US-OFC-01, US-OFC-02 | End-to-end telemetry streaming; screen update at least once every 5 seconds; zero-tare check. |
 | **Objective 2:** Soft-sensor model for fractional conversion & calcium concentration (g Ca/L). | Scope 3 | Python Kinetic Engine + Mobile HMI View | US-OFC-03 | Calculation check against known mass-loss steps; accuracy against titration is tested under Objective 4. |
-| **Objective 3:** Kalman filter rate estimation, completion forecast, and supervised endpoint gating. | Scope 3, 4 | Kalman Module + Kinetic Model + 7-State Monitoring FSM | US-OFC-04, US-OFC-05 | Completion forecast verification; candidate review gating with automatic physical actuation disabled in monitoring-only mode. |
-| **Objectives 4 & 5:** 30-batch EDTA titration comparison and five-pair manual comparison. | Scope 6, 10 | Mobile Titration Input Form + CSV Exporter | US-OFC-06 | Triplicate titration entry; automatic MAPE computation and .CSV export. |
+| **Objective 3:** Kalman filter rate estimation, completion forecast, and supervised endpoint gating. | Scope 3, 4 | Kalman Module + Kinetic Model + 7-State Monitoring FSM | US-OFC-04, US-OFC-05 | Forecast error of no more than 15% on average at the 6-hour checkpoint (proposed); candidate review gating with automatic physical actuation disabled in monitoring-only mode. |
+| **Objectives 4 & 5:** 30-batch EDTA titration comparison and five-pair manual comparison. | Scope 6, 10 | Mobile Titration Input Form + CSV Exporter; study worksheet for the paired comparison | US-OFC-06 | Triplicate titration entry; automatic MAPE computation and .CSV export; completed worksheet for the five pairs. |
 | **Objective 6:** Cross-platform mobile app with notifications & calculated dilution ratios. | Scope 7, 8 | Mobile Push Service + QR Scanner + Dilution Engine | US-GAR-01, US-GAR-02, US-GAR-03, US-GAR-04, US-GAR-05 | Push alert delivery test; mathematical dilution verification (g Ca/L to mL of stock per L of water). |
 | **Objective 7:** Seedling-test evidence and public release of the reaction-curve dataset. | Scope 9, 10 | CSV Exporter + Crop Guidance Content | US-OFC-06, US-GAR-04 | Exported dataset ready for public release; application guidance reflects seedling-test findings and states that no yield benefit has been shown. |
 

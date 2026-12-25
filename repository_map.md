@@ -21,7 +21,7 @@ Note: the existing folder name uses the spelling `Quill`; biological feedstock d
 
 - `01_Project_Proposal.md`: CS 118 project proposal (objectives, scope, limitations, features).
 - `02a_Cover_Page.md`: title and cover page metadata.
-- `02_Chapter_1-3_Final.md`: full Chapters 1 to 3 thesis manuscript (1,427 lines).
+- `02_Chapter_1-3_Final.md`: full Chapters 1 to 3 thesis manuscript (1,474 lines).
 - `03_REVISED_TEMPLATE.md`: currently byte-identical to `02_Chapter_1-3_Final.md` (verified SHA-256 match); clarify synchronization ownership before editing either file.
 - `04_Feasibility_Studies.md`: currently a 2-byte empty placeholder.
 - `04a_Cost-Benefit_Analysis.md`: two-ledger Cost-Benefit Analysis (Ledger 1 research phase, Ledger 2 deployed unit).
@@ -29,7 +29,7 @@ Note: the existing folder name uses the spelling `Quill`; biological feedstock d
 - `04c_MF_Panel_Edition.md`: Market Feasibility Study (TAM/SOM, feedstock supply, DA-BAFS regulatory scope).
 - `04d_OF_Panel_Edition.md`: Operational Feasibility Study (staffing, power, maintenance, interlocks).
 - `04e_TF_Panel_Edition.md`: Technical Feasibility Study (soft sensor, linear KF, thermal/pH interlocks, offline blocks).
-- `05_Schematic.md`: pin-verified power, SingleNode `HD01`/`HD06`, and DualNode electrical wiring schematic specification (128 lines).
+- `05_Schematic.md`: pin-verified power, SingleNode `HD01`/`HD06`, and DualNode electrical wiring schematic specification (148 lines).
 - `05a_Literature_Studies.md`: hardware component selection literature justification and APA 7th references.
 - `05b_IoT_Hardware_Specification.md`: detailed IoT hardware and sensor specification document.
 - `05c_Multi_Species_Feasibility_and_Algorithm_Cross_Examination.md`: independent scientific verification, Server/IoT algorithm cross-examination matrix, Two-Ledger sensitivity analysis, and Crossref-verified APA 7th references for quail and duck eggshell support.
@@ -44,8 +44,9 @@ Note: the existing folder name uses the spelling `Quill`; biological feedstock d
 - `13_Remaining_Unresolved_Findings_Report.md`: register of findings left open after the earlier audits.
 - `14_Independent_Research_QA_Report.md`: independent research QA (2026-12-24) with findings, fixes applied, and items still open.
 - `15_Independent_Pre_Testing_QA_Report.md`: independent pre-testing QA (2026-12-24) of the revised protocol, with blockers and major findings.
-- `16_Research_QA_and_Fix_Report.md`: research QA and fix report (2026-12-25) with the verdict on each report 15 finding, the full source table, recalculated numbers, decisions still needed, and the response to each report 17 finding.
+- `16_Research_QA_and_Fix_Report.md`: research QA and fix report (2026-12-25) with the verdict on each report 15 finding, the full source table, recalculated numbers, decisions still needed, and the responses to the findings of reports 17 and 18.
 - `17_Independent_QA_of_Research_Fixes.md`: independent QA of the report 16 changes at commit 78c5806, with 20 findings (kept unchanged).
+- `18_Independent_Final_QA_Report.md`: independent QA of commit abfd47b, with 24 findings (kept unchanged). Report 16, section 13, answers them.
 
 ## Optional multi-repo cross-examination inputs
 
